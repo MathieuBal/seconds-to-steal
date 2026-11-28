@@ -13,8 +13,8 @@
 <div id="status">7 × 7 / SCÈNE TÉMOIN<br><span id="fps"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
 <div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button></div><div id="error" role="alert"></div>
 <script type="module">
-import * as THREE from 'three';
 const stage=document.querySelector('#stage'), error=document.querySelector('#error');
+let THREE;
 function boot(){
 const scene=new THREE.Scene();scene.background=new THREE.Color('#181923');
 const camera=new THREE.OrthographicCamera(-6,6,6,-6,.1,100);
@@ -47,7 +47,7 @@ for(let z=-3;z<=3;z++)for(let x=-3;x<=3;x++){
 const rug=group(.7,.061,.1);box(3.7,.018,2.75,'#693647',0,0,0,rug);box(3.49,.019,2.55,'#8c4a58',0,.004,0,rug);
 for(const z of [-1.17,1.17])box(3.25,.012,.045,gold,0,.018,z,rug);
 for(const x of [-1.58,1.58])box(.045,.012,2.3,gold,x,.018,0,rug);
-function wall(x,z,rot,height=2.2){const g=group(x,0,z);g.rotation.y=rot;box(1,height,.16,'#5d5064',0,height/2,0,g);box(.96,.65,.20,wood,0,.39,0,g);box(1,.09,.25,gold,0,.74,0,g);box(1,.13,.25,dark,0,height-.06,0,g);box(.11,height,.22,dark,-.47,height/2,0,g);}
+function wall(x,z,rot,height=2.2){const g=group(x,0,z);g.rotation.y=rot;if(height<.4){box(1,height,.16,dark,0,height/2,0,g);box(1,.045,.22,gold,0,height,0,g);return;}box(1,height,.16,'#5d5064',0,height/2,0,g);box(.96,.65,.20,wood,0,.39,0,g);box(1,.09,.25,gold,0,.74,0,g);box(1,.13,.25,dark,0,height-.06,0,g);box(.11,height,.22,dark,-.47,height/2,0,g);}
 function doorway(x,z,rot,full=true){const g=group(x,0,z);g.rotation.y=rot;for(const dx of [-.44,.44]){box(.14,full?2.28:.28,.26,dark,dx,full?1.14:.14,0,g);box(.22,.13,.34,gold,dx,.08,0,g);}if(full)box(1.02,.18,.26,wood,0,2.22,0,g);box(.75,.055,.26,gold,0,.075,0,g);}
 for(let x=-3;x<=3;x++){if(x===0)doorway(x,-3.52,0);else wall(x,-3.52,0);if(x===1)doorway(x,3.52,0,false);else wall(x,3.52,0,.20);}
 for(let z=-3;z<=3;z++){wall(-3.52,z,Math.PI/2);if(z===0)doorway(3.52,z,Math.PI/2,false);else wall(3.52,z,Math.PI/2,.20);}
@@ -89,5 +89,5 @@ toggle('camera',false,v=>{high=v;resize();});
 let count=0,last=performance.now(),start=last;
 renderer.setAnimationLoop(()=>{const now=performance.now();const t=(now-start)/1000;gem.rotation.y=t*.7;gem.position.y=1.12+Math.sin(t*2)*.045;renderer.render(scene,camera);count++;if(now-last>1000){document.getElementById('fps').textContent=Math.round(count*1000/(now-last))+' FPS · '+renderer.info.render.calls+' appels';count=0;last=now;}});
 }
-try{boot();}catch(e){error.style.display='block';error.textContent='Impossible de démarrer la scène WebGL : '+e.message;console.error(e);}
+try{THREE=await import('three');boot();}catch(e){error.style.display='block';error.textContent='Impossible de démarrer la scène WebGL : '+e.message;console.error(e);}
 </script></body></html>
