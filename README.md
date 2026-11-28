@@ -19,3 +19,10 @@ Jeu tactique d'exploration et de vol en temps réel, issu du prototype Sablier.
 4. Construire une première salle 3D jouable, représentative de la qualité cible.
 
 Le moteur graphique et la pile technique seront sélectionnés après audit. Les changements sont suivis dans les issues GitHub et validés par itération.
+
+## Documents de pilotage
+
+- [Feuille de route](ROADMAP.md)
+- [Référentiel gameplay](docs/gameplay-reference.md)
+- [Bible visuelle cel-shading](docs/visual-bible.md)
+- [Issues GitHub](https://github.com/MathieuBal/seconds-to-steal/issues)
