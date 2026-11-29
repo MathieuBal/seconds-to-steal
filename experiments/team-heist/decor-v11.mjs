@@ -61,7 +61,7 @@ function decor(plan,room){
   if(link)continue; // tall solid walls only
   for(const i of [0,2,4]){
    const cx=dx?0:i,cz=dz?0:i;if(!has(cx,cz))continue;
-   const x=dx?-0.51:i,z=dz?-0.51:i,rot=dx?Math.PI/2:0;
+   const x=dx?-0.415:i,z=dz?-0.415:i,rot=dx?Math.PI/2:0;
    const B=(c,u,y,w,h,d=.065)=>{const a=x+u*Math.cos(rot),b=z-u*Math.sin(rot);emit('box',c,a,y,b,w,h,d,0,rot,0,false,'wall',null);};
    const kind=pick(3,100+dx*17+dz*29+i*5);
    wallSlots.push({x,z,kind});
