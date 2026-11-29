@@ -11,13 +11,13 @@
 #clockpanel{position:fixed;top:118px;right:22px;width:104px;background:#25232c;border:1px solid #65523b;border-radius:9px;text-align:center;padding:7px 5px;color:#f0d8a6;pointer-events:none}#glassview{height:106px;width:92px;margin:auto}#time{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}#clockhint{font-size:9px;color:#bbac98}#clockpanel.urgent{border-color:#e36c63;color:#ff8f85}#hand button{position:relative;border-radius:8px;min-width:69px;min-height:90px;padding:6px 7px 8px;background:radial-gradient(ellipse at 50% 35%,#71605c,#37313e 65%,#272731);border:1px solid #c7a777;outline:1px solid #43352e;outline-offset:-4px}#hand button:before{content:'I';font:9px Georgia,serif;color:#e2c498}#hand button[data-action=interact]:before{content:'✧'}#hand button b{font-size:29px;text-shadow:0 2px 4px #0008}#hand button small{font-family:Georgia,serif}#hand button.drawn{animation:drawcard .33s ease-out}#hand button.spent{opacity:0}#discard{align-self:center;color:#c7ae83;text-align:center;font-size:10px;min-width:46px;pointer-events:none}#discard b{display:block;font-size:19px}.flight{position:fixed;z-index:20;pointer-events:none;display:grid;place-items:center;background:#403847;border:1px solid #d8b77a;border-radius:8px;color:#ffe0a8;box-shadow:0 10px 24px #0009;font:26px Georgia,serif}#hover{bottom:183px}#sound[aria-pressed=true]{border-color:#6caa9f;color:#a5e3d5}.tools{gap:5px}.tools button{padding:8px 10px}@keyframes drawcard{from{transform:translateY(24px) scale(.83);opacity:0}to{transform:none;opacity:1}}@media(max-width:620px){#clockpanel{top:92px;right:12px;width:76px;padding:4px}#glassview{width:66px;height:78px}#time{font-size:16px}#hand button{min-width:45px;min-height:69px;padding:4px 5px}#hand button b{font-size:23px}#hand button small{font-size:9px}#discard{min-width:34px;font-size:9px}#hover{bottom:153px}#notice{top:85px;max-width:60vw}.tools button{padding:8px 6px;font-size:10px}}@media(prefers-reduced-motion:reduce){#hand button{animation:none!important;transition:none!important}}
 
 #clockpanel{background:transparent}#clockpanel #time,#clockhint{background:#25232c}#loot{margin-left:7px;color:#a9a0b5}#loot.acquired{color:#f0bd61}#mission{position:fixed;left:26px;top:110px;display:grid;gap:3px;font-size:11px;max-width:230px;color:#ccbdab;pointer-events:none}#mission b{font:16px Georgia,serif;color:#f0d8a6}#mission span{line-height:1.4}#victory{position:fixed;inset:0;z-index:30;background:#15131dc9;display:grid;place-items:center;padding:20px}#victory[hidden]{display:none}.victory-inner{padding:30px;border:1px solid #b99a59;border-radius:12px;background:#292632;max-width:420px;text-align:center}.victory-inner small{letter-spacing:.18em;color:#cfb57c}.victory-inner h2{font:36px Georgia,serif;color:#f0d8a6;margin:12px}.victory-inner p{margin:15px;line-height:1.6}.victory-inner button{min-width:120px}@media(max-width:620px){#mission{left:12px;top:92px;max-width:155px;font-size:10px}#mission b{font-size:13px}#notice{top:156px}#hud{font-size:10px;gap:3px;padding:6px}#loot{margin-left:2px}}
-@media(max-width:620px){#hand{bottom:92px}#hover{bottom:180px}.tools{width:min(96vw,340px);gap:4px}} </style>
+@media(max-width:620px){#hand{bottom:92px}#hover{bottom:180px}.tools{width:min(96vw,340px);gap:4px}} #cards{display:flex;gap:7px;align-items:end}#deckbar{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#25232ce8;padding:4px 8px;border-radius:7px;font-size:11px;white-space:nowrap;color:#d8c2a0}#deckbar button{padding:6px 9px;font-size:11px}#hover{bottom:224px}#hand button.special{background:radial-gradient(ellipse at 50% 35%,#73619a,#363049 70%);border-color:#bba0ff}#hand button.special:before{content:'II'}#goldCount{color:#e5bc72}#hand button{min-width:65px}#hud{flex-wrap:wrap;max-width:200px}#deckbar button:disabled{opacity:.45}@media(max-width:620px){#cards{gap:4px}#hand button{min-width:46px}#deckbar{bottom:169px;font-size:10px}#hover{bottom:207px}#hud{max-width:115px}#clockpanel{top:114px}} </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 05</div><h1>Bibliothèque occulte</h1><p>v0.5 · Les plans du manoir</p></div>
-<div id="status">MANOIR / ATELIER 05<br><span id="fps"></span><br>Plan <span id="seed"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
-<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="restart">Rejouer</button><button id="newplan">Nouveau plan</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong><span id="loot">◇ Relique</span></div><div id="mission"><b id="missionTitle">Le cambriolage</b><span id="missionText">Dérobe la relique · Fuis par la sortie sud</span></div><div id="clockpanel"><div id="glassview" aria-hidden="true"></div><div id="time" role="timer">02:00</div><div id="clockhint">Prêt · première carte</div></div><div id="notice" role="status" aria-live="polite">Dérobe la relique et rejoins la sortie sud.</div><div id="hand" aria-label="Cartes de test"><button draggable="true" data-action="N" aria-label="Nord : une case"><b>↗</b><small>Nord · 1</small></button><button draggable="true" data-action="E" aria-label="Est : une case"><b>↘</b><small>Est · 1</small></button><button draggable="true" data-action="S" aria-label="Sud : une case"><b>↙</b><small>Sud · 1</small></button><button draggable="true" data-action="W" aria-label="Ouest : une case"><b>↖</b><small>Ouest · 1</small></button><button draggable="true" data-action="interact" aria-label="Interagir"><b>✧</b><small>Interagir</small></button><div id="discard" aria-label="Cartes utilisées">♠<b id="usedCount">0</b>jouées</div></div><div id="victory" hidden><div class="victory-inner"><small>SECONDS TO STEAL</small><h2>Le vol parfait</h2><p id="summary"></p><button id="again">Rejouer</button> <button id="another">Nouveau plan</button></div></div><div id="error" role="alert"></div>
+<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 06</div><h1>Bibliothèque occulte</h1><p>v0.6 · Le jeu des ombres</p></div>
+<div id="status">MANOIR / ATELIER 06<br><span id="fps"></span><br>Plan <span id="seed"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
+<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="restart">Rejouer</button><button id="newplan">Nouveau plan</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong><span id="loot">◇ Relique</span><span id="goldCount">Or : 0</span></div><div id="mission"><b id="missionTitle">Le cambriolage</b><span id="missionText">Dérobe la relique · Fuis par la sortie sud</span></div><div id="clockpanel"><div id="glassview" aria-hidden="true"></div><div id="time" role="timer">03:00</div><div id="clockhint">Prêt · première carte</div></div><div id="notice" role="status" aria-live="polite">Dérobe la relique et rejoins la sortie sud.</div><div id="deckbar"><span id="deckCount">Pioche 19 · Défausse 0</span><button id="redraw">Changer la main · −2 s</button></div><div id="hand" aria-label="Main de cinq cartes"><div id="cards"></div><div id="discard" aria-label="Cartes utilisées">♠<b id="usedCount">0</b>jouées</div></div><div id="victory" hidden><div class="victory-inner"><small>SECONDS TO STEAL</small><h2>Le vol parfait</h2><p id="summary"></p><button id="again">Rejouer</button> <button id="another">Nouveau plan</button></div></div><div id="error" role="alert"></div>
 <script type="module">
 const stage=document.querySelector('#stage'), error=document.querySelector('#error');
 let THREE;
@@ -47,7 +47,7 @@ function generatePlan(seed){
  const pick=a=>a[Math.floor(random()*a.length)];
  for(let attempt=0;attempt<48;attempt++){
  const minX=pick([5,6,7]),maxX=minX+pick([4,5]),minZ=pick([-3,-2]),maxZ=pick([2,3]),northZ=pick([-7,-6]),entryX=minX+pick([1,2,3]);
- const cells=new Map(),portals=new Map(),blocked=new Set(),northCells=[],eastCells=[],studyCells=[];
+ const cells=new Map(),portals=new Map(),blocked=new Set(),northCells=[],eastCells=[],studyCells=[],bonusCells=[];
  const add=(x,z,zone,list)=>{const k=cellKey(x,z);if(cells.has(k))throw Error("overlap");cells.set(k,zone);if(list)list.push([x,z]);};
  for(let z=-3;z<=3;z++)for(let x=-3;x<=3;x++)add(x,z,"library");
  for(let x=4;x<minX;x++)add(x,0,"east",eastCells);
@@ -55,24 +55,31 @@ function generatePlan(seed){
  for(let x=1;x<=entryX;x++)add(x,northZ,"north",northCells);
  for(let z=northZ+1;z<minZ;z++)add(entryX,z,"north",northCells);
  for(let z=minZ;z<=maxZ;z++)for(let x=minX;x<=maxX;x++)add(x,z,"study",studyCells);
+ for(let z=northZ-3;z<northZ;z++)for(let x=2;x<=4;x++)add(x,z,"bonus",bonusCells);
  const portal=(x,z,nx,nz,type)=>portals.set(edgeKey(x,z,nx,nz),type);
- portal(3,0,4,0,"locked");portal(minX-1,0,minX,0,"free");portal(0,-3,0,-4,"free");portal(entryX,minZ-1,entryX,minZ,"free");
+ portal(3,0,4,0,"locked");portal(minX-1,0,minX,0,"free");portal(0,-3,0,-4,"free");portal(entryX,minZ-1,entryX,minZ,"free");portal(2,northZ,2,northZ-1,"free");portal(4,northZ,4,northZ-1,"free");
  const chest=pick([[2,-1],[2,1],[3,-2],[1,-2]]),plate=pick([[-2,2],[-2,1],[-2,-1]]),deskZ=pick([-1,0,1]);
  const relic=[maxX-1,pick([-1,1])],benchX=minX+pick([0,1]),benchZ=pick([-1,1,2]),cabinets=[[minX,minZ],[maxX,minZ]];
- const furniture=[[-2,-3],[-1,-3],[1,-3],[2,-3],[-1,deskZ],[0,deskZ],chest,[-3,-1],[-3,1],relic,[benchX,benchZ],[benchX+1,benchZ],...cabinets];
+ const bonusType=pick(['alchemy','bedroom','vault','observatory']),bonusChest=[2,northZ-2],bonusPlate=[4,northZ-2],props=[[2,northZ-3],[4,northZ-3]];
+ const furniture=[[-2,-3],[-1,-3],[1,-3],[2,-3],[-1,deskZ],[0,deskZ],chest,[-3,-1],[-3,1],relic,[benchX,benchZ],[benchX+1,benchZ],...cabinets,bonusChest,...props];
  if(furniture.some(([x,z])=>!cells.has(cellKey(x,z))||blocked.has(cellKey(x,z))||(blocked.add(cellKey(x,z)),false)))continue;
- const plan={seed:seed>>>0,minX,maxX,minZ,maxZ,northZ,entryX,cells,portals,blocked,northCells,eastCells,studyCells,chest,plate,deskZ,relic,benchX,benchZ,cabinets,start:[1,2],exit:[1,3]};
- if([plan.start,plan.exit,plate,[3,0],[0,-3],[minX,0],[entryX,minZ]].some(p=>blocked.has(cellKey(...p))))continue;
+ const plan={seed:seed>>>0,minX,maxX,minZ,maxZ,northZ,entryX,cells,portals,blocked,northCells,eastCells,studyCells,bonusCells,bonusType,bonusChest,bonusPlate,props,chest,plate,deskZ,relic,benchX,benchZ,cabinets,start:[1,2],exit:[1,3]};
+ if([plan.start,plan.exit,plate,bonusPlate,[2,northZ-1],[4,northZ-1],[3,0],[0,-3],[minX,0],[entryX,minZ]].some(p=>blocked.has(cellKey(...p))))continue;
  const d=distances(plan,plan.start),open=distances(plan,plan.start,true);
  if(d.size!==cells.size-blocked.size||!Number.isFinite(adjacentDistance(d,chest))||!Number.isFinite(adjacentDistance(d,relic)))continue;
- if(adjacentDistance(d,relic)<=adjacentDistance(open,relic))continue;
- return plan;
+ if(adjacentDistance(d,relic)<=adjacentDistance(open,relic)||!Number.isFinite(adjacentDistance(d,bonusChest)))continue;
+ const freeSteps=2*adjacentDistance(d,relic)+2;plan.seconds=Math.max(180,Math.ceil(freeSteps*2.4/15)*15);return plan;
  }
  throw Error("No valid plan for seed "+seed);
 }
 function stepGame(state,action,plan){
  const no=message=>({state,kind:"reject",message}),ok=(next,kind,message)=>({state:next,kind,message});
  const {x,z}=state;if(state.won)return no("Cambriolage terminé.");
+ if(/^[NESW]2$/.test(action)){
+  const a=stepGame(state,action[0],plan);if(a.kind==="reject")return a;
+  const b=stepGame(a.state,action[0],plan);if(b.kind==="reject")return no("Course impossible : deux cases libres nécessaires.");
+  const flipped=a.flippedPlate||b.flippedPlate;return {...b,kind:flipped?"flip":"move",flippedPlate:flipped,message:flipped?"Course · sablier retourné !":"Course : deux cases."};
+ }
  if(Object.prototype.hasOwnProperty.call(DIRS,action)){
  const [dx,dz]=DIRS[action],nx=x+dx,nz=z+dz,b=area(plan,nx,nz);
  if(!b)return no("Passage impossible.");
@@ -80,17 +87,26 @@ function stepGame(state,action,plan){
  if(!canMove(plan,x,z,nx,nz,state.doorOpen))return no(plan.portals.get(edgeKey(x,z,nx,nz))==="locked"?"Porte verrouillée : trouve la clé.":"Un mur bloque le chemin.");
  const northSeen=!!state.northSeen||b==="north"||(nx===0&&nz===-3);
  const studySeen=!!state.studySeen||b==="study"||(nx===plan.entryX&&nz===plan.minZ-1);
- const flip=nx===plan.plate[0]&&nz===plan.plate[1]&&!state.plateUsed;
- return ok({...state,x:nx,z:nz,northSeen,studySeen,plateUsed:!!state.plateUsed||flip},flip?"flip":"move",flip?"Dalle temporelle : sablier retourné !":!state.studySeen&&studySeen?"Cabinet des reliques découvert !":!state.northSeen&&northSeen?"Un corridor secret apparaît.":"Déplacement : une case.");
+ const flip1=nx===plan.plate[0]&&nz===plan.plate[1]&&!state.plateUsed,flip2=nx===plan.bonusPlate[0]&&nz===plan.bonusPlate[1]&&!state.bonusPlateUsed,flip=flip1||flip2;
+ const bonusSeen=!!state.bonusSeen||b==="bonus"||(nz===plan.northZ&&(nx===2||nx===4));
+ return {...ok({...state,x:nx,z:nz,northSeen,studySeen,bonusSeen,plateUsed:!!state.plateUsed||flip1,bonusPlateUsed:!!state.bonusPlateUsed||flip2},flip?"flip":"move",flip?"Dalle temporelle : sablier retourné !":!state.bonusSeen&&bonusSeen?"Une nouvelle salle est découverte !":!state.studySeen&&studySeen?"Cabinet des reliques découvert !":!state.northSeen&&northSeen?"Un corridor secret apparaît.":"Déplacement : une case."),flippedPlate:flip1?"main":flip2?"bonus":null};
  }
  if(action!=="interact")return no("Action inconnue.");
  const adjacent=p=>Math.abs(x-p[0])+Math.abs(z-p[1])===1;
  if(adjacent(plan.chest)&&!state.chestOpen)return ok({...state,chestOpen:true,keys:state.keys+1},"chest","Clé trouvée dans le coffre !");
+ if(adjacent(plan.bonusChest)&&!state.bonusOpen&&area(plan,x,z)==="bonus")return ok({...state,bonusOpen:true,gold:(state.gold||0)+1},"bonus","Trésor secondaire récupéré !");
  if((x===3||x===4)&&z===0&&!state.doorOpen){if(state.keys<1)return no("Il faut une clé pour ouvrir ce raccourci.");return ok({...state,keys:state.keys-1,doorOpen:true,studySeen:true},"door","Raccourci déverrouillé !");}
  if(adjacent(plan.relic)&&!state.relic&&area(plan,x,z)==="study")return ok({...state,relic:true},"relic","Relique dérobée ! Retourne à la sortie sud.");
  if(x===plan.exit[0]&&z===plan.exit[1]){if(!state.relic)return no("Il faut dérober la relique avant de fuir.");return ok({...state,won:true},"escape","Cambriolage réussi !");}
  return no("Approche-toi d'un objet ou de la sortie.");
 }
+
+const CARD_TYPES=['N','E','S','W','interact','N2','E2','S2','W2'];
+function shuffleDeck(list,seed){const a=list.slice();let rng=seed>>>0;for(let i=a.length-1;i>0;i--){rng=(Math.imul(rng,1664525)+1013904223)>>>0;const j=rng%(i+1);[a[i],a[j]]=[a[j],a[i]];}return {cards:a,seed:rng};}
+function makeDeck(seed){const hand=['N','E','S','W','interact'],pool=[];for(const a of CARD_TYPES){const n=a.endsWith('2')?1:4;for(let i=0;i<n-(hand.includes(a)?1:0);i++)pool.push(a);}const r=shuffleDeck(pool,seed^0x9e3779b9);return {hand,draw:r.cards,discard:[],seed:r.seed,played:0,redraws:0};}
+function drawCards(d,count){while(count-->0){if(!d.draw.length){const r=shuffleDeck(d.discard,d.seed);d.draw=r.cards;d.seed=r.seed;d.discard=[];}if(!d.draw.length)throw Error('Deck empty');d.hand.push(d.draw.pop());}return d;}
+function useCard(deck,index){if(!Number.isInteger(index)||index<0||index>=deck.hand.length)return deck;const d={...deck,hand:deck.hand.slice(),draw:deck.draw.slice(),discard:deck.discard.slice(),played:deck.played+1};d.discard.push(d.hand.splice(index,1)[0]);return drawCards(d,1);}
+function redrawDeck(deck){const d={...deck,hand:[],draw:deck.draw.slice(),discard:[...deck.discard,...deck.hand],redraws:deck.redraws+1};return drawCards(d,5);}
 function boot(){
 const url=new URL(location.href),rawSeed=url.searchParams.get('seed');const seed=rawSeed!==null&&/^\d{1,10}$/.test(rawSeed)&&Number(rawSeed)<=4294967295?Number(rawSeed)>>>0:crypto.getRandomValues(new Uint32Array(1))[0];const plan=generatePlan(seed);url.searchParams.set('seed',String(seed));history.replaceState(null,'',url);document.getElementById('seed').textContent=String(seed);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#181923');
@@ -165,9 +181,9 @@ const door=group(3.52,.05,-.43);box(.13,1.25,.86,wood,0,.625,.43,door,true);for(
 box(.20,.22,.18,dark,-.01,.58,.72,door,true);ball(.055,gold,-.12,.58,.72,door);
 labels.set('3,0','Porte verrouillée');
 // Three connected zones. The long path is free; the eastern path is a key-gated shortcut.
-const annex=new THREE.Group(),northWing=new THREE.Group(),study=new THREE.Group();
-scene.add(annex,northWing,study);
-const zoneViews={east:annex,north:northWing,study};
+const annex=new THREE.Group(),northWing=new THREE.Group(),study=new THREE.Group(),bonusRoom=new THREE.Group();
+scene.add(annex,northWing,study,bonusRoom);
+const zoneViews={east:annex,north:northWing,study,bonus:bonusRoom};
 for(const g of Object.values(zoneViews))g.visible=false;
 function floorCell(x,z,parent,zone,color){
  box(1,.26,1,'#312a36',x,-.13,z,parent);
@@ -202,6 +218,28 @@ for(const [x,z] of plan.cabinets){
  for(let i=0;i<3;i++){box(.72,.25,.035,wood,0,.25+i*.36,.33,cabinet);ball(.035,gold,0,.25+i*.36,.36,cabinet);}
  ball(.10,glow('#bba0ff'),0,1.43,0,cabinet);reserve(x,z,'Vitrine');
 }
+const themes={alchemy:{name:'Laboratoire',floor:'#779291',rug:'#435f63'},bedroom:{name:'Chambre du magicien',floor:'#a58c83',rug:'#713e51'},vault:{name:'Chambre forte',floor:'#8d8295',rug:'#59465d'},observatory:{name:'Observatoire astral',floor:'#777e9c',rug:'#41496d'}};
+const theme=themes[plan.bonusType];
+for(const [x,z] of plan.bonusCells){
+ floorCell(x,z,bonusRoom,'bonus',theme.floor);labels.set(id(x,z),theme.name);
+ for(const [dx,dz] of Object.values(DIRS)){const nx=x+dx,nz=z+dz;if(area(plan,nx,nz)==='bonus'||plan.portals.has(edgeKey(x,z,nx,nz)))continue;lowWall(bonusRoom,x+dx*.49,z+dz*.49,dx===0?1:.08,dz===0?1:.08);}
+}
+box(2.7,.022,.76,theme.rug,3,.068,plan.northZ-1,bonusRoom);
+const bonusChest=chest.clone(true);bonusRoom.add(bonusChest);bonusChest.position.set(plan.bonusChest[0],.05,plan.bonusChest[1]);const bonusLid=bonusChest.children[chest.children.indexOf(lid)];const bonusLoot=bonusChest.children[chest.children.indexOf(keyModel)];bonusLoot.clear();mesh(new THREE.OctahedronGeometry(.22),glow('#f0bd61'),0,0,0,bonusLoot);reserve(...plan.bonusChest,'Coffre de trésor');
+const bonusPlate=plate.clone(true);bonusRoom.add(bonusPlate);bonusPlate.position.set(plan.bonusPlate[0],.06,plan.bonusPlate[1]);reserve(...plan.bonusPlate,'Dalle temporelle',false);
+for(const [i,[x,z]] of plan.props.entries()){
+ const g=new THREE.Group();g.position.set(x,.05,z);bonusRoom.add(g);
+ if(plan.bonusType==='bedroom'){
+  if(i===0){box(.86,.36,.92,wood,0,.18,0,g,true);box(.77,.18,.83,'#dac7a8',0,.43,0,g);box(.73,.12,.48,'#87465b',0,.54,.12,g);box(.64,.14,.24,'#efe2c7',0,.54,-.28,g);box(.88,.72,.13,dark,0,.36,-.43,g);}else{box(.8,1.12,.65,dark,0,.56,0,g,true);box(.7,.06,.66,gold,0,.85,0,g);ball(.05,gold,0,.52,.34,g);}
+ }else if(plan.bonusType==='alchemy'){
+  cyl(.39,.31,.62,wood,0,.31,0,g,true,8);cyl(.41,.41,.09,gold,0,.65,0,g);for(let k=0;k<3;k++){ball(.12,['#6dba9b','#ba87db','#e6bd61'][k],(k-1)*.2,.78,0,g);cyl(.035,.035,.13,'#e0c5a0',(k-1)*.2,.91,0,g);}
+ }else if(plan.bonusType==='vault'){
+  box(.74,.72,.72,dark,0,.36,0,g,true);box(.62,.61,.06,'#927247',0,.37,.39,g);for(let k=0;k<3;k++)cyl(.13,.13,.05,gold,-.20+k*.2,.76,0,g);ball(.08,gold,0,.4,.45,g);
+ }else{
+  cyl(.35,.42,.15,dark,0,.08,0,g);cyl(.12,.18,.66,wood,0,.46,0,g);const tube=cyl(.13,.22,.72,'#b99a59',0,.89,0,g,true);tube.rotation.z=.8;ball(.17,glow('#bba0ff'),-.25,1.12,0,g);
+ }
+ reserve(x,z,theme.name+' · mobilier');
+}
 if(blocked.size!==plan.blocked.size||[...blocked].some(k=>!plan.blocked.has(k)))throw Error("Rendered furniture differs from plan");
 const exitSeal=group(1,.08,3);const exitCircle=mesh(new THREE.TorusGeometry(.33,.035,8,32),glow('#c09b56'),0,.035,0,exitSeal);exitCircle.rotation.x=-Math.PI/2;
 const exitArrow=mesh(new THREE.ConeGeometry(.15,.29,3),glow('#c09b56'),0,.045,.02,exitSeal);exitArrow.rotation.x=Math.PI/2;
@@ -209,7 +247,7 @@ labels.set('1,3','Sortie du manoir');
 const discoveries=[];
 function revealZone(g,now){if(g.visible)return;g.visible=true;g.position.y=reduced?0:-.65;discoveries.push({g,start:now});}
 function zoneGrid(g,cells){const points=[];for(const [x,z] of cells){const a=x-.5,b=x+.5,c=z-.5,d=z+.5;points.push(a,.105,c,b,.105,c,b,.105,c,b,.105,d,b,.105,d,a,.105,d,a,.105,d,a,.105,c);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));const line=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x6d5547}));line.visible=false;g.add(line);return line;}
-const extraGrids=[zoneGrid(annex,plan.eastCells),zoneGrid(northWing,northCells),zoneGrid(study,plan.studyCells)];
+const extraGrids=[zoneGrid(annex,plan.eastCells),zoneGrid(northWing,northCells),zoneGrid(study,plan.studyCells),zoneGrid(bonusRoom,plan.bonusCells)];
 const marker=mesh(new THREE.TorusGeometry(.28,.025,8,28),glow('#46d8ca'),1,.09,2);marker.rotation.x=-Math.PI/2;marker.castShadow=false;marker.receiveShadow=false;
 // HUD 3D : même renderer, second viewport, aucun deuxième contexte WebGL.
 const clockScene=new THREE.Scene();clockScene.background=new THREE.Color('#25232c');
@@ -232,11 +270,12 @@ const hover=mesh(new THREE.PlaneGeometry(.91,.91),new THREE.MeshBasicMaterial({c
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(tiles.filter(tile=>!tile.userData.reveal||zoneViews[tile.userData.zone]?.visible),false)[0];hover.visible=!!hit;if(hit){const {x,z}=hit.object.userData;const key=id(x,z),solid=blocked.has(key);hover.position.set(x,.096,z);hover.material.color.set(solid?0xe36c63:0x46d8ca);document.querySelector('#hover').textContent=((x===game.x&&z===game.z)?'Voleur':(labels.get(key)||'Sol'))+' · '+(solid?'obstacle':'case libre');}else document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
 renderer.domElement.addEventListener('pointerleave',()=>{hover.visible=false;document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
-let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false,plateUsed:false,northSeen:false,studySeen:false,relic:false,won:false},motion=null,noticeUntil=0;let high=false;let clock={total:120000,deadline:null,flips:0},expired=false,flipAt=0,angle=0,usedCount=0,finishedRemaining=null;
+let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false,plateUsed:false,northSeen:false,studySeen:false,bonusSeen:false,bonusOpen:false,bonusPlateUsed:false,gold:0,relic:false,won:false},motion=null,noticeUntil=0;let high=false;let clock={total:plan.seconds*1000,deadline:null,flips:0},expired=false,flipAt=0,angle=0,usedCount=0,finishedRemaining=null;
 const focus=new THREE.Vector3(0,.45,0),desired=new THREE.Vector3();
 function updateCamera(snap=false){
  const zone=area(plan,game.x,game.z);
  if(zone==='study')desired.set(cx,.45,cz);
+ else if(zone==='bonus')desired.set(3,.45,plan.northZ-2);
  else if(zone==='east')desired.set(thief.position.x,.45,0);
  else if(zone==='north')desired.set(thief.position.x,.45,thief.position.z);
  else desired.set(0,.45,0);
@@ -251,6 +290,13 @@ toggle('grid',false,v=>{grid.visible=v;for(const g of extraGrids)g.visible=v;});
 toggle('camera',false,v=>{high=v;resize();});
 const hand=document.querySelector('#hand'),notice=document.querySelector('#notice'),keyCount=document.querySelector('#keys');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let deck=makeDeck(plan.seed);
+const cardsNode=document.getElementById('cards'),redrawBtn=document.getElementById('redraw');
+const cardNames={N:'Nord',E:'Est',S:'Sud',W:'Ouest',interact:'Interagir'},cardIcons={N:'↗',E:'↘',S:'↙',W:'↖',interact:'✧'};
+function renderHand(animate=false){cardsNode.replaceChildren();deck.hand.forEach((a,i)=>{const b=document.createElement('button'),special=a.endsWith('2'),base=special?a[0]:a;b.draggable=true;b.dataset.action=a;b.dataset.index=String(i);b.className=(special?'special ':'')+(animate?'drawn':'');b.disabled=!!motion||expired||game.won;b.setAttribute('aria-label',cardNames[base]+(base==='interact'?'':special?' : deux cases':' : une case'));const icon=document.createElement('b');icon.textContent=cardIcons[base]+(special?'²':'');const label=document.createElement('small');label.textContent=cardNames[base]+(base==='interact'?'':special?' · 2':' · 1');b.append(icon,label);cardsNode.append(b);});document.getElementById('deckCount').textContent='Pioche '+deck.draw.length+' · Défausse '+deck.discard.length;redrawBtn.disabled=!!motion||expired||game.won;}
+renderHand();
+redrawBtn.addEventListener('click',()=>{if(motion||expired||game.won)return;const now=performance.now();clock=advanceClock(clock,now);clock={...clock,deadline:clock.deadline-2000};if(tickClock(clock,now)<=0){expire();return;}deck=redrawDeck(deck);enableAudio();sfx('card');notify('Nouvelle main · 2 secondes perdues.');renderHand(true);});
+
 let audio=null,soundOn=false;
 const soundButton=document.getElementById('sound');
 function enableAudio(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio ||= new C();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(e){}}
@@ -258,7 +304,7 @@ soundButton.addEventListener('click',()=>{soundOn=!soundOn;soundButton.setAttrib
 function sfx(kind){if(!soundOn||!audio||audio.state!=='running')return;const ctx=audio;const profiles={card:[440,170,.09,.045],step:[105,47,.08,.055],chest:[170,75,.23,.08],key:[760,1250,.24,.042],door:[130,58,.32,.075],flip:[300,850,.35,.045],reject:[140,95,.10,.035],end:[220,90,.55,.05]};const [a,b,d,v]=profiles[kind]||profiles.card;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=kind==='key'||kind==='flip'?'sine':'triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.015);}
 function flyCard(card){if(!card||reduced)return;const r=card.getBoundingClientRect(),d=document.getElementById('discard').getBoundingClientRect();const ghost=document.createElement('div');ghost.className='flight';ghost.textContent=card.querySelector('b').textContent;Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(ghost);card.classList.add('spent');const anim=ghost.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+ (d.left-r.left)+'px,'+(d.top-r.top)+'px) rotate(18deg) scale(.45)',opacity:0}],{duration:300,easing:'ease-in-out',fill:'forwards'});anim.onfinish=()=>{ghost.remove();card.classList.remove('spent','used','drawn');void card.offsetWidth;card.classList.add('drawn');};anim.oncancel=()=>{ghost.remove();card.classList.remove('spent');};}
 document.getElementById('restart').addEventListener('click',()=>location.reload());document.getElementById('again').addEventListener('click',()=>location.reload());function newPlan(){const next=new URL(location.href);let n=crypto.getRandomValues(new Uint32Array(1))[0];if(n===plan.seed)n=(n+1)>>>0;next.searchParams.set('seed',String(n));location.assign(next);}document.getElementById('newplan').addEventListener('click',newPlan);document.getElementById('another').addEventListener('click',newPlan);
-function expire(){if(expired||game.won)return;expired=true;notify('Temps écoulé. Rejoue pour recommencer.');noticeUntil=0;for(const b of hand.querySelectorAll('button'))b.disabled=true;sfx('end');}
+function expire(){if(expired||game.won)return;expired=true;redrawBtn.disabled=true;notify('Temps écoulé. Rejoue pour recommencer.');noticeUntil=0;for(const b of hand.querySelectorAll('button'))b.disabled=true;sfx('end');}
 function renderClock(now){
  const remaining=finishedRemaining??tickClock(clock,now),ratio=remaining/clock.total,seconds=Math.ceil(remaining/1000);
  const time=document.getElementById('time'),label=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(time.textContent!==label)time.textContent=label;
@@ -271,35 +317,38 @@ function renderClock(now){
  renderer.setScissorTest(true);renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);renderer.render(clockScene,clockCam);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);
 }
 function notify(message){notice.textContent=message;noticeUntil=performance.now()+4300;}
-function play(action){
- if(motion||expired||game.won)return;
+function play(action,index=deck.hand.indexOf(action)){
+ if(motion||expired||game.won||deck.hand[index]!==action)return;
  enableAudio();const now=performance.now();if(clock.deadline!==null&&tickClock(clock,now)<=0){expire();return;}
- const before=game,result=stepGame(game,action,plan);const card=hand.querySelector('[data-action="'+action+'"]');
+ const before=game,result=stepGame(game,action,plan);const card=hand.querySelector('[data-index="'+index+'"]');
  if(card){card.classList.remove('used','denied');void card.offsetWidth;card.classList.add(result.kind==='reject'?'denied':'used');}
  notify(result.message);if(result.kind==='reject'){sfx('reject');return;}
- clock=advanceClock(clock,now,result.kind==='flip');if(result.kind==='flip'){flipAt=now;angle=(clock.flips-1)*Math.PI;labels.set(id(...plan.plate),'Dalle consommée');plate.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial&&!o.userData.ink)o.material=new THREE.MeshBasicMaterial({color:'#52656b'});});}
- usedCount++;document.getElementById('usedCount').textContent=usedCount;flyCard(card);sfx('card');
- game=result.state;keyCount.textContent=game.keys;
+ clock=advanceClock(clock,now,result.kind==='flip');if(result.kind==='flip'){flipAt=now;angle=(clock.flips-1)*Math.PI;const usedPlate=result.flippedPlate==='bonus'?bonusPlate:plate;labels.set(id(...(result.flippedPlate==='bonus'?plan.bonusPlate:plan.plate)),'Dalle consommée');usedPlate.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial&&!o.userData.ink)o.material=new THREE.MeshBasicMaterial({color:'#52656b'});});}
+ usedCount++;document.getElementById('usedCount').textContent=usedCount;flyCard(card);deck=useCard(deck,index);sfx('card');
+ game=result.state;keyCount.textContent=game.keys;document.getElementById('goldCount').textContent='Or : '+game.gold;
+ if(game.bonusSeen&&!before.bonusSeen)revealZone(bonusRoom,now);
  if(game.northSeen&&!before.northSeen)revealZone(northWing,now);
  if(game.studySeen&&!before.studySeen){revealZone(study,now);revealZone(annex,now);}
  if(game.relic&&!before.relic){document.getElementById('loot').textContent='◆ Relique';document.getElementById('loot').classList.add('acquired');document.getElementById('missionTitle').textContent='La fuite';document.getElementById('missionText').textContent='Retourne à la sortie sud (anneau doré).';exitCircle.material=glow('#46d8ca');exitArrow.material=glow('#46d8ca');}
  if(game.won)finishedRemaining=tickClock(clock,now);
  if(result.kind==='move'||result.kind==='flip')thief.rotation.y=Math.atan2(game.x-before.x,game.z-before.z);
  if(result.kind==='chest')thief.rotation.y=Math.atan2(plan.chest[0]-game.x,plan.chest[1]-game.z);
+ if(result.kind==='bonus')thief.rotation.y=Math.atan2(plan.bonusChest[0]-game.x,plan.bonusChest[1]-game.z);
  if(result.kind==='door')thief.rotation.y=Math.atan2(3.52-game.x,-game.z);
  if(result.kind==='relic')thief.rotation.y=Math.atan2(plan.relic[0]-game.x,plan.relic[1]-game.z);
  if(result.kind==='escape')thief.rotation.y=0;
- motion={kind:result.kind,from:before,to:game,start:now,duration:reduced?110:result.kind==='move'?450:result.kind==='flip'?700:result.kind==='door'?980:760,sounded:false,foot:0};
+ motion={kind:result.kind,from:before,to:game,start:now,duration:reduced?110:result.kind==='move'?(action.endsWith('2')?630:450):result.kind==='flip'?700:result.kind==='door'?980:760,sounded:false,foot:0};
  if(result.kind==='chest'){labels.set(id(...plan.chest),'Coffre ouvert');keyModel.visible=true;}
+ if(result.kind==='bonus'){labels.set(id(...plan.bonusChest),'Coffre de trésor ouvert');bonusLoot.visible=true;}
  if(result.kind==='door'){labels.set('3,0','Raccourci ouvert');revealZone(annex,now);}
- for(const button of hand.querySelectorAll('button'))button.disabled=true;
+ for(const button of hand.querySelectorAll('button'))button.disabled=true;redrawBtn.disabled=true;
 }
-hand.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)play(b.dataset.action);});
-hand.addEventListener('dragstart',e=>{const b=e.target.closest('[data-action]');if(!b||motion){e.preventDefault();return;}e.dataTransfer.setData('text/plain',b.dataset.action);e.dataTransfer.effectAllowed='move';stage.classList.add('drag-target');});
+hand.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)play(b.dataset.action,Number(b.dataset.index));});
+hand.addEventListener('dragstart',e=>{const b=e.target.closest('[data-action]');if(!b||motion){e.preventDefault();return;}e.dataTransfer.setData('text/plain',b.dataset.index+':'+b.dataset.action);e.dataTransfer.effectAllowed='move';stage.classList.add('drag-target');});
 hand.addEventListener('dragend',()=>stage.classList.remove('drag-target'));
 stage.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';});
-stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drag-target');const a=e.dataTransfer.getData('text/plain');if(['N','E','S','W','interact'].includes(a))play(a);});
-addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const action={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W',e:'interact'}[e.key];if(action){e.preventDefault();play(action);}});
+stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('drag-target');const [i,a]=e.dataTransfer.getData('text/plain').split(':');if(CARD_TYPES.includes(a))play(a,Number(i));});
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const action={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W',e:'interact'}[e.key];if(action){e.preventDefault();const i=deck.hand.indexOf(action);if(i>=0)play(action,i);else notify('Carte absente de la main.');}});
 let count=0,last=performance.now(),start=last;noticeUntil=start+6500;
 renderer.setAnimationLoop(()=>{
  const now=performance.now(),t=(now-start)/1000;let gait=0,reach=0,bob=0;if(!game.won&&clock.deadline!==null&&tickClock(clock,now)<=0)expire();
@@ -308,20 +357,21 @@ renderer.setAnimationLoop(()=>{
   if(m.kind==='move'||m.kind==='flip'){
    if(u>=.18&&m.foot===0){sfx('step');m.foot=1;}if(u>=.65&&m.foot===1){sfx('step');m.foot=2;}if(m.kind==='flip'&&u>=.55&&!m.sounded){sfx('flip');m.sounded=true;}
    thief.position.x=THREE.MathUtils.lerp(m.from.x,m.to.x,ease);thief.position.z=THREE.MathUtils.lerp(m.from.z,m.to.z,ease);
-   gait=reduced?0:Math.sin(u*Math.PI*4)*.57;bob=reduced?0:Math.abs(Math.sin(u*Math.PI*2))*.065;
+   gait=reduced?0:Math.sin(u*Math.PI*4*(Math.abs(m.to.x-m.from.x)+Math.abs(m.to.z-m.from.z)))*.57;bob=reduced?0:Math.abs(Math.sin(u*Math.PI*2))*.065;
   }else{
    reach=reduced?0:Math.sin(u*Math.PI)*.75;
    if(m.kind==='chest'){lid.rotation.x=-1.38*ease;keyModel.position.y=.72+ease*.85;keyModel.rotation.y=t*2.8;if(!m.sounded&&u>=.18){sfx('chest');m.sounded=true;}if(m.foot===0&&u>=.72){sfx('key');m.foot=1;}}
+   if(m.kind==='bonus'){bonusLid.rotation.x=-1.38*ease;bonusLoot.position.y=.72+ease*.85;bonusLoot.rotation.y=t*2.8;if(!m.sounded&&u>=.18){sfx('chest');m.sounded=true;}if(m.foot===0&&u>=.72){sfx('key');m.foot=1;}}
    if(m.kind==='door'){door.rotation.y=1.48*ease;if(!m.sounded&&u>=.1){sfx('door');m.sounded=true;}}
    if(m.kind==='relic'){relic.scale.setScalar(Math.max(.01,1-ease));if(!m.sounded&&u>.35){sfx('key');m.sounded=true;}}
    if(m.kind==='escape'){thief.scale.setScalar(1-ease*.55);}
   }
   if(u>=1){
    thief.position.x=game.x;thief.position.z=game.z;
-   if(m.kind==='chest')keyModel.visible=false;
+   if(m.kind==='chest')keyModel.visible=false;if(m.kind==='bonus')bonusLoot.visible=false;
    if(m.kind==='relic'){relic.visible=false;labels.set(id(...plan.relic),'Piédestal vide');}
-   if(m.kind==='escape'){document.getElementById('summary').textContent='Plan '+plan.seed+' · Relique récupérée · '+Math.ceil(finishedRemaining/1000)+' s restantes · '+usedCount+' cartes jouées';document.getElementById('victory').hidden=false;sfx('key');}
-   motion=null;for(const b of hand.querySelectorAll('button'))b.disabled=expired||game.won;
+   if(m.kind==='escape'){document.getElementById('summary').textContent='Plan '+plan.seed+' · Relique récupérée · '+Math.ceil(finishedRemaining/1000)+' s restantes · '+usedCount+' cartes jouées · '+game.gold+' trésor bonus';document.getElementById('victory').hidden=false;sfx('key');}
+   motion=null;renderHand(true);
   }
  }
  const breathe=reduced?0:Math.sin(t*2.6)*.018;
