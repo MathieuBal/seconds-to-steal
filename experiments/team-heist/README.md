@@ -14,3 +14,7 @@ Après correction du noyau initial de génération (rectangle 2×3), 400 configu
 
 ## Lancement
 https://mathieubal.github.io/seconds-to-steal/ ; v0.6.1 : https://mathieubal.github.io/seconds-to-steal/v061/ . Paramètres seed, level, count, mode (B/BC), play=1. Pour servir localement, utiliser un serveur HTTP statique à la racine de experiments/team-heist ; WebGL et CDN Three.js requis. Le lien vers l'ancienne version est spécifique à GitHub Pages.
+
+## v0.7.1 — Contrôle gestuel
+
+Retour utilisateur : clic direct sur le voleur puis glisser la carte entière et déposer dans la direction voulue par rapport à celui-ci. Le dépôt n'est pas un ciblage de case ; distance définie uniquement par la carte (1 case normale, 2 sprint). La direction est calculée depuis les axes projetés de la caméra, avec zone neutre centrale de 24 px. Aperçu flèches/cases, annulation sans consommation si direction absente, obstacle, sortie du terrain ou geste annulé. Interaction : dépôt sur le terrain, action locale habituelle du moteur. Pointer Events pour souris et tactile ; clic sur flèches et boutons d'équipe conservé comme alternative. Pas de modification du moteur ni de l'équilibrage. 441 assertions de résolution directionnelle (9 configurations de projection et d'échelle, distances variées, restrictions, sprint et zone neutre) et syntaxe contrôlées. Aucun essai navigateur/tactile réel par l'assistant ; confirmer capture, taille des cibles et sensation du geste en playtest. Déploiement f6b1cf2d3238722fc75a90eefd4cfc5ea1bd81de.
