@@ -34,3 +34,19 @@ Tous les joueurs peuvent agir sur les voleurs communs. Pas d'attribution exclusi
 - Expérience comparative : conserver la v0.6.1 comme témoin, tester sur une branche et un plan identique B seul puis B+C, d'abord en solo avec deux voleurs proposés. Mesurer renouvellements manuels, temps sans action, diversité des actions, temps de parcours et plaisir perçu ; vérifier conservation des cartes y compris recharge, conflits et collisions, disponibilité du secours. Valider en navigateur avant généralisation multijoueur.
  
 Aucune modification de gameplay ni déploiement lors de ce cadrage.
+
+## Décision du concepteur — voleurs et difficulté
+
+Tous les voleurs ont les mêmes capacités pour le moment ; aucune classe ni capacité exclusive. Distinction visuelle uniquement proposée. Contrôle partagé confirmé. Le nombre de tuiles à explorer augmente selon la difficulté, avec une localisation inconnue de l'artefact et de la sortie. Distinguer tuile d'exploration (module de salle ou corridor) et case de déplacement (une case pour une carte normale).
+
+### Hypothèses d'équilibrage, non validées
+
+| Difficulté | Tuiles d'exploration | Coffres | Dalles temporelles | Portes verrouillées |
+|---|---:|---:|---:|---:|
+| Initiation | 6 | 2 | 2 | 1 |
+| Facile | 10 | 3 | 3 | 2 |
+| Normal | 16 | 4 | 4 | 3 |
+| Difficile | 24 | 6 | 5 | 5 |
+| Expert | 32 | 8 | 6 | 7 |
+
+Le nombre de tuiles est le budget total de modules du manoir, pas le nombre obligatoire à révéler. Générer un graphe connecté à partir de modules, avec embranchements et boucles, et révéler les modules au franchissement d'un accès. Une tuile peut comporter plusieurs cases (4×4 illustratif seulement). Ne pas dévoiler l'artefact ni la sortie finale au départ. Placer un artefact et une sortie distincte dans des modules non initiaux ; leurs positions restent indépendantes du thème de salle. Ne pas placer systématiquement ces objectifs au bout du chemin le plus long. Les budgets de ressources sont des hypothèses à calibrer selon les distances, le nombre de joueurs et les essais du deck B+C, et non des ratios définitifs. Les clés doivent être accessibles avant les portes qu'elles ouvrent ; conserver un trajet gratuit vers les objectifs pendant les premiers essais. Vérifier accessibilité, absence de chevauchement, seuils dégagés, boucles, distances utiles, distribution des objectifs, possibilité de retour/fuite et accessibilité des dalles. Tester à graine fixe la progression de la difficulté sur la longueur du chemin, les tuiles révélées et le temps consommé. Ne pas prétendre que la probabilité de découvrir les objectifs est uniforme : elle dépend de la génération, des embranchements et des choix du joueur. La condition de fuite (porteur seul ou tous les voleurs) et la connaissance de la sortie avant le vol restent à arbitrer. Aucune modification de gh-pages lors de ce cadrage.
