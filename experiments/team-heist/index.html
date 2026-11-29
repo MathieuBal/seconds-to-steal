@@ -60,7 +60,7 @@ async function api(payload){
  const sent=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
  try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,ruleset:10}),signal:controller.signal,cache:'no-store'});const data=await response.json();if(!response.ok&&!data.snapshot){const error=Error(data.error||'Serveur indisponible');error.status=response.status;throw error;}if(data.snapshot)data.snapshot.localReceived=performance.now(),data.snapshot.rtt=data.snapshot.localReceived-sent;return data;}finally{clearTimeout(timeout);}
 }
-function netButtons(disabled){for(const id of ['createRoom','joinRoom','startRoom'])$(id).disabled=disabled;}
+function netButtons(disabled){for(const id of ['createRoom','joinRoom','startRoom','soloTab','multiTab','start'])$(id).disabled=disabled;}
 function showLobby(snap){
  $('setup').hidden=true;$('lobby').hidden=false;$('roomCode').textContent=network.code;
  $('lobbyInfo').textContent=snap.players+' / '+snap.limit+' joueurs · Joueur '+(snap.you+1);
