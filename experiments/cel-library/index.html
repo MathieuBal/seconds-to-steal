@@ -7,16 +7,20 @@
 *{box-sizing:border-box}body{margin:0;background:#181923;color:#f0e1c9;font-family:system-ui,sans-serif}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.header{position:fixed;top:22px;left:26px;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.22em;color:#c2a473;font-weight:700}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,38px);margin:5px 0}p{margin:4px 0;font-size:12px;color:#c3b8a8}.tools{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:max-content;max-width:95vw;padding:8px;border:1px solid #635544;border-radius:10px;background:#25232ced;box-shadow:0 8px 28px #0006}button{font:inherit;font-size:12px;background:#36313b;color:#e8d6bc;border:1px solid #645647;border-radius:6px;padding:10px 14px;cursor:pointer}button[aria-pressed=true]{background:#463d30;border-color:#cfb57c;color:#fff1cd}button:focus-visible{outline:2px solid #46d8ca}#status{position:fixed;right:22px;top:24px;font-size:11px;color:#a9a8b5;text-align:right;pointer-events:none}#hover{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);font-size:12px;background:#1b1b25e8;padding:6px 12px;border-radius:5px;color:#e7d4b5;pointer-events:none;min-height:28px}#error{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);background:#302332;border:1px solid #a16b6b;padding:20px;max-width:85vw;display:none}@media(max-width:620px){.header{left:12px;top:14px}#status{right:12px;top:14px;font-size:9px}.tools{bottom:12px}button{padding:9px}#hover{bottom:110px}}
 
 #stage{touch-action:none}.header p{max-width:260px}#hud{position:fixed;top:82px;right:22px;display:flex;gap:7px;align-items:center;font-size:12px;color:#f0d8a6;background:#25232ce8;padding:9px 13px;border:1px solid #65523b;border-radius:7px;pointer-events:none}#hand{position:fixed;bottom:77px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3;max-width:96vw;align-items:end}#hand button{display:grid;justify-items:center;gap:4px;min-width:65px;min-height:74px;padding:7px 8px;background:linear-gradient(155deg,#534b59,#292936 75%);border-color:#b49a6c;box-shadow:0 5px 12px #0009;touch-action:manipulation;transition:transform .15s}#hand button:hover{transform:translateY(-5px)}#hand button b{font-size:26px;font-family:Georgia,serif;color:#e8c890;line-height:1}#hand button small{font-size:10px;color:#d5c6b4}#hand button[data-action=interact]{background:linear-gradient(155deg,#3c6a68,#26393f);border-color:#6caa9f}#hand button.used{animation:carduse .4s ease-out}#hand button.denied{animation:denied .25s ease}#hand button:disabled{opacity:.65;cursor:wait}#hover{bottom:166px;max-width:92vw;text-align:center;width:max-content}#notice{position:fixed;top:105px;left:50%;transform:translateX(-50%);background:#25232ce8;border:1px solid #635544;border-radius:7px;padding:8px 14px;font-size:12px;color:#f0d8a6;max-width:85vw;text-align:center;pointer-events:none}#notice:empty{display:none}#stage.drag-target{outline:3px solid #46d8ca;outline-offset:-3px}@keyframes carduse{45%{transform:translateY(-20px) rotate(-5deg);filter:brightness(1.5)}100%{transform:none}}@keyframes denied{25%,75%{transform:translateX(4px)}50%{transform:translateX(-4px)}}@media(max-width:620px){#hud{right:12px;top:57px}#hand{bottom:64px;gap:4px}#hand button{min-width:54px;min-height:62px;padding:5px}#hand button b{font-size:22px}#hover{bottom:138px}#notice{top:118px}.header p{max-width:170px}}
+
+#clockpanel{position:fixed;top:118px;right:22px;width:104px;background:#25232c;border:1px solid #65523b;border-radius:9px;text-align:center;padding:7px 5px;color:#f0d8a6;pointer-events:none}#glassview{height:106px;width:92px;margin:auto}#time{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}#clockhint{font-size:9px;color:#bbac98}#clockpanel.urgent{border-color:#e36c63;color:#ff8f85}#hand button{position:relative;border-radius:8px;min-width:69px;min-height:90px;padding:6px 7px 8px;background:radial-gradient(ellipse at 50% 35%,#71605c,#37313e 65%,#272731);border:1px solid #c7a777;outline:1px solid #43352e;outline-offset:-4px}#hand button:before{content:'I';font:9px Georgia,serif;color:#e2c498}#hand button[data-action=interact]:before{content:'✧'}#hand button b{font-size:29px;text-shadow:0 2px 4px #0008}#hand button small{font-family:Georgia,serif}#hand button.drawn{animation:drawcard .33s ease-out}#hand button.spent{opacity:0}#discard{align-self:center;color:#c7ae83;text-align:center;font-size:10px;min-width:46px;pointer-events:none}#discard b{display:block;font-size:19px}.flight{position:fixed;z-index:20;pointer-events:none;display:grid;place-items:center;background:#403847;border:1px solid #d8b77a;border-radius:8px;color:#ffe0a8;box-shadow:0 10px 24px #0009;font:26px Georgia,serif}#hover{bottom:183px}#sound[aria-pressed=true]{border-color:#6caa9f;color:#a5e3d5}.tools{gap:5px}.tools button{padding:8px 10px}@keyframes drawcard{from{transform:translateY(24px) scale(.83);opacity:0}to{transform:none;opacity:1}}@media(max-width:620px){#clockpanel{top:92px;right:12px;width:76px;padding:4px}#glassview{width:66px;height:78px}#time{font-size:16px}#hand button{min-width:45px;min-height:69px;padding:4px 5px}#hand button b{font-size:23px}#hand button small{font-size:9px}#discard{min-width:34px;font-size:9px}#hover{bottom:153px}#notice{top:85px;max-width:60vw}.tools button{padding:8px 6px;font-size:10px}}@media(prefers-reduced-motion:reduce){#hand button{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 01</div><h1>Bibliothèque occulte</h1><p>Atelier interactif v0.2 · clés et animations</p></div>
-<div id="status">7 × 7 / ATELIER 02<br><span id="fps"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
-<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong></div><div id="notice" role="status" aria-live="polite">Approche-toi du coffre pour trouver une clé.</div><div id="hand" aria-label="Cartes de test"><button draggable="true" data-action="N" aria-label="Nord : une case"><b>↗</b><small>Nord · 1</small></button><button draggable="true" data-action="E" aria-label="Est : une case"><b>↘</b><small>Est · 1</small></button><button draggable="true" data-action="S" aria-label="Sud : une case"><b>↙</b><small>Sud · 1</small></button><button draggable="true" data-action="W" aria-label="Ouest : une case"><b>↖</b><small>Ouest · 1</small></button><button draggable="true" data-action="interact" aria-label="Interagir"><b>✧</b><small>Interagir</small></button></div><div id="error" role="alert"></div>
+<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 03</div><h1>Bibliothèque occulte</h1><p>Atelier interactif v0.3 · le temps s'écoule</p></div>
+<div id="status">7 × 7 / ATELIER 03<br><span id="fps"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
+<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="restart">Rejouer</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong></div><div id="clockpanel"><div id="glassview" aria-hidden="true"></div><div id="time" role="timer">02:00</div><div id="clockhint">Prêt · première carte</div></div><div id="notice" role="status" aria-live="polite">Approche-toi du coffre pour trouver une clé.</div><div id="hand" aria-label="Cartes de test"><button draggable="true" data-action="N" aria-label="Nord : une case"><b>↗</b><small>Nord · 1</small></button><button draggable="true" data-action="E" aria-label="Est : une case"><b>↘</b><small>Est · 1</small></button><button draggable="true" data-action="S" aria-label="Sud : une case"><b>↙</b><small>Sud · 1</small></button><button draggable="true" data-action="W" aria-label="Ouest : une case"><b>↖</b><small>Ouest · 1</small></button><button draggable="true" data-action="interact" aria-label="Interagir"><b>✧</b><small>Interagir</small></button><div id="discard" aria-label="Cartes utilisées">♠<b id="usedCount">0</b>jouées</div></div><div id="error" role="alert"></div>
 <script type="module">
 const stage=document.querySelector('#stage'), error=document.querySelector('#error');
 let THREE;
+function tickClock(c,now){return c.deadline===null?c.total:Math.max(0,Math.min(c.total,c.deadline-now));}
+function advanceClock(c,now,flip=false){const remaining=tickClock(c,now);if(c.deadline!==null&&remaining<=0)return c;return flip?{...c,deadline:now+c.total-remaining,flips:c.flips+1}:{...c,deadline:c.deadline??now+c.total};}
 function stepGame(state,action,blocked){
  const no=message=>({state,kind:"reject",message});
  const ok=(next,kind,message)=>({state:next,kind,message});
@@ -33,7 +37,8 @@ function stepGame(state,action,blocked){
    if(!state.doorOpen)return no("Porte verrouillée : trouve la clé.");
   }
   if(annex(nx,nz)&&!state.doorOpen)return no("Porte verrouillée.");
-  return ok({...state,x:nx,z:nz},"move", "Déplacement : une case.");
+  const flip=nx===-2&&nz===2&&!state.plateUsed;
+  return ok({...state,x:nx,z:nz,plateUsed:!!state.plateUsed||flip},flip?"flip":"move",flip?"Dalle temporelle : sablier retourné !":"Déplacement : une case.");
  }
  if(action!=="interact")return no("Action inconnue.");
  if(Math.abs(x-2)+Math.abs(z+1)===1&&!state.chestOpen)return ok({...state,chestOpen:true,keys:state.keys+1},"chest","Clé trouvée dans le coffre !");
@@ -121,12 +126,28 @@ box(1,.26,1,'#312a36',x,-.13,z,annex);const tile=box(.974,.10,.974,'#b19b80',x,0
 }
 for(const [x,z,w,d] of [[4,-.49,1,.08],[4,.49,1,.08],[5.49,-.5,.08,2],[5,.49,1,.08],[5,-1.49,1,.08],[4.51,-1,.08,1]])box(w,.25,d,dark,x,.125,z,annex);
 const marker=mesh(new THREE.TorusGeometry(.28,.025,8,28),glow('#46d8ca'),1,.09,2);marker.rotation.x=-Math.PI/2;marker.castShadow=false;marker.receiveShadow=false;
+// HUD 3D : même renderer, second viewport, aucun deuxième contexte WebGL.
+const clockScene=new THREE.Scene();clockScene.background=new THREE.Color('#25232c');
+const clockCam=new THREE.OrthographicCamera(-1.10,1.10,1.28,-1.28,.1,20);clockCam.position.set(0,.24,5);clockCam.lookAt(0,0,0);
+clockScene.add(new THREE.HemisphereLight(0xffead6,0x62516a,1.6));const clockLight=new THREE.DirectionalLight(0xffddb0,2);clockLight.position.set(-3,5,4);clockScene.add(clockLight);
+const glass=new THREE.Group();clockScene.add(glass);
+for(const y of [-1.03,1.03]){cyl(.53,.53,.12,'#c09b56',0,y,0,glass,false,24);cyl(.45,.45,.09,'#49383e',0,y*.89,0,glass,false,24);}
+for(const x of [-.44,.44])for(const z of [-.28,.28])cyl(.038,.038,1.85,'#a98451',x,0,z,glass,false,10);
+const glassProfile=[[-.94,.38],[-.82,.43],[-.59,.39],[-.36,.25],[-.11,.085],[0,.055],[.11,.085],[.36,.25],[.59,.39],[.82,.43],[.94,.38]].map(([y,x])=>new THREE.Vector2(x,y));
+const shell=new THREE.Mesh(new THREE.LatheGeometry(glassProfile,32),new THREE.MeshBasicMaterial({color:0xb3e7e7,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false}));glass.add(shell);shell.renderOrder=5;
+const sandMat=new THREE.MeshBasicMaterial({color:0xe8bb69});
+const sandA=new THREE.Mesh(new THREE.ConeGeometry(.35,.77,24),sandMat),sandB=new THREE.Mesh(new THREE.ConeGeometry(.35,.77,24),sandMat);
+sandA.rotation.z=Math.PI;glass.add(sandA,sandB);
+const stream=new THREE.Mesh(new THREE.CylinderGeometry(.014,.011,.28,8),sandMat);clockScene.add(stream);
+const dustCount=36,dustPositions=new Float32Array(dustCount*3),dustSeeds=Array.from({length:dustCount},(_,i)=>[(i*1.71)%7-3.5,.25+(i*.397)%2.1,(i*2.17)%7-3.5,i*.73]);
+const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffd79b,size:.036,transparent:true,opacity:.48,depthWrite:false}));dust.frustumCulled=false;scene.add(dust);
+const revealParts=annex.children.map((o,i)=>({o,y:o.position.y,delay:Math.max(0,Math.min(.55,(o.position.x-4)*.26+(o.position.z===-1 ? .18 : 0)))}));
 const grid=new THREE.GridHelper(7,7,0x6d5547,0x6d5547);grid.position.y=.084;grid.visible=false;scene.add(grid);
 const hover=mesh(new THREE.PlaneGeometry(.91,.91),new THREE.MeshBasicMaterial({color:0x46d8ca,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}),0,.096,0);hover.rotation.x=-Math.PI/2;hover.visible=false;hover.castShadow=false;hover.receiveShadow=false;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(tiles.filter(tile=>!tile.userData.reveal||game.doorOpen),false)[0];hover.visible=!!hit;if(hit){const {x,z}=hit.object.userData;const key=id(x,z),solid=blocked.has(key);hover.position.set(x,.096,z);hover.material.color.set(solid?0xe36c63:0x46d8ca);document.querySelector('#hover').textContent=((x===game.x&&z===game.z)?'Voleur':(labels.get(key)||'Sol'))+' · '+(solid?'obstacle':'case libre');}else document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
 renderer.domElement.addEventListener('pointerleave',()=>{hover.visible=false;document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
-let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false},motion=null,noticeUntil=0;let high=false;
+let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false,plateUsed:false},motion=null,noticeUntil=0;let high=false;let clock={total:120000,deadline:null,flips:0},expired=false,flipAt=0,angle=0,usedCount=0;
 function resize(){const w=innerWidth,h=innerHeight,aspect=w/h,span=Math.max(game.doorOpen?13.5:11.8,(game.doorOpen?13.5:11.0)/aspect);camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.position.set(8,high?22:15,8);camera.lookAt(game.doorOpen ? .65 : 0,.45,0);camera.updateProjectionMatrix();renderer.setSize(w,h);}
 addEventListener('resize',resize);resize();
 function toggle(id,initial,fn){let active=initial;const b=document.getElementById(id);b.addEventListener('click',()=>{active=!active;b.setAttribute('aria-pressed',String(active));fn(active);});}
@@ -135,19 +156,41 @@ toggle('grid',false,v=>grid.visible=v);
 toggle('camera',false,v=>{high=v;resize();});
 const hand=document.querySelector('#hand'),notice=document.querySelector('#notice'),keyCount=document.querySelector('#keys');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let audio=null,soundOn=false;
+const soundButton=document.getElementById('sound');
+function enableAudio(){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio ||= new C();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch(e){}}
+soundButton.addEventListener('click',()=>{soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.textContent='Son : '+(soundOn?'on':'off');enableAudio();if(soundOn)sfx('card');});
+function sfx(kind){if(!soundOn||!audio||audio.state!=='running')return;const ctx=audio;const profiles={card:[440,170,.09,.045],step:[105,47,.08,.055],chest:[170,75,.23,.08],key:[760,1250,.24,.042],door:[130,58,.32,.075],flip:[300,850,.35,.045],reject:[140,95,.10,.035],end:[220,90,.55,.05]};const [a,b,d,v]=profiles[kind]||profiles.card;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=kind==='key'||kind==='flip'?'sine':'triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.015);}
+function flyCard(card){if(!card||reduced)return;const r=card.getBoundingClientRect(),d=document.getElementById('discard').getBoundingClientRect();const ghost=document.createElement('div');ghost.className='flight';ghost.textContent=card.querySelector('b').textContent;Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(ghost);card.classList.add('spent');const anim=ghost.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+ (d.left-r.left)+'px,'+(d.top-r.top)+'px) rotate(18deg) scale(.45)',opacity:0}],{duration:300,easing:'ease-in-out',fill:'forwards'});anim.onfinish=()=>{ghost.remove();card.classList.remove('spent','used','drawn');void card.offsetWidth;card.classList.add('drawn');};anim.oncancel=()=>{ghost.remove();card.classList.remove('spent');};}
+document.getElementById('restart').addEventListener('click',()=>location.reload());
+function expire(){if(expired)return;expired=true;notify('Temps écoulé. Rejoue pour recommencer.');noticeUntil=0;for(const b of hand.querySelectorAll('button'))b.disabled=true;sfx('end');}
+function renderClock(now){
+ const remaining=tickClock(clock,now),ratio=remaining/clock.total,seconds=Math.ceil(remaining/1000);
+ const time=document.getElementById('time'),label=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(time.textContent!==label)time.textContent=label;
+ document.getElementById('clockpanel').classList.toggle('urgent',seconds<=15);document.getElementById('clockhint').textContent=expired?'Temps écoulé':clock.deadline===null?'Prêt · première carte':'Temps restant';
+ const flipU=flipAt?Math.min(1,(now-flipAt)/700):1;const ease=flipU*flipU*(3-2*flipU);glass.rotation.z=angle+(clock.flips*Math.PI-angle)*ease;if(flipU>=1)angle=clock.flips*Math.PI;
+ const af=clock.flips%2?1-ratio:ratio,bf=1-af;
+ function sand(o,f,top){const q=Math.cbrt(Math.max(0,f));o.visible=f>.001;o.scale.set(q,q,q);o.position.y=top ? .09+.385*q : -.90+.385*q;}
+ sand(sandA,af,true);sand(sandB,bf,false);stream.visible=clock.deadline!==null&&!expired&&flipU>=1;stream.position.y=0;
+ const r=document.getElementById('glassview').getBoundingClientRect(),y=innerHeight-r.bottom;
+ renderer.setScissorTest(true);renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);renderer.render(clockScene,clockCam);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);
+}
 function notify(message){notice.textContent=message;noticeUntil=performance.now()+4300;}
 function play(action){
- if(motion)return;
+ if(motion||expired)return;
+ enableAudio();const now=performance.now();if(clock.deadline!==null&&tickClock(clock,now)<=0){expire();return;}
  const before=game,result=stepGame(game,action,blocked);const card=hand.querySelector('[data-action="'+action+'"]');
  if(card){card.classList.remove('used','denied');void card.offsetWidth;card.classList.add(result.kind==='reject'?'denied':'used');}
- notify(result.message);if(result.kind==='reject')return;
+ notify(result.message);if(result.kind==='reject'){sfx('reject');return;}
+ clock=advanceClock(clock,now,result.kind==='flip');if(result.kind==='flip'){flipAt=now;angle=(clock.flips-1)*Math.PI;labels.set('-2,2','Dalle consommée');plate.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial&&!o.userData.ink)o.material=new THREE.MeshBasicMaterial({color:'#52656b'});});}
+ usedCount++;document.getElementById('usedCount').textContent=usedCount;flyCard(card);sfx('card');
  game=result.state;keyCount.textContent=game.keys;
- if(result.kind==='move')thief.rotation.y=Math.atan2(game.x-before.x,game.z-before.z);
+ if(result.kind==='move'||result.kind==='flip')thief.rotation.y=Math.atan2(game.x-before.x,game.z-before.z);
  if(result.kind==='chest')thief.rotation.y=Math.atan2(2-game.x,-1-game.z);
  if(result.kind==='door')thief.rotation.y=Math.atan2(3.52-game.x,-game.z);
- motion={kind:result.kind,from:before,to:game,start:performance.now(),duration:reduced?110:result.kind==='move'?400:760};
+ motion={kind:result.kind,from:before,to:game,start:now,duration:reduced?110:result.kind==='move'?450:result.kind==='flip'?700:result.kind==='door'?980:760,sounded:false,foot:0};
  if(result.kind==='chest'){labels.set('2,-1','Coffre ouvert');keyModel.visible=true;}
- if(result.kind==='door'){labels.set('3,0','Porte ouverte');annex.visible=true;resize();}
+ if(result.kind==='door'){labels.set('3,0','Porte ouverte');annex.visible=true;for(const p of revealParts){p.o.visible=reduced;p.o.position.y=p.y-(reduced?0:.6);}resize();}
  for(const button of hand.querySelectorAll('button'))button.disabled=true;
 }
 hand.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)play(b.dataset.action);});
@@ -158,21 +201,22 @@ stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('dra
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const action={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W',e:'interact'}[e.key];if(action){e.preventDefault();play(action);}});
 let count=0,last=performance.now(),start=last;noticeUntil=start+6500;
 renderer.setAnimationLoop(()=>{
- const now=performance.now(),t=(now-start)/1000;let gait=0,reach=0,bob=0;
+ const now=performance.now(),t=(now-start)/1000;let gait=0,reach=0,bob=0;if(clock.deadline!==null&&tickClock(clock,now)<=0)expire();
  if(motion){
   const m=motion,u=Math.min(1,(now-m.start)/m.duration),ease=u*u*(3-2*u);
-  if(m.kind==='move'){
+  if(m.kind==='move'||m.kind==='flip'){
+   if(u>=.18&&m.foot===0){sfx('step');m.foot=1;}if(u>=.65&&m.foot===1){sfx('step');m.foot=2;}if(m.kind==='flip'&&u>=.55&&!m.sounded){sfx('flip');m.sounded=true;}
    thief.position.x=THREE.MathUtils.lerp(m.from.x,m.to.x,ease);thief.position.z=THREE.MathUtils.lerp(m.from.z,m.to.z,ease);
    gait=reduced?0:Math.sin(u*Math.PI*4)*.57;bob=reduced?0:Math.abs(Math.sin(u*Math.PI*2))*.065;
   }else{
    reach=reduced?0:Math.sin(u*Math.PI)*.75;
-   if(m.kind==='chest'){lid.rotation.x=-1.38*ease;keyModel.position.y=.72+ease*.85;keyModel.rotation.y=t*2.8;}
-   if(m.kind==='door')door.rotation.y=1.48*ease;
+   if(m.kind==='chest'){lid.rotation.x=-1.38*ease;keyModel.position.y=.72+ease*.85;keyModel.rotation.y=t*2.8;if(!m.sounded&&u>=.18){sfx('chest');m.sounded=true;}if(m.foot===0&&u>=.72){sfx('key');m.foot=1;}}
+   if(m.kind==='door'){door.rotation.y=1.48*ease;if(!m.sounded&&u>=.1){sfx('door');m.sounded=true;}for(const p of revealParts){const v=reduced?1:Math.max(0,Math.min(1,(u-p.delay)/.45));p.o.visible=v>0;p.o.position.y=p.y-(1-v*v*(3-2*v))*.6;}}
   }
   if(u>=1){
    thief.position.x=game.x;thief.position.z=game.z;
    if(m.kind==='chest')keyModel.visible=false;
-   motion=null;for(const b of hand.querySelectorAll('button'))b.disabled=false;
+   motion=null;for(const b of hand.querySelectorAll('button'))b.disabled=expired;
   }
  }
  const breathe=reduced?0:Math.sin(t*2.6)*.018;
@@ -182,7 +226,8 @@ renderer.setAnimationLoop(()=>{
  marker.position.set(thief.position.x,.09,thief.position.z);
  gem.rotation.y=t*.7;gem.position.y=1.12+(reduced?0:Math.sin(t*2)*.045);flame.scale.y=1.7+(reduced?0:Math.sin(t*8)*.12);
  if(noticeUntil&&now>noticeUntil){notice.textContent='';noticeUntil=0;}
- renderer.render(scene,camera);count++;if(now-last>1000){document.getElementById('fps').textContent=Math.round(count*1000/(now-last))+' FPS · '+renderer.info.render.calls+' appels';count=0;last=now;}
+ for(let i=0;i<dustCount;i++){const [x,y,z,p]=dustSeeds[i];dustPositions[i*3]=x+(reduced?0:Math.sin(t*.23+p)*.25);dustPositions[i*3+1]=y+(reduced?0:Math.sin(t*.33+p)*.18);dustPositions[i*3+2]=z+(reduced?0:Math.cos(t*.19+p)*.25);}dustGeo.attributes.position.needsUpdate=true;
+ renderer.render(scene,camera);const calls=renderer.info.render.calls;renderClock(now);count++;if(now-last>1000){document.getElementById('fps').textContent=Math.round(count*1000/(now-last))+' FPS · '+calls+' appels scène';count=0;last=now;}
 });
 }
 try{THREE=await import('three');boot();}catch(e){error.style.display='block';error.textContent='Impossible de démarrer la scène WebGL : '+e.message;console.error(e);}
