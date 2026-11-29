@@ -4,7 +4,7 @@ const VALID_CODE=/^[A-Z2-9]{10}$/;
 const TOKEN=/^[a-f0-9]{64}$/;
 const MAX_AGE=4*60*60*1000;
 function newRoom({level,mode,limit,seed,token,ruleset=8},now){
- if(![8,9].includes(ruleset)||!Object.hasOwn(E.LEVELS,level)||!['B','BC'].includes(mode)||!Number.isInteger(limit)||limit<2||limit>4||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!TOKEN.test(token))throw Error('Configuration invalide');
+ if(![8,9,10].includes(ruleset)||!Object.hasOwn(E.LEVELS,level)||!['B','BC'].includes(mode)||!Number.isInteger(limit)||limit<2||limit>4||!Number.isInteger(seed)||seed<0||seed>0xffffffff||!TOKEN.test(token))throw Error('Configuration invalide');
  return {ruleset,level,mode,limit,seed,phase:'lobby',players:[{token,last:0,request:null}],game:null,decks:[],clock:null,locks:[],revisions:[],finished:null,created:now,expires:now+MAX_AGE};
 }
 function playerIndex(room,token){return TOKEN.test(token||'')?room.players.findIndex(p=>p.token===token):-1;}
