@@ -18,13 +18,13 @@ Deno.serve(async(req)=>{
   const raw=await req.text();if(raw.length>4096)return reply({error:'Requête trop grande'},413);
   let body;try{body=JSON.parse(raw)}catch{return reply({error:'JSON invalide'},400);}
   if(!body||typeof body.token!=='string'||!P.TOKEN.test(body.token))return reply({error:'Session invalide'},403);
-  const token=await hash(body.token),now=Date.now();
+  const token=await hash(body.token),now=Date.now(),ruleset=body.ruleset??8;if(![8,9].includes(ruleset))return reply({error:'Version du jeu non compatible. Actualise la page.'},409);
   if(body.kind==='create'){
-   let room;try{room=P.newRoom({level:body.level,mode:body.mode,limit:body.limit,seed:crypto.getRandomValues(new Uint32Array(1))[0],token},now)}catch{return reply({error:'Configuration invalide'},400);}
+   let room;try{room=P.newRoom({level:body.level,mode:body.mode,limit:body.limit,seed:crypto.getRandomValues(new Uint32Array(1))[0],token,ruleset},now)}catch{return reply({error:'Configuration invalide'},400);}
    const c=code(token);const existing=await db('sts_v08_rooms?code=eq.'+c+'&select=payload,version');
-   if(existing[0]&&existing[0].payload.expires>now){const j=P.playerIndex(existing[0].payload,token);if(j<0)return reply({error:'Code déjà utilisé. Recommence.'},409);return reply({code:c,snapshot:P.snapshot(existing[0].payload,j,Number(existing[0].version),Date.now())});}
+   if(existing[0]&&existing[0].payload.expires>now){if((existing[0].payload.ruleset??8)!==ruleset)return reply({error:'Version du salon différente.'},409);const j=P.playerIndex(existing[0].payload,token);if(j<0)return reply({error:'Code déjà utilisé. Recommence.'},409);return reply({code:c,snapshot:P.snapshot(existing[0].payload,j,Number(existing[0].version),Date.now())});}
    const ok=await db('rpc/sts_v08_admit','POST',{p_code:c,p_payload:room,p_expiry:new Date(room.expires).toISOString()});
-   if(!ok){const rows=await db('sts_v08_rooms?code=eq.'+c+'&select=payload,version');const row=rows[0];if(row&&row.payload.expires>Date.now()){const j=P.playerIndex(row.payload,token);if(j>=0)return reply({code:c,snapshot:P.snapshot(row.payload,j,Number(row.version),Date.now())});}return reply({error:'Capacité des salons atteinte. Réessaie plus tard.'},429);}
+   if(!ok){const rows=await db('sts_v08_rooms?code=eq.'+c+'&select=payload,version');const row=rows[0];if(row&&row.payload.expires>Date.now()&&(row.payload.ruleset??8)===ruleset){const j=P.playerIndex(row.payload,token);if(j>=0)return reply({code:c,snapshot:P.snapshot(row.payload,j,Number(row.version),Date.now())});}return reply({error:'Capacité des salons atteinte. Réessaie plus tard.'},429);}
    return reply({code:c,snapshot:P.snapshot(room,0,0,Date.now())});
   }
   const c=String(body.code||'').toUpperCase();if(!P.VALID_CODE.test(c))return reply({error:'Code invalide'},400);
@@ -32,7 +32,7 @@ Deno.serve(async(req)=>{
   for(let attempt=0;attempt<5;attempt++){
    const rows=await db(filter+'&select=payload,version');const row=rows[0];
    if(!row||Date.now()>=row.payload.expires)return body.kind==='leave'?reply({left:true}):reply({error:'Salon introuvable ou expiré'},404);
-   const room=row.payload,i=P.playerIndex(room,token),version=Number(row.version),t=Date.now();
+   const room=row.payload;if((room.ruleset??8)!==ruleset)return reply({error:'Version du salon différente. Utilise la même version du jeu que ton équipe.'},409);const i=P.playerIndex(room,token),version=Number(row.version),t=Date.now();
    if(body.kind==='poll'){if(i<0)return reply({error:'Accès refusé'},403);return reply({code:c,snapshot:P.snapshot(room,i,version,t)});}
    let next,j=i,message='';
    if(body.kind==='leave'){
