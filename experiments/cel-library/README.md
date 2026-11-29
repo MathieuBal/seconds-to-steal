@@ -17,3 +17,13 @@ Respiration et mouvement de cape au repos, marche articulée et interpolée, ori
 
 ## Hors périmètre
 Sablier fonctionnel, pioche et défausse définitives, règles des cartes spéciales, génération complète, réseau. La mécanique des clés est une proposition expérimentale : type et nombre de clés, consommation, emplacements, raccourcis et équilibrage restent à valider. Le passage actuel est une petite annexe, non un raccourci reliant deux branches. Aucun choix définitif de moteur.
+
+## v0.3 — Le temps s'écoule
+
+Déploiement : `f1db090` sur gh-pages ; source `d096ee6` dans PR #9. Les blobs source et déploiement sont identiques.
+
+- Sablier véritablement 3D dans un second viewport du même renderer, durée expérimentale 120 s, départ à la première action valide. La dalle (-2,2) se consomme au premier passage et inverse le temps restant et écoulé : un retournement trop tôt est défavorable. Expiration bloquante ; Rejouer relance la scène. Aucun objectif de victoire complet.
+- Cartes redessinées : transfert visuel vers défausse, compteur et remplacement par la même carte. Ce cycle est un banc d'essai, pas une pioche définitive.
+- Pas synchronisés, effets audio synthétiques facultatifs (Son : off par défaut), poussières, révélation progressive du passage ; contours et grille conservés.
+- Test : depuis le départ, Ouest trois fois active la dalle. Attendre suffisamment avant de l'activer ; l'essai de retournement immédiat laisse peu de temps. Le parcours coffre/porte de v0.2 est toujours disponible.
+- Contrôle : analyse syntaxique du script et 21 assertions exécutées sur les fonctions extraites du code final (déplacement, obstacles, clés, portes, dalle à usage unique, compte à rebours, inversion et expiration). Aucun test WebGL/audio en navigateur effectué par l'assistant. Vérifier cadrage du HUD, fluidité, animation et audio sur les appareils réels.
