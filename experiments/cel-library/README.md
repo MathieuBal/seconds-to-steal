@@ -27,3 +27,19 @@ Déploiement : `f1db090` sur gh-pages ; source `d096ee6` dans PR #9. Les blobs s
 - Pas synchronisés, effets audio synthétiques facultatifs (Son : off par défaut), poussières, révélation progressive du passage ; contours et grille conservés.
 - Test : depuis le départ, Ouest trois fois active la dalle. Attendre suffisamment avant de l'activer ; l'essai de retournement immédiat laisse peu de temps. Le parcours coffre/porte de v0.2 est toujours disponible.
 - Contrôle : analyse syntaxique du script et 21 assertions exécutées sur les fonctions extraites du code final (déplacement, obstacles, clés, portes, dalle à usage unique, compte à rebours, inversion et expiration). Aucun test WebGL/audio en navigateur effectué par l'assistant. Vérifier cadrage du HUD, fluidité, animation et audio sur les appareils réels.
+
+
+## v0.4 — Le cabinet des reliques
+
+Déploiement : e831c16 sur gh-pages ; source 997ede0 dans PR #9. SHA de blob identique entre les deux fichiers HTML au déploiement.
+
+Carte fixe de préproduction : bibliothèque 7×7, cabinet 5×5, corridor nord gratuit de 11 cases et raccord est d'une case derrière une porte verrouillée. Le cabinet est accessible sans clé. Révélation progressive des zones, caméra accompagnant le joueur, grille optionnelle étendue aux nouvelles cases, mobilier bloquant et relique animée. Le coffre et la clé sont facultatifs. Objectif : prendre la relique depuis une case orthogonalement adjacente, puis rejoindre la sortie sud (1,3) et jouer Interagir avant expiration. Le chronomètre se fige à la victoire, écran de résultat et rejouer.
+
+### Parcours court de test
+Est, Nord, Nord, Interagir (coffre), Est, Interagir (porte), Est × 5, Interagir (relique), Ouest × 5, Sud × 3, Ouest × 2, Interagir (sortie). Les déplacements restent d'une case. Attendre la fin de chaque animation. Son optionnel.
+
+### Parcours gratuit
+Depuis le départ, Nord × 3, Ouest, Nord × 2 pour atteindre la sortie nord. Nord × 2, Est × 7, Sud × 4 pour atteindre une case adjacente à la relique. Interagir ; retourner par le corridor et rejoindre la sortie sud. Pas de clé obligatoire.
+
+### Contrôle qualité
+Le script complet a été analysé syntaxiquement ; 92 assertions ont été exécutées sur les fonctions extraites du code final, y compris les étapes de deux parcours gagnants, collisions, ouverture unique, clé consommée, refus de sortie sans relique, collecte unique, blocage après victoire et calcul temporel. La vérification visuelle WebGL, les transitions de caméra et les performances restent à effectuer en navigateur réel. Aucune génération procédurale, pioche définitive, multijoueur ou migration originale n'est réalisée. L'architecture, les tailles et le lore sont expérimentaux ; la DA cel-shading est retenue.
