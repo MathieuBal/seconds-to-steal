@@ -1,2 +1,2 @@
-// Local bridge. The Edge Function bundle includes the actual shared engine at this path.
-export * from '../engine.mjs';
+// Local bridge for authoritative multiplayer rules. Legacy ruleset 8 remains the default.
+export * from '../engine-v09.mjs';
