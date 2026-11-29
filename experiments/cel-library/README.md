@@ -1,24 +1,19 @@
-# Atelier 01 — Bibliothèque occulte
+# Atelier 02 — Bibliothèque occulte interactive (v0.2)
 
-Expérience graphique isolée, liée à #3 et #4. Ce n'est ni la migration de Sablier, ni un moteur définitif, ni une vertical slice jouable.
+Références : #3, #4, #5. La direction artistique cel-shading a été approuvée lors du retour utilisateur. Cette scène est une expérimentation indépendante, pas une migration des sources Sablier.
 
-## Lancer
-Télécharger `index.html` depuis GitHub, puis l'ouvrir dans un navigateur moderne avec WebGL et une connexion Internet (Three.js 0.160.0 est importé via jsDelivr). En cas de restriction du navigateur, servir le dossier avec `python -m http.server 8000`, puis ouvrir `http://localhost:8000`.
+## Tester
+https://mathieubal.github.io/seconds-to-steal/ — branche gh-pages, même contenu que index.html de cette branche au moment de la publication v0.2. Three.js 0.160.0 via jsDelivr, WebGL requis.
 
-## Comparer
-- Contours : activer/désactiver les contours sélectifs.
-- Grille : afficher/masquer le quadrillage.
-- Vue haute : changer l'élévation de la caméra orthographique.
-- Survol : identifier l'état logique d'une case (libre ou bloquante).
-- Compteurs FPS/appels de rendu : mesures locales indicatives, pas un benchmark certifié.
+Sur ordinateur, cliquer ou glisser-déposer les cartes sur le terrain ; sur mobile, toucher les cartes. Les flèches du clavier suivent les directions cardinales (E = +x, N = -z), E minuscule permet d'interagir. Les cartes sont réutilisables uniquement pour ce test. Contours, grille et vue haute sont conservés.
 
-## Contenu
-Grille 7 × 7, tuiles volumétriques, trois ouvertures, murs avant abaissés, mobilier, coffre, dalle temporelle, voleur statique, cristal animé. Géométries procédurales de préproduction, matériaux toon par paliers, éclairage et ombres portées. Pas de cartes, de déplacement, de sablier fonctionnel ni de réseau.
+Parcours de test depuis le départ : Est, Nord, Nord, Interagir (coffre), Est, Interagir (porte), Est, Est, Nord. La porte est verrouillée jusqu'à obtention de la clé ; la clé est consommée et le passage de trois cases révélé.
 
-## Contrôle qualité
-- Vérification statique des éléments principaux du fichier et de la présence des contrôles.
-- Exécution navigateur et inspection visuelle non réalisées : accès réseau sortant indisponible dans l'environnement de test. À réaliser avant validation ou fusion.
-- Vérifier le chargement CDN, la compilation des shaders, le cadrage desktop/mobile, la visibilité du personnage, les contours, les états de survol et la fluidité.
+## Animation
+Respiration et mouvement de cape au repos, marche articulée et interpolée, orientation, geste d'interaction, coffre à charnière, apparition de la clé, porte à pivot, réaction des cartes et de la bougie. Les mouvements logiques sont indépendants de l'interpolation visuelle. Durées et modèles provisoires.
 
-## Décisions provisoires
-Three.js uniquement pour ce spike ; aucun choix de moteur définitif. Modèles géométriques temporaires, palette et proportions à revoir après inspection. Aucun changement à la logique de Sablier.
+## Validation
+13 assertions exécutées sur la fonction pure stepGame avant publication : action distante refusée, déplacement d'une case, collision, passage verrouillé, clé manquante, obtention unique, consommation, accès et limites du passage, retour, action invalide. Le résultat ne couvre pas le rendu WebGL, les interactions navigateur ni les performances. La scène n'a pas été exécutée en navigateur par l'assistant ; retours du concepteur nécessaires. Le contenu source et celui de gh-pages ont été comparés par SHA de blob et sont identiques à la publication.
+
+## Hors périmètre
+Sablier fonctionnel, pioche et défausse définitives, règles des cartes spéciales, génération complète, réseau. La mécanique des clés est une proposition expérimentale : type et nombre de clés, consommation, emplacements, raccourcis et équilibrage restent à valider. Le passage actuel est une petite annexe, non un raccourci reliant deux branches. Aucun choix définitif de moteur.
