@@ -20,13 +20,13 @@ const url=new URL(location.href),raw=url.searchParams.get('seed'),seed=raw!==nul
 if(E.LEVELS[url.searchParams.get('level')])$('difficulty').value=url.searchParams.get('level');
 if(['1','2','3','4'].includes(url.searchParams.get('count')))$('count').value=url.searchParams.get('count');
 if(['B','BC'].includes(url.searchParams.get('mode')))$('mode').value=url.searchParams.get('mode');
-function launch(newSeed,showMenu=false){const u=new URL(location.href);u.searchParams.set('seed',String(newSeed));u.searchParams.set('level',$('difficulty').value);u.searchParams.set('count',$('count').value);u.searchParams.set('mode',$('mode').value);if(showMenu)u.searchParams.delete('play');else u.searchParams.set('play','1');location.assign(u);}
+function launch(newSeed,showMenu=false){const u=new URL(location.href);u.searchParams.delete('room');u.searchParams.set('seed',String(newSeed));u.searchParams.set('level',$('difficulty').value);u.searchParams.set('count',$('count').value);u.searchParams.set('mode',$('mode').value);if(showMenu)u.searchParams.delete('play');else u.searchParams.set('play','1');location.assign(u);}
 const fresh=()=>{let n=crypto.getRandomValues(new Uint32Array(1))[0];return n===seed?(n+1)>>>0:n;};
 $('start').onclick=()=>launch(seed);$('restart').onclick=$('again').onclick=()=>launch(seed);$('newplan').onclick=$('another').onclick=()=>launch(fresh());$('menu').onclick=$('back').onclick=()=>launch(seed,true);
 
 const endpoint='https://cepmzlrykhoswohzvojz.supabase.co/functions/v1/sts-room-v08';
 const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
-let network=null,netBusy=false,netTimer=null,netApply=null,netStarting=false;
+let network=null,netBusy=false,netTimer=null,netApply=null,netStarting=false,pollInFlight=null,pendingCommand=false;
 const roomParam=(url.searchParams.get('room')||'').toUpperCase();
 function netStatus(msg){$('netStatus').textContent=msg;}
 function sessionKey(code){return 'sts-v08:'+code;}
@@ -43,7 +43,7 @@ function showLobby(snap){
  $('startRoom').hidden=snap.you!==0;$('startRoom').disabled=snap.players!==snap.limit||netBusy;
  $('lobbyHint').textContent=snap.you===0?'Partage le code ou le lien, puis lance la partie.':'En attente du lancement par l’hôte.';
 }
-function schedulePoll(){clearTimeout(netTimer);if(network&&!network.done)netTimer=setTimeout(poll,network.snapshot?.phase==='lobby'?1500:850);}
+function schedulePoll(){clearTimeout(netTimer);if(network&&!network.done&&!pendingCommand)netTimer=setTimeout(poll,network.snapshot?.phase==='lobby'?1500:850);}
 async function receive(data){
  if(!network||!data.snapshot)return;const snap=data.snapshot;if(network.snapshot&&snap.version<network.snapshot.version)return;
  network.snapshot=snap;network.received=performance.now();
@@ -52,10 +52,9 @@ async function receive(data){
  else if(netApply)netApply(snap,data.message||data.error||'');
 }
 async function poll(){
- if(!network||network.done)return;if(netBusy){schedulePoll();return;}netBusy=true;
- try{const data=await api({kind:'poll',code:network.code,token:network.token});await receive(data);netStatus('Connecté');}
- catch(e){netStatus('Connexion interrompue · reconnexion automatique');}
- finally{netBusy=false;if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
+ if(!network||network.done||pendingCommand)return;if(netBusy){schedulePoll();return;}netBusy=true;
+ pollInFlight=(async()=>{try{const data=await api({kind:'poll',code:network.code,token:network.token});await receive(data);netStatus('Connecté');}catch(e){netStatus('Connexion interrompue · reconnexion automatique');}finally{netBusy=false;if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);}})();
+ try{await pollInFlight;}finally{pollInFlight=null;schedulePoll();}
 }
 async function enterRoom(kind){
  if(netBusy||network)return;const c=$('joinCode').value.trim().toUpperCase();if(kind==='join'&&!/^[A-Z2-9]{10}$/.test(c)){netStatus('Saisis un code de 10 caractères.');return;}
@@ -65,18 +64,19 @@ async function enterRoom(kind){
  finally{netBusy=false;netButtons(false);if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
 }
 async function sendCommand(kind,extra={}){
- if(!network||network.done||netBusy||!network.snapshot)return false;
- netBusy=true;clearTimeout(netTimer);netStatus('Action en cours…');
+ if(!network||network.done||pendingCommand||!network.snapshot)return false;
+ pendingCommand=true;clearTimeout(netTimer);if(pollInFlight)await pollInFlight;if(network.done){pendingCommand=false;return false;}
+ netBusy=true;netStatus('Action en cours…');
  const command={kind,code:network.code,token:network.token,seq:network.snapshot.next,request:hex(16),...extra};
  try{let data;try{data=await api(command);}catch(e){data=await api(command);}await receive(data);netStatus(data.error||'Connecté');return !data.error;}
  catch(e){netStatus(e.message||'Connexion interrompue');return false;}
- finally{netBusy=false;if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
+ finally{netBusy=false;pendingCommand=false;if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
 }
 $('createRoom').onclick=()=>enterRoom('create');$('joinRoom').onclick=()=>enterRoom('join');$('startRoom').onclick=()=>sendCommand('start');
 $('shareRoom').onclick=async()=>{const u=new URL(location.href);u.search='';u.searchParams.set('room',network.code);try{if(navigator.share)await navigator.share({title:'Seconds to Steal',url:u.href});else{await navigator.clipboard.writeText(u.href);netStatus('Lien copié.');}}catch{netStatus('Partage le code '+network.code);}};
 function leaveRoom(){clearTimeout(netTimer);if(network)network.done=true;const u=new URL(location.href);u.search='';location.assign(u);}
 $('leaveRoom').onclick=leaveRoom;
-if(roomParam){$('joinCode').value=roomParam;if(readToken(roomParam))enterRoom('join');}
+if(roomParam){$('joinCode').value=roomParam;if(readToken(roomParam))enterRoom('join');else netStatus('Invitation reçue · rejoins le salon.');}
 
 function resolveDirection(origin,vectors,point,actions,deadZone=24){
  const dx=point.x-origin.x,dy=point.y-origin.y,length=Math.hypot(dx,dy);
@@ -183,9 +183,9 @@ $('deckCount').textContent='Pioche '+deck.draw.length+' · Défausse '+deck.disc
 const options=$('exchangeOptions');options.hidden=!exchangeMode;options.replaceChildren();if(exchangeMode){if(selected<0)options.textContent='Choisis une carte à échanger';else for(const a of E.BASE){const b=document.createElement('button');b.textContent=icons[a];b.disabled=E.exchange(deck,selected,a,0)===deck;b.onclick=()=>swap(a);options.append(b);}}
 renderMap();}
 $('exchange').onclick=()=>{if(gesture)return;exchangeMode=!exchangeMode;selected=-1;renderUI();};
-function swap(action){if(!exchangeMode||selected<0||motion||expired||game.won||netBusy)return;if(online){const i=selected;exchangeMode=false;selected=-1;sendCommand('exchange',{slot:i,card:deck.hand[i],action}).then(ok=>{if(!ok)notify('Échange refusé · réessaie.');if(!gesture)renderUI();});return;}if(!E.remaining(clock,performance.now())){end(false);return;}const n=E.exchange(deck,selected,action,performance.now());if(n===deck)return;const now=performance.now();clock=E.clockAction(clock,now);clock.deadline-=1000;deck=E.rescue(plan,game,n,now);exchangeMode=false;selected=-1;notify('Carte échangée · 1 seconde');renderUI();}
+function swap(action){if(!exchangeMode||selected<0||motion||expired||game.won||pendingCommand)return;if(online){const i=selected;exchangeMode=false;selected=-1;sendCommand('exchange',{slot:i,card:deck.hand[i],action}).then(ok=>{if(!ok)notify($('netStatus').textContent||'Échange refusé · réessaie.');if(!gesture)renderUI();});return;}if(!E.remaining(clock,performance.now())){end(false);return;}const n=E.exchange(deck,selected,action,performance.now());if(n===deck)return;const now=performance.now();clock=E.clockAction(clock,now);clock.deadline-=1000;deck=E.rescue(plan,game,n,now);exchangeMode=false;selected=-1;notify('Carte échangée · 1 seconde');renderUI();}
 function syncObjects(){for(const [id,v] of objectViews){const o=plan.objects[id];if(v.gem)v.gem.visible=!game.taken.includes(id);if(o.type==='plate'&&game.usedPlates.includes(id)){v.ring.material=glow('#52656b');v.ring2.material=glow('#52656b');}if(o.type==='exit'){v.ring.material=glow(E.ready(game)?teal:gold);v.arrow.material=v.ring.material;}if(v.lid&&game.opened.includes(id))v.lid.rotation.x=-1.38;}for(const [id,v] of doorViews)if(game.unlocked.includes(id))v.panel.rotation.y=1.48;for(const a of game.actors)actors[a.id].carry.visible=a.artifact!==null&&!a.escaped;}
-function play(i,action){if(gesture||motion||expired||game.won||exchangeMode||netBusy)return;if(online){const card=deck.hand[i];if(!E.TYPES[card]?.actions.includes(action))return;sendCommand('play',{actor:active,slot:i,card,action}).then(ok=>{if(!ok)notify('Action refusée · carte conservée.');if(!gesture)renderUI();});return;}const now=performance.now();if(!E.remaining(clock,now)){end(false);return;}const type=deck.hand[i];if(!Number.isInteger(i)||!E.TYPES[type]?.actions.includes(action))return;const r=E.act(plan,game,active,action);if(!r.ok){notify(r.message);sound('reject');return;}const old=game.actors[active],id=active;game=r.state;const next=game.actors[id];deck=E.rescue(plan,game,E.playCard(deck,i,action,now,mode),now);clock=E.clockAction(clock,now,r.flips?.length||0);if(r.flips?.length){flipFrom=(clock.flips-r.flips.length)*Math.PI;flipAt=now;}
+function play(i,action){if(gesture||motion||expired||game.won||exchangeMode||pendingCommand)return;if(online){const card=deck.hand[i];if(!E.TYPES[card]?.actions.includes(action))return;sendCommand('play',{actor:active,slot:i,card,action}).then(ok=>{if(!ok)notify($('netStatus').textContent||'Action refusée · carte conservée.');if(!gesture)renderUI();});return;}const now=performance.now();if(!E.remaining(clock,now)){end(false);return;}const type=deck.hand[i];if(!Number.isInteger(i)||!E.TYPES[type]?.actions.includes(action))return;const r=E.act(plan,game,active,action);if(!r.ok){notify(r.message);sound('reject');return;}const old=game.actors[active],id=active;game=r.state;const next=game.actors[id];deck=E.rescue(plan,game,E.playCard(deck,i,action,now,mode),now);clock=E.clockAction(clock,now,r.flips?.length||0);if(r.flips?.length){flipFrom=(clock.flips-r.flips.length)*Math.PI;flipAt=now;}
 for(const room of game.seen)buildRoom(room,now);const v=actors[id];if(r.kind==='move')v.thief.rotation.y=Math.atan2(next.x-old.x,next.z-old.z);else if(r.object!==undefined){const o=plan.objects[r.object];v.thief.rotation.y=Math.atan2(o.x-old.x,o.z-old.z);}motion={id,old,next,r,start:now,duration:reduced?100:r.kind==='move'?(action.endsWith('2')?620:410):650};if(game.won)finished=E.remaining(clock,now);notify(r.message);sound(r.flips?.length?'flip':r.kind);renderUI();}
 
 const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2();
@@ -213,7 +213,7 @@ function updateAim(){if(!gesture?.dragging)return;const g=gesture,{origin,vector
  $('dragHelp').textContent=valid?(action==='interact'?'Relâche pour interagir':action.endsWith('2')?'Relâche pour courir · 2 cases':'Relâche pour avancer · 1 case'):!isTerrain(g.x,g.y)?'Glisse vers le terrain':!action?'Direction non disponible · annule en relâchant':'Action bloquée · annule en relâchant';
 }
 function cancelGesture(refresh=true){if(!gesture)return;const g=gesture;gesture=null;g.card.classList.remove('grabbed');g.ghost?.remove();stage.classList.remove('drag');$('aim').replaceChildren();$('dragHelp').textContent='Sélectionne un voleur · Glisse une carte dans sa direction';if(g.dragging)suppressClickUntil=performance.now()+350;try{if($('hand').hasPointerCapture(g.id))$('hand').releasePointerCapture(g.id);}catch(e){}if(refresh&&!motion&&!expired&&!game.won)renderUI();}
-$('hand').addEventListener('pointerdown',e=>{const card=e.target.closest('.card[data-index]');if(!card||gesture||motion||expired||game.won||exchangeMode||!e.isPrimary||e.button!==0)return;const i=Number(card.dataset.index),type=deck.hand[i];if(!E.TYPES[type])return;gesture={id:e.pointerId,i,type,actor:active,card,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,dragging:false};});
+$('hand').addEventListener('pointerdown',e=>{const card=e.target.closest('.card[data-index]');if(!card||gesture||motion||expired||game.won||exchangeMode||pendingCommand||!e.isPrimary||e.button!==0)return;const i=Number(card.dataset.index),type=deck.hand[i];if(!E.TYPES[type])return;gesture={id:e.pointerId,i,type,actor:active,card,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,dragging:false};});
 addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;if(e.cancelable)e.preventDefault();g.x=e.clientX;g.y=e.clientY;if(!g.dragging&&Math.hypot(g.x-g.sx,g.y-g.sy)>=7){g.dragging=true;g.card.classList.add('grabbed');stage.classList.add('drag');g.ghost=document.createElement('div');g.ghost.className='dragGhost'+(E.TYPES[g.type].cooldown?' special':'');const title=document.createElement('span'),glyph=document.createElement('b');title.textContent=E.TYPES[g.type].name;glyph.textContent=E.TYPES[g.type].actions.map(a=>icons[a]).join(' ');g.ghost.append(title,glyph);document.body.append(g.ghost);try{$('hand').setPointerCapture(g.id);}catch(e){}}
  if(g.dragging){if(e.cancelable)e.preventDefault();updateAim();}
 },{passive:false});
