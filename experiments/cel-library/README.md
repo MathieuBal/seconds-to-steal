@@ -43,3 +43,12 @@ Depuis le départ, Nord × 3, Ouest, Nord × 2 pour atteindre la sortie nord. No
 
 ### Contrôle qualité
 Le script complet a été analysé syntaxiquement ; 92 assertions ont été exécutées sur les fonctions extraites du code final, y compris les étapes de deux parcours gagnants, collisions, ouverture unique, clé consommée, refus de sortie sans relique, collecte unique, blocage après victoire et calcul temporel. La vérification visuelle WebGL, les transitions de caméra et les performances restent à effectuer en navigateur réel. Aucune génération procédurale, pioche définitive, multijoueur ou migration originale n'est réalisée. L'architecture, les tailles et le lore sont expérimentaux ; la DA cel-shading est retenue.
+
+
+## v0.5 — Les plans du manoir
+
+Déploiement : 9125045 (gh-pages). Source HTML : d6d249c, même SHA de blob. Générateur déterministe à partir d'une graine 32 bits (paramètre URL seed). Rejouer conserve la graine, Nouveau plan en tire une autre. Bibliothèque initiale 7×7 conservée ; cabinet, corridor, raccord est, mobilier, coffre, relique et dalle varient. La topologie de haut niveau reste fixe (deux salles, corridor gratuit, raccourci à clé). Pas encore de manoir multi-étages généré ni de catalogue de salles arbitraire.
+
+Le générateur produit une carte de cases et de portails et des empreintes d'obstacles ; le rendu et la logique utilisent ce même plan. Contrôle de concordance des empreintes au démarrage. Le générateur rejette les plans dont une case libre est inaccessible sans clé, dont le coffre ou la relique est inaccessible, ou dont le raccourci ne réduit pas le trajet minimal vers la relique en supposant la porte déjà ouverte.
+
+Vérification exécutée sur 300 graines réparties sur les 32 bits : 300 configurations distinctes dans cet échantillon, 87–111 cases, 300 victoires simulées sans clé, 300 avec clé, 27 013 assertions, réduction du trajet minimal aller de 12–20 déplacements lorsque la porte est déjà ouverte (hors coût de récupération de clé). Les simulations ne tiennent pas compte de la vitesse humaine ni du temps réel. Le script HTML complet a été analysé syntaxiquement. Les mêmes scénarios sont transcrits dans test-plan.cjs, exécutable avec Node.js. Aucun test du rendu WebGL ni mesure de performance en navigateur par l'assistant. Vérifier en particulier la caméra, les murs, les collisions visibles et l'interface mobile. Durée du sablier, pioche et topologie globale encore provisoires.
