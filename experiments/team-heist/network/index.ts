@@ -18,7 +18,7 @@ Deno.serve(async(req)=>{
   const raw=await req.text();if(raw.length>4096)return reply({error:'Requête trop grande'},413);
   let body;try{body=JSON.parse(raw)}catch{return reply({error:'JSON invalide'},400);}
   if(!body||typeof body.token!=='string'||!P.TOKEN.test(body.token))return reply({error:'Session invalide'},403);
-  const token=await hash(body.token),now=Date.now(),ruleset=body.ruleset??8;if(![8,9].includes(ruleset))return reply({error:'Version du jeu non compatible. Actualise la page.'},409);
+  const token=await hash(body.token),now=Date.now(),ruleset=body.ruleset??8;if(![8,9,10].includes(ruleset))return reply({error:'Version du jeu non compatible. Actualise la page.'},409);
   if(body.kind==='create'){
    let room;try{room=P.newRoom({level:body.level,mode:body.mode,limit:body.limit,seed:crypto.getRandomValues(new Uint32Array(1))[0],token,ruleset},now)}catch{return reply({error:'Configuration invalide'},400);}
    const c=code(token);const existing=await db('sts_v08_rooms?code=eq.'+c+'&select=payload,version');
