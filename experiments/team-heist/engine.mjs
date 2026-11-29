@@ -1,0 +1,85 @@
+
+const DIR={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
+const LEVELS={initiation:{tiles:6,chests:2,plates:2,locks:1},facile:{tiles:10,chests:3,plates:3,locks:2},normal:{tiles:16,chests:4,plates:4,locks:3},difficile:{tiles:24,chests:6,plates:5,locks:5},expert:{tiles:32,chests:8,plates:6,locks:7}};
+const THEMES=['library','alchemy','bedroom','vault','observatory'];
+const key=(x,z)=>x+','+z, edge=(a,b)=>[a,b].sort().join('|');
+const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.z-b.z);
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function generate(seed,level='facile',count=2){
+ if(!LEVELS[level]||!Number.isInteger(count)||count<1||count>4)throw Error('Configuration invalide');
+ const cfg=LEVELS[level],r=rng(seed),rooms=[],roomMap=new Map(),links=[],cells=new Map(),objects=[],blocked=new Set(),occupied=new Set();
+ function add(x,z,parent){const id=rooms.length,room={id,x,z,theme:id===0?'library':THEMES[Math.floor(r()*THEMES.length)]};rooms.push(room);roomMap.set(key(x,z),id);if(parent!==null)links.push({a:parent,b:id,locked:false});return id;}
+ add(0,0,null);add(1,0,0);add(1,1,1);add(0,1,2);
+ while(rooms.length<cfg.tiles){
+ const frontier=[];for(const room of rooms)for(const [dx,dz] of Object.values(DIR)){const x=room.x+dx,z=room.z+dz;if(!roomMap.has(key(x,z)))frontier.push({x,z,parent:room.id,neighbors:Object.values(DIR).filter(([a,b])=>roomMap.has(key(x+a,z+b))).length});}
+ const compact=frontier.filter(f=>f.neighbors>=2),pool=compact.length&&r()<.72?compact:frontier;const f=pool[Math.floor(r()*pool.length)];add(f.x,f.z,f.parent);
+ }
+ const extra=[];for(const room of rooms)for(const [dx,dz] of [[1,0],[0,1]]){const b=roomMap.get(key(room.x+dx,room.z+dz));if(b!==undefined&&!links.some(l=>edge(l.a,l.b)===edge(room.id,b)))extra.push({a:room.id,b,locked:false});}
+ const extras=shuffle(extra,r);const lockBudget=Math.min(cfg.locks,cfg.chests,Math.max(0,extras.length-1));extras.forEach((l,i)=>{l.locked=i<lockBudget;links.push(l);});
+ // At least one free loop when possible; additional locks never sever the spanning tree.
+ const portals=new Map();for(const l of links){const a=rooms[l.a],b=rooms[l.b],dx=b.x-a.x,dz=b.z-a.z;
+ const x=a.x*5+2+dx*2,z=a.z*5+2+dz*2; l.id=edge(l.a,l.b);l.from={x,z};l.to={x:x+dx,z:z+dz};portals.set(edge(key(x,z),key(x+dx,z+dz)),l);}
+ for(const room of rooms)for(let z=0;z<5;z++)for(let x=0;x<5;x++)cells.set(key(room.x*5+x,room.z*5+z),room.id);
+ const starts=[[1,2],[2,1],[3,2],[2,3]].slice(0,count).map(([x,z])=>({x,z}));
+ for(const p of starts)occupied.add(key(p.x,p.z));
+ const targets=shuffle(rooms.slice(1).map(a=>a.id),r),exitRoom=targets.pop(),artifactRooms=targets.splice(0,count);
+ function place(roomId,type,solid,extra={}){
+ const room=rooms[roomId],spots=shuffle([[1,1],[3,1],[1,3],[3,3],[0,0],[4,0],[0,4],[4,4]],r);
+ // Corners are not used for interaction targets: every interactable has an inner neighbor.
+ for(const [lx,lz] of spots){if(type!=='furniture'&&(lx===0||lx===4||lz===0||lz===4))continue;
+ const x=room.x*5+lx,z=room.z*5+lz,k=key(x,z);if(occupied.has(k))continue;
+ const o={id:objects.length,room:roomId,type,x,z,solid,...extra};objects.push(o);occupied.add(k);if(solid)blocked.add(k);return o;}
+ return null;
+ }
+ const exit=place(exitRoom,'exit',false);const artifacts=artifactRooms.map(id=>place(id,'artifact',true));
+ const order=shuffle(rooms.map(a=>a.id),r);
+ for(let i=0;i<cfg.chests;i++){const room=order[i%order.length];if(!place(room,'chest',true,{loot:i<lockBudget?'key':'gold'}))throw Error('Coffre non placé');}
+ for(let i=0;i<cfg.plates;i++){const room=order[(i+cfg.chests)%order.length];if(!place(room,'plate',false))throw Error('Dalle non placée');}
+ for(const room of rooms){for(let i=0;i<2;i++)place(room.id,'furniture',true,{variant:i});}
+ return {seed:seed>>>0,level,count,rooms,links,portals,cells,objects,blocked,starts,exit,artifacts,seconds:Math.max(180,150+cfg.tiles*12+(count-1)*55)};
+}
+function start(plan){return {actors:plan.starts.map((p,id)=>({...p,id,artifact:null,escaped:false})),seen:[0],taken:[],usedPlates:[],opened:[],unlocked:[],keys:0,gold:0,won:false};}
+function ready(s){return s.actors.every(a=>a.artifact!==null);}
+function walkable(plan,s,id,x,z,nx,nz){
+ if(Math.abs(nx-x)+Math.abs(nz-z)!==1||!plan.cells.has(key(nx,nz))||plan.blocked.has(key(nx,nz)))return false;
+ if(s.actors.some(a=>a.id!==id&&!a.escaped&&a.x===nx&&a.z===nz))return false;
+ const a=plan.cells.get(key(x,z)),b=plan.cells.get(key(nx,nz));if(a===b)return true;
+ const l=plan.portals.get(edge(key(x,z),key(nx,nz)));return !!l&&(!l.locked||s.unlocked.includes(l.id));
+}
+function act(plan,s,id,action){
+ const reject=message=>({ok:false,state:s,message});const a=s.actors[id];if(!a||a.escaped||s.won)return reject('Voleur indisponible.');
+ const clone=()=>({...s,actors:s.actors.map(a=>({...a})),seen:s.seen.slice(),taken:s.taken.slice(),usedPlates:s.usedPlates.slice(),opened:s.opened.slice(),unlocked:s.unlocked.slice()});
+ if(/^[NESW]2?$/.test(action)){
+ const [dx,dz]=DIR[action[0]],n=action.length===2?2:1,next=clone(),actor=next.actors[id],flips=[];
+ for(let i=0;i<n;i++){const nx=actor.x+dx,nz=actor.z+dz;if(!walkable(plan,next,id,actor.x,actor.z,nx,nz))return reject('Passage bloqué.');
+ actor.x=nx;actor.z=nz;const room=plan.cells.get(key(nx,nz));if(!next.seen.includes(room))next.seen.push(room);
+ const plate=plan.objects.find(o=>o.type==='plate'&&o.x===nx&&o.z===nz&&!next.usedPlates.includes(o.id));if(plate){next.usedPlates.push(plate.id);flips.push(plate.id);}}
+ return {ok:true,state:next,kind:'move',flips,message:flips.length?'Sablier retourné !':next.seen.length>s.seen.length?'Nouvelle tuile découverte.':n===2?'Course · 2 cases':'Déplacement · 1 case'};
+ }
+ if(action!=='interact')return reject('Action inconnue.');
+ const next=clone(),actor=next.actors[id],near=o=>distance(a,o)===1&&plan.cells.get(key(a.x,a.z))===o.room;
+ if(a.x===plan.exit.x&&a.z===plan.exit.z){if(!ready(s))return reject('Tous les voleurs doivent porter un artefact.');actor.escaped=true;next.won=next.actors.every(a=>a.escaped);return {ok:true,state:next,kind:'escape',message:next.won?'Cambriolage réussi !':'Voleur évacué.'};}
+ const artifact=plan.artifacts.find(o=>near(o)&&!s.taken.includes(o.id));
+ if(artifact&&a.artifact===null){actor.artifact=artifact.id;next.taken.push(artifact.id);return {ok:true,state:next,kind:'artifact',object:artifact.id,message:ready(next)?'Tous les artefacts récupérés : la fuite est ouverte !':'Artefact récupéré.'};}
+ const chest=plan.objects.find(o=>o.type==='chest'&&near(o)&&!s.opened.includes(o.id));
+ if(chest){next.opened.push(chest.id);if(chest.loot==='key')next.keys++;else next.gold++;return {ok:true,state:next,kind:'chest',object:chest.id,message:chest.loot==='key'?'Clé trouvée !':'Trésor trouvé !'};}
+ const lock=plan.links.find(l=>l.locked&&!s.unlocked.includes(l.id)&&(distance(a,l.from)===0||distance(a,l.to)===0));
+ if(lock){if(!s.keys)return reject('Il faut une clé.');next.keys--;next.unlocked.push(lock.id);return {ok:true,state:next,kind:'door',door:lock.id,message:'Raccourci déverrouillé !'};}
+ return reject('Aucun objet utilisable à proximité.');
+}
+const BASE=['N','E','S','W','interact'];
+const TYPES={NE:{actions:['N','E'],name:'Progression'},SW:{actions:['S','W'],name:'Repli'},NW:{actions:['N','W'],name:'Contour'},SE:{actions:['S','E'],name:'Traverse'},NS:{actions:['N','S'],name:'Verticale'},EW:{actions:['E','W'],name:'Horizontale'},ANY:{actions:['N','E','S','W'],name:'Mobilité'},I:{actions:['interact'],name:'Manipulation'},RUN:{actions:['N2','E2','S2','W2'],name:'Sprint',cooldown:5000}};
+function makeDeck(seed){const hand=['NE','SW','ANY','I','RUN'],pool=[];for(const [type,n] of Object.entries({NE:2,SW:2,NW:2,SE:2,NS:2,EW:2,ANY:4,I:4,RUN:4}))for(let i=0;i<n-(hand.includes(type)?1:0);i++)pool.push(type);return {hand,draw:shuffle(pool,rng(seed^0x9e3779b9)),discard:[],cooling:[],serial:0,played:0,exchanges:0,rescues:0,seed};}
+function copyDeck(d){return {...d,hand:d.hand.slice(),draw:d.draw.slice(),discard:d.discard.slice(),cooling:d.cooling.map(x=>({...x}))};}
+function replenish(d,now){const rest=[];for(const c of d.cooling){if(c.until<=now)d.draw.unshift(c.type);else rest.push(c);}d.cooling=rest;while(d.hand.length<5){if(!d.draw.length){d.draw=shuffle(d.discard,rng((d.seed+ ++d.serial)>>>0));d.discard=[];}if(!d.draw.length)break;d.hand.push(d.draw.pop());}return d;}
+function tickDeck(d,now){if(!d.cooling.some(c=>c.until<=now))return d;return replenish(copyDeck(d),now);}
+function playCard(d,i,action,now,mode='BC'){const t=d.hand[i];if(!TYPES[t]?.actions.includes(action))return d;const n=copyDeck(d);n.hand.splice(i,1);n.played++;if(mode==='BC'&&TYPES[t].cooldown)n.cooling.push({type:t,until:now+TYPES[t].cooldown});else n.discard.push(t);return replenish(n,now);}
+function exchange(d,i,action,now,free=false){if(!Number.isInteger(i)||i<0||i>=d.hand.length||!BASE.includes(action))return d;
+ const n=copyDeck(d);const pools=[n.draw,n.discard];for(const p of pools){const j=p.findIndex(t=>!TYPES[t].cooldown&&TYPES[t].actions.includes(action));if(j>=0){const t=p.splice(j,1)[0];n.discard.push(n.hand[i]);n.hand[i]=t;if(free)n.rescues++;else n.exchanges++;return n;}}return d;}
+function rescue(plan,s,d,now){const legal=BASE.filter(a=>s.actors.some(v=>act(plan,s,v.id,a).ok));if(!legal.length||d.hand.some(t=>TYPES[t].actions.some(a=>legal.includes(a))))return d;
+ for(const a of legal){const n=exchange(d,0,a,now,true);if(n!==d)return n;}return d;}
+function remaining(c,now){return c.deadline===null?c.total:Math.max(0,Math.min(c.total,c.deadline-now));}
+function clockAction(c,now,flips=0){let n={...c,deadline:c.deadline??now+c.total};for(let i=0;i<flips;i++)n={...n,deadline:now+n.total-remaining(n,now),flips:n.flips+1};return n;}
+
+export {DIR,LEVELS,THEMES,key,edge,distance,generate,start,ready,walkable,act,TYPES,BASE,makeDeck,tickDeck,playCard,exchange,rescue,remaining,clockAction};
