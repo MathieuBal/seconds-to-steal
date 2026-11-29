@@ -9,51 +9,64 @@
 #stage{touch-action:none}.header p{max-width:260px}#hud{position:fixed;top:82px;right:22px;display:flex;gap:7px;align-items:center;font-size:12px;color:#f0d8a6;background:#25232ce8;padding:9px 13px;border:1px solid #65523b;border-radius:7px;pointer-events:none}#hand{position:fixed;bottom:77px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:3;max-width:96vw;align-items:end}#hand button{display:grid;justify-items:center;gap:4px;min-width:65px;min-height:74px;padding:7px 8px;background:linear-gradient(155deg,#534b59,#292936 75%);border-color:#b49a6c;box-shadow:0 5px 12px #0009;touch-action:manipulation;transition:transform .15s}#hand button:hover{transform:translateY(-5px)}#hand button b{font-size:26px;font-family:Georgia,serif;color:#e8c890;line-height:1}#hand button small{font-size:10px;color:#d5c6b4}#hand button[data-action=interact]{background:linear-gradient(155deg,#3c6a68,#26393f);border-color:#6caa9f}#hand button.used{animation:carduse .4s ease-out}#hand button.denied{animation:denied .25s ease}#hand button:disabled{opacity:.65;cursor:wait}#hover{bottom:166px;max-width:92vw;text-align:center;width:max-content}#notice{position:fixed;top:105px;left:50%;transform:translateX(-50%);background:#25232ce8;border:1px solid #635544;border-radius:7px;padding:8px 14px;font-size:12px;color:#f0d8a6;max-width:85vw;text-align:center;pointer-events:none}#notice:empty{display:none}#stage.drag-target{outline:3px solid #46d8ca;outline-offset:-3px}@keyframes carduse{45%{transform:translateY(-20px) rotate(-5deg);filter:brightness(1.5)}100%{transform:none}}@keyframes denied{25%,75%{transform:translateX(4px)}50%{transform:translateX(-4px)}}@media(max-width:620px){#hud{right:12px;top:57px}#hand{bottom:64px;gap:4px}#hand button{min-width:54px;min-height:62px;padding:5px}#hand button b{font-size:22px}#hover{bottom:138px}#notice{top:118px}.header p{max-width:170px}}
 
 #clockpanel{position:fixed;top:118px;right:22px;width:104px;background:#25232c;border:1px solid #65523b;border-radius:9px;text-align:center;padding:7px 5px;color:#f0d8a6;pointer-events:none}#glassview{height:106px;width:92px;margin:auto}#time{font-size:20px;font-variant-numeric:tabular-nums;font-weight:600}#clockhint{font-size:9px;color:#bbac98}#clockpanel.urgent{border-color:#e36c63;color:#ff8f85}#hand button{position:relative;border-radius:8px;min-width:69px;min-height:90px;padding:6px 7px 8px;background:radial-gradient(ellipse at 50% 35%,#71605c,#37313e 65%,#272731);border:1px solid #c7a777;outline:1px solid #43352e;outline-offset:-4px}#hand button:before{content:'I';font:9px Georgia,serif;color:#e2c498}#hand button[data-action=interact]:before{content:'✧'}#hand button b{font-size:29px;text-shadow:0 2px 4px #0008}#hand button small{font-family:Georgia,serif}#hand button.drawn{animation:drawcard .33s ease-out}#hand button.spent{opacity:0}#discard{align-self:center;color:#c7ae83;text-align:center;font-size:10px;min-width:46px;pointer-events:none}#discard b{display:block;font-size:19px}.flight{position:fixed;z-index:20;pointer-events:none;display:grid;place-items:center;background:#403847;border:1px solid #d8b77a;border-radius:8px;color:#ffe0a8;box-shadow:0 10px 24px #0009;font:26px Georgia,serif}#hover{bottom:183px}#sound[aria-pressed=true]{border-color:#6caa9f;color:#a5e3d5}.tools{gap:5px}.tools button{padding:8px 10px}@keyframes drawcard{from{transform:translateY(24px) scale(.83);opacity:0}to{transform:none;opacity:1}}@media(max-width:620px){#clockpanel{top:92px;right:12px;width:76px;padding:4px}#glassview{width:66px;height:78px}#time{font-size:16px}#hand button{min-width:45px;min-height:69px;padding:4px 5px}#hand button b{font-size:23px}#hand button small{font-size:9px}#discard{min-width:34px;font-size:9px}#hover{bottom:153px}#notice{top:85px;max-width:60vw}.tools button{padding:8px 6px;font-size:10px}}@media(prefers-reduced-motion:reduce){#hand button{animation:none!important;transition:none!important}}
+
+#clockpanel{background:transparent}#clockpanel #time,#clockhint{background:#25232c}#loot{margin-left:7px;color:#a9a0b5}#loot.acquired{color:#f0bd61}#mission{position:fixed;left:26px;top:110px;display:grid;gap:3px;font-size:11px;max-width:230px;color:#ccbdab;pointer-events:none}#mission b{font:16px Georgia,serif;color:#f0d8a6}#mission span{line-height:1.4}#victory{position:fixed;inset:0;z-index:30;background:#15131dc9;display:grid;place-items:center;padding:20px}#victory[hidden]{display:none}.victory-inner{padding:30px;border:1px solid #b99a59;border-radius:12px;background:#292632;max-width:420px;text-align:center}.victory-inner small{letter-spacing:.18em;color:#cfb57c}.victory-inner h2{font:36px Georgia,serif;color:#f0d8a6;margin:12px}.victory-inner p{margin:15px;line-height:1.6}.victory-inner button{min-width:120px}@media(max-width:620px){#mission{left:12px;top:92px;max-width:155px;font-size:10px}#mission b{font-size:13px}#notice{top:156px}#hud{font-size:10px;gap:3px;padding:6px}#loot{margin-left:2px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 03</div><h1>Bibliothèque occulte</h1><p>Atelier interactif v0.3 · le temps s'écoule</p></div>
-<div id="status">7 × 7 / ATELIER 03<br><span id="fps"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
-<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="restart">Rejouer</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong></div><div id="clockpanel"><div id="glassview" aria-hidden="true"></div><div id="time" role="timer">02:00</div><div id="clockhint">Prêt · première carte</div></div><div id="notice" role="status" aria-live="polite">Approche-toi du coffre pour trouver une clé.</div><div id="hand" aria-label="Cartes de test"><button draggable="true" data-action="N" aria-label="Nord : une case"><b>↗</b><small>Nord · 1</small></button><button draggable="true" data-action="E" aria-label="Est : une case"><b>↘</b><small>Est · 1</small></button><button draggable="true" data-action="S" aria-label="Sud : une case"><b>↙</b><small>Sud · 1</small></button><button draggable="true" data-action="W" aria-label="Ouest : une case"><b>↖</b><small>Ouest · 1</small></button><button draggable="true" data-action="interact" aria-label="Interagir"><b>✧</b><small>Interagir</small></button><div id="discard" aria-label="Cartes utilisées">♠<b id="usedCount">0</b>jouées</div></div><div id="error" role="alert"></div>
+<div id="stage"></div><div class="header"><div class="eyebrow">SECONDS TO STEAL / ATELIER 04</div><h1>Bibliothèque occulte</h1><p>v0.4 · Le cabinet des reliques</p></div>
+<div id="status">MANOIR / ATELIER 04<br><span id="fps"></span></div><div id="hover" role="status">Survolez une case pour lire son état</div>
+<div class="tools" aria-label="Options du rendu"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="restart">Rejouer</button></div><div id="hud">⚿ Clés : <strong id="keys">0</strong><span id="loot">◇ Relique</span></div><div id="mission"><b id="missionTitle">Le cambriolage</b><span id="missionText">Dérobe la relique · Fuis par la sortie sud</span></div><div id="clockpanel"><div id="glassview" aria-hidden="true"></div><div id="time" role="timer">02:00</div><div id="clockhint">Prêt · première carte</div></div><div id="notice" role="status" aria-live="polite">Dérobe la relique et rejoins la sortie sud.</div><div id="hand" aria-label="Cartes de test"><button draggable="true" data-action="N" aria-label="Nord : une case"><b>↗</b><small>Nord · 1</small></button><button draggable="true" data-action="E" aria-label="Est : une case"><b>↘</b><small>Est · 1</small></button><button draggable="true" data-action="S" aria-label="Sud : une case"><b>↙</b><small>Sud · 1</small></button><button draggable="true" data-action="W" aria-label="Ouest : une case"><b>↖</b><small>Ouest · 1</small></button><button draggable="true" data-action="interact" aria-label="Interagir"><b>✧</b><small>Interagir</small></button><div id="discard" aria-label="Cartes utilisées">♠<b id="usedCount">0</b>jouées</div></div><div id="victory" hidden><div class="victory-inner"><small>SECONDS TO STEAL</small><h2>Le vol parfait</h2><p id="summary"></p><button id="again">Rejouer</button></div></div><div id="error" role="alert"></div>
 <script type="module">
 const stage=document.querySelector('#stage'), error=document.querySelector('#error');
 let THREE;
 function tickClock(c,now){return c.deadline===null?c.total:Math.max(0,Math.min(c.total,c.deadline-now));}
 function advanceClock(c,now,flip=false){const remaining=tickClock(c,now);if(c.deadline!==null&&remaining<=0)return c;return flip?{...c,deadline:now+c.total-remaining,flips:c.flips+1}:{...c,deadline:c.deadline??now+c.total};}
+function area(x,z){
+ if(x>=-3&&x<=3&&z>=-3&&z<=3)return "library";
+ if(x===4&&z===0)return "east";
+ if((x===0&&(z===-4||z===-5))||(z===-5&&x>=1&&x<=7)||(x===7&&(z===-4||z===-3)))return "north";
+ if(x>=5&&x<=9&&z>=-2&&z<=2)return "study";
+ return null;
+}
 function stepGame(state,action,blocked){
  const no=message=>({state,kind:"reject",message});
  const ok=(next,kind,message)=>({state:next,kind,message});
  const dirs={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
  const {x,z}=state;
+ if(state.won)return no("Cambriolage terminé.");
  if(Object.prototype.hasOwnProperty.call(dirs,action)){
   const [dx,dz]=dirs[action],nx=x+dx,nz=z+dz;
-  const inside=(a,b)=>a>=-3&&a<=3&&b>=-3&&b<=3;
-  const annex=(a,b)=>(a===4&&b===0)||(a===5&&(b===0||b===-1));
-  if(!inside(nx,nz)&&!annex(nx,nz))return no("Passage impossible.");
+  const a=area(x,z),b=area(nx,nz);
+  if(!b)return no("Passage impossible.");
   if(blocked.has(nx+","+nz))return no("Un obstacle bloque le chemin.");
-  if(inside(x,z)!==inside(nx,nz)){
-   if(z!==0||nz!==0||Math.min(x,nx)!==3||Math.max(x,nx)!==4)return no("Un mur bloque le chemin.");
-   if(!state.doorOpen)return no("Porte verrouillée : trouve la clé.");
+  if(a!==b){
+   const edge=(ax,az,bx,bz)=>(x===ax&&z===az&&nx===bx&&nz===bz)||(x===bx&&z===bz&&nx===ax&&nz===az);
+   if(edge(3,0,4,0)&&!state.doorOpen)return no("Porte verrouillée : trouve la clé.");
+   if(!edge(3,0,4,0)&&!edge(4,0,5,0)&&!edge(0,-3,0,-4)&&!edge(7,-3,7,-2))return no("Un mur bloque le chemin.");
   }
-  if(annex(nx,nz)&&!state.doorOpen)return no("Porte verrouillée.");
+  const northSeen=!!state.northSeen||b==="north"||(nx===0&&nz===-3);
+  const studySeen=!!state.studySeen||b==="study"||(nx===7&&nz===-3);
   const flip=nx===-2&&nz===2&&!state.plateUsed;
-  return ok({...state,x:nx,z:nz,plateUsed:!!state.plateUsed||flip},flip?"flip":"move",flip?"Dalle temporelle : sablier retourné !":"Déplacement : une case.");
+  return ok({...state,x:nx,z:nz,northSeen,studySeen,plateUsed:!!state.plateUsed||flip},flip?"flip":"move",flip?"Dalle temporelle : sablier retourné !":!state.studySeen&&studySeen?"Cabinet des reliques découvert !":!state.northSeen&&northSeen?"Un corridor secret apparaît.":"Déplacement : une case.");
  }
  if(action!=="interact")return no("Action inconnue.");
  if(Math.abs(x-2)+Math.abs(z+1)===1&&!state.chestOpen)return ok({...state,chestOpen:true,keys:state.keys+1},"chest","Clé trouvée dans le coffre !");
  if((x===3||x===4)&&z===0&&!state.doorOpen){
-  if(state.keys<1)return no("Il faut une clé pour ouvrir cette porte.");
-  return ok({...state,keys:state.keys-1,doorOpen:true},"door","Porte déverrouillée : passage secret révélé !");
+  if(state.keys<1)return no("Il faut une clé pour ouvrir ce raccourci.");
+  return ok({...state,keys:state.keys-1,doorOpen:true,studySeen:true},"door","Raccourci déverrouillé !");
  }
- return no("Approche-toi du coffre ou de la porte.");
+ if(Math.abs(x-8)+Math.abs(z+1)===1&&!state.relic&&area(x,z)==="study")return ok({...state,relic:true},"relic","Relique dérobée ! Retourne à la sortie sud.");
+ if(x===1&&z===3){if(!state.relic)return no("Il faut dérober la relique avant de fuir.");return ok({...state,won:true},"escape","Cambriolage réussi !");}
+ return no("Approche-toi d'un objet ou de la sortie.");
 }
 function boot(){
 const scene=new THREE.Scene();scene.background=new THREE.Color('#181923');
 const camera=new THREE.OrthographicCamera(-6,6,6,-6,.1,100);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;stage.append(renderer.domElement);
 const ambient=new THREE.HemisphereLight(0xffead6,0x5a547d,1.5);scene.add(ambient);
-const key=new THREE.DirectionalLight(0xffe0b0,2.2);key.position.set(-4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:25});key.shadow.bias=-.0005;key.shadow.normalBias=.025;scene.add(key);
+const key=new THREE.DirectionalLight(0xffe0b0,2.2);key.position.set(-4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.5,far:35});key.shadow.bias=-.0005;key.shadow.normalBias=.025;scene.add(key);
 const fill=new THREE.DirectionalLight(0x8c9ddd,.55);fill.position.set(5,4,-5);scene.add(fill);
 const gradient=new THREE.DataTexture(new Uint8Array([48,48,48,255,140,140,140,255,240,240,240,255]),3,1,THREE.RGBAFormat);gradient.minFilter=THREE.NearestFilter;gradient.magFilter=THREE.NearestFilter;gradient.generateMipmaps=false;gradient.needsUpdate=true;
 const materials=new Map();
@@ -120,11 +133,51 @@ box(.17,.06,.05,'#405461',0,.42,.20,upper);
 const door=group(3.52,.05,-.43);box(.13,1.25,.86,wood,0,.625,.43,door,true);for(const z of [.07,.29,.51,.73])box(.024,1.12,.02,dark,-.076,.6,z,door);for(const y of [.24,1.04])box(.18,.075,.89,gold,0,y,.43,door);
 box(.20,.22,.18,dark,-.01,.58,.72,door,true);ball(.055,gold,-.12,.58,.72,door);
 labels.set('3,0','Porte verrouillée');
-const annex=new THREE.Group();scene.add(annex);annex.visible=false;
-for(const [x,z] of [[4,0],[5,0],[5,-1]]){
-box(1,.26,1,'#312a36',x,-.13,z,annex);const tile=box(.974,.10,.974,'#b19b80',x,0,z,annex);tile.userData={x,z,reveal:true};tiles.push(tile);labels.set(id(x,z),'Passage secret');
+// Three connected zones. The long path is free; the eastern path is a key-gated shortcut.
+const annex=new THREE.Group(),northWing=new THREE.Group(),study=new THREE.Group();
+scene.add(annex,northWing,study);
+const zoneViews={east:annex,north:northWing,study};
+for(const g of Object.values(zoneViews))g.visible=false;
+function floorCell(x,z,parent,zone,color){
+ box(1,.26,1,'#312a36',x,-.13,z,parent);
+ const tile=box(.974,.10,.974,color,x,0,z,parent);tile.userData={x,z,reveal:true,zone};tiles.push(tile);labels.set(id(x,z),zone==='study'?'Cabinet des reliques':'Corridor');
 }
-for(const [x,z,w,d] of [[4,-.49,1,.08],[4,.49,1,.08],[5.49,-.5,.08,2],[5,.49,1,.08],[5,-1.49,1,.08],[4.51,-1,.08,1]])box(w,.25,d,dark,x,.125,z,annex);
+function lowWall(parent,x,z,w,d){box(w,.23,d,dark,x,.115,z,parent);box(w,.04,d,gold,x,.245,z,parent);}
+floorCell(4,0,annex,'east','#b19b80');for(const z of [-.49,.49])lowWall(annex,4,z,1,.08);
+const northCells=[];for(let z=-5;z<=-4;z++)northCells.push([0,z]);for(let x=1;x<=7;x++)northCells.push([x,-5]);for(let z=-4;z<=-3;z++)northCells.push([7,z]);
+for(const [x,z] of northCells){
+ floorCell(x,z,northWing,'north','#96889e');
+ for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]){const next=area(x+dx,z+dz);if(next==='north'||(x===0&&z===-4&&dx===0&&dz===1)||(x===7&&z===-3&&dx===0&&dz===1))continue;lowWall(northWing,x+dx*.49,z+dz*.49,dx===0?1:.08,dz===0?1:.08);}
+}
+for(let z=-2;z<=2;z++)for(let x=5;x<=9;x++)floorCell(x,z,study,'study',(x+z)%2===0?'#a599a6':'#9a8b99');
+function studyWall(x,z,vertical,full){const w=vertical ? .14 : 1,d=vertical?1:.14,h=full?1.75:.23;box(w,h,d,'#5c4b68',x,h/2,z,study);box(w+.05,.075,d+.05,gold,x,h,z,study);}
+for(let x=5;x<=9;x++){if(x!==7)studyWall(x,-2.52,false,true);else{box(.1,1.5,.23,wood,x-.45,.75,-2.52,study);box(.1,1.5,.23,wood,x+.45,.75,-2.52,study);}studyWall(x,2.52,false,false);}
+for(let z=-2;z<=2;z++){if(z!==0)studyWall(4.52,z,true,true);studyWall(9.52,z,true,false);}
+const carpet=box(2.8,.025,3.7,'#4d526d',7.3,.072,0,study);
+for(const x of [6.02,8.58])box(.045,.013,3.45,gold,x,.09,0,study);
+for(const z of [-1.75,1.75])box(2.58,.013,.045,gold,7.3,.09,z,study);
+const altar=new THREE.Group();altar.position.set(8,.05,-1);study.add(altar);
+cyl(.42,.46,.12,'#493b52',0,.06,0,altar,false,8);cyl(.27,.34,.73,'#80738c',0,.48,0,altar,true,8);cyl(.42,.32,.13,gold,0,.91,0,altar,true,8);
+const relic=new THREE.Group();relic.position.set(0,1.26,0);altar.add(relic);
+mesh(new THREE.OctahedronGeometry(.27),glow('#f0bd61'),0,0,0,relic,true);const halo=mesh(new THREE.TorusGeometry(.36,.025,8,36),glow('#edcf8d'),0,0,0,relic);halo.rotation.x=Math.PI/2;
+reserve(8,-1,'Relique du chronomancien');
+const bench=new THREE.Group();bench.position.set(6.5,.05,1);study.add(bench);
+for(const x of [-.76,.76])for(const z of [-.32,.32])box(.13,.65,.13,dark,x,.32,z,bench);
+box(1.88,.16,.88,wood,0,.72,0,bench,true);book(-.42,.83,0,'#58688e',bench,.2);book(.25,.83,.13,'#8b4554',bench,-.1);
+for(const x of [6,7])reserve(x,1,'Banc alchimique');
+for(const x of [5,9]){
+ const cabinet=new THREE.Group();cabinet.position.set(x,.05,-2);study.add(cabinet);box(.83,1.25,.62,dark,0,.625,0,cabinet,true);box(.9,.08,.68,gold,0,1.27,0,cabinet);
+ for(let i=0;i<3;i++){box(.72,.25,.035,wood,0,.25+i*.36,.33,cabinet);ball(.035,gold,0,.25+i*.36,.36,cabinet);}
+ reserve(x,-2,'Vitrine');
+}
+for(const x of [5.3,9.1]){cyl(.10,.16,.85,dark,x,.48,1.8,study);ball(.13,glow('#bba0ff'),x,1.02,1.8,study);}
+const exitSeal=group(1,.08,3);const exitCircle=mesh(new THREE.TorusGeometry(.33,.035,8,32),glow('#c09b56'),0,.035,0,exitSeal);exitCircle.rotation.x=-Math.PI/2;
+const exitArrow=mesh(new THREE.ConeGeometry(.15,.29,3),glow('#c09b56'),0,.045,.02,exitSeal);exitArrow.rotation.x=Math.PI/2;
+labels.set('1,3','Sortie du manoir');
+const discoveries=[];
+function revealZone(g,now){if(g.visible)return;g.visible=true;g.position.y=reduced?0:-.65;discoveries.push({g,start:now});}
+function zoneGrid(g,cells){const points=[];for(const [x,z] of cells){const a=x-.5,b=x+.5,c=z-.5,d=z+.5;points.push(a,.105,c,b,.105,c,b,.105,c,b,.105,d,b,.105,d,a,.105,d,a,.105,d,a,.105,c);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));const line=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x6d5547}));line.visible=false;g.add(line);return line;}
+const extraGrids=[zoneGrid(annex,[[4,0]]),zoneGrid(northWing,northCells),zoneGrid(study,Array.from({length:25},(_,i)=>[5+i%5,-2+Math.floor(i/5)]))];
 const marker=mesh(new THREE.TorusGeometry(.28,.025,8,28),glow('#46d8ca'),1,.09,2);marker.rotation.x=-Math.PI/2;marker.castShadow=false;marker.receiveShadow=false;
 // HUD 3D : même renderer, second viewport, aucun deuxième contexte WebGL.
 const clockScene=new THREE.Scene();clockScene.background=new THREE.Color('#25232c');
@@ -141,18 +194,27 @@ sandA.rotation.z=Math.PI;glass.add(sandA,sandB);
 const stream=new THREE.Mesh(new THREE.CylinderGeometry(.014,.011,.28,8),sandMat);clockScene.add(stream);
 const dustCount=36,dustPositions=new Float32Array(dustCount*3),dustSeeds=Array.from({length:dustCount},(_,i)=>[(i*1.71)%7-3.5,.25+(i*.397)%2.1,(i*2.17)%7-3.5,i*.73]);
 const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffd79b,size:.036,transparent:true,opacity:.48,depthWrite:false}));dust.frustumCulled=false;scene.add(dust);
-const revealParts=annex.children.map((o,i)=>({o,y:o.position.y,delay:Math.max(0,Math.min(.55,(o.position.x-4)*.26+(o.position.z===-1 ? .18 : 0)))}));
+
 const grid=new THREE.GridHelper(7,7,0x6d5547,0x6d5547);grid.position.y=.084;grid.visible=false;scene.add(grid);
 const hover=mesh(new THREE.PlaneGeometry(.91,.91),new THREE.MeshBasicMaterial({color:0x46d8ca,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}),0,.096,0);hover.rotation.x=-Math.PI/2;hover.visible=false;hover.castShadow=false;hover.receiveShadow=false;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(tiles.filter(tile=>!tile.userData.reveal||(game.doorOpen&&tile.visible)),false)[0];hover.visible=!!hit;if(hit){const {x,z}=hit.object.userData;const key=id(x,z),solid=blocked.has(key);hover.position.set(x,.096,z);hover.material.color.set(solid?0xe36c63:0x46d8ca);document.querySelector('#hover').textContent=((x===game.x&&z===game.z)?'Voleur':(labels.get(key)||'Sol'))+' · '+(solid?'obstacle':'case libre');}else document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
+renderer.domElement.addEventListener('pointermove',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(tiles.filter(tile=>!tile.userData.reveal||zoneViews[tile.userData.zone]?.visible),false)[0];hover.visible=!!hit;if(hit){const {x,z}=hit.object.userData;const key=id(x,z),solid=blocked.has(key);hover.position.set(x,.096,z);hover.material.color.set(solid?0xe36c63:0x46d8ca);document.querySelector('#hover').textContent=((x===game.x&&z===game.z)?'Voleur':(labels.get(key)||'Sol'))+' · '+(solid?'obstacle':'case libre');}else document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
 renderer.domElement.addEventListener('pointerleave',()=>{hover.visible=false;document.querySelector('#hover').textContent='Survolez une case pour lire son état';});
-let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false,plateUsed:false},motion=null,noticeUntil=0;let high=false;let clock={total:120000,deadline:null,flips:0},expired=false,flipAt=0,angle=0,usedCount=0;
-function resize(){const w=innerWidth,h=innerHeight,aspect=w/h,span=Math.max(game.doorOpen?13.5:11.8,(game.doorOpen?13.5:11.0)/aspect);camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.position.set(8,high?22:15,8);camera.lookAt(game.doorOpen ? .65 : 0,.45,0);camera.updateProjectionMatrix();renderer.setSize(w,h);}
+let game={x:1,z:2,keys:0,chestOpen:false,doorOpen:false,plateUsed:false,northSeen:false,studySeen:false,relic:false,won:false},motion=null,noticeUntil=0;let high=false;let clock={total:120000,deadline:null,flips:0},expired=false,flipAt=0,angle=0,usedCount=0,finishedRemaining=null;
+const focus=new THREE.Vector3(0,.45,0),desired=new THREE.Vector3();
+function updateCamera(snap=false){
+ const zone=area(game.x,game.z);
+ if(zone==='study'||zone==='east')desired.set(6.7,.45,0);
+ else if(zone==='north')desired.set(Math.max(0,Math.min(7,thief.position.x)),.45,-3.9);
+ else desired.set(0,.45,0);
+ focus.lerp(desired,snap||reduced?1:.10);
+ camera.position.set(focus.x+8,focus.y+(high?21.55:14.55),focus.z+8);camera.lookAt(focus);
+}
+function resize(){const w=innerWidth,h=innerHeight,aspect=w/h,span=Math.max(11.8,11/aspect);camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.position.set(focus.x+8,high?22:15,focus.z+8);camera.lookAt(focus);camera.updateProjectionMatrix();renderer.setSize(w,h);}
 addEventListener('resize',resize);resize();
 function toggle(id,initial,fn){let active=initial;const b=document.getElementById(id);b.addEventListener('click',()=>{active=!active;b.setAttribute('aria-pressed',String(active));fn(active);});}
 toggle('outline',true,v=>scene.traverse(o=>{if(o.userData.ink)o.visible=v;}));
-toggle('grid',false,v=>grid.visible=v);
+toggle('grid',false,v=>{grid.visible=v;for(const g of extraGrids)g.visible=v;});
 toggle('camera',false,v=>{high=v;resize();});
 const hand=document.querySelector('#hand'),notice=document.querySelector('#notice'),keyCount=document.querySelector('#keys');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -162,22 +224,22 @@ function enableAudio(){if(!soundOn)return;try{const C=window.AudioContext||windo
 soundButton.addEventListener('click',()=>{soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.textContent='Son : '+(soundOn?'on':'off');enableAudio();if(soundOn)sfx('card');});
 function sfx(kind){if(!soundOn||!audio||audio.state!=='running')return;const ctx=audio;const profiles={card:[440,170,.09,.045],step:[105,47,.08,.055],chest:[170,75,.23,.08],key:[760,1250,.24,.042],door:[130,58,.32,.075],flip:[300,850,.35,.045],reject:[140,95,.10,.035],end:[220,90,.55,.05]};const [a,b,d,v]=profiles[kind]||profiles.card;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=kind==='key'||kind==='flip'?'sine':'triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d+.015);}
 function flyCard(card){if(!card||reduced)return;const r=card.getBoundingClientRect(),d=document.getElementById('discard').getBoundingClientRect();const ghost=document.createElement('div');ghost.className='flight';ghost.textContent=card.querySelector('b').textContent;Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(ghost);card.classList.add('spent');const anim=ghost.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+ (d.left-r.left)+'px,'+(d.top-r.top)+'px) rotate(18deg) scale(.45)',opacity:0}],{duration:300,easing:'ease-in-out',fill:'forwards'});anim.onfinish=()=>{ghost.remove();card.classList.remove('spent','used','drawn');void card.offsetWidth;card.classList.add('drawn');};anim.oncancel=()=>{ghost.remove();card.classList.remove('spent');};}
-document.getElementById('restart').addEventListener('click',()=>location.reload());
-function expire(){if(expired)return;expired=true;notify('Temps écoulé. Rejoue pour recommencer.');noticeUntil=0;for(const b of hand.querySelectorAll('button'))b.disabled=true;sfx('end');}
+document.getElementById('restart').addEventListener('click',()=>location.reload());document.getElementById('again').addEventListener('click',()=>location.reload());
+function expire(){if(expired||game.won)return;expired=true;notify('Temps écoulé. Rejoue pour recommencer.');noticeUntil=0;for(const b of hand.querySelectorAll('button'))b.disabled=true;sfx('end');}
 function renderClock(now){
- const remaining=tickClock(clock,now),ratio=remaining/clock.total,seconds=Math.ceil(remaining/1000);
+ const remaining=finishedRemaining??tickClock(clock,now),ratio=remaining/clock.total,seconds=Math.ceil(remaining/1000);
  const time=document.getElementById('time'),label=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');if(time.textContent!==label)time.textContent=label;
- document.getElementById('clockpanel').classList.toggle('urgent',seconds<=15);const hint=document.getElementById('clockhint'),hintText=expired?'Temps écoulé':clock.deadline===null?'Prêt · première carte':'Temps restant';if(hint.textContent!==hintText)hint.textContent=hintText;
+ document.getElementById('clockpanel').classList.toggle('urgent',seconds<=15);const hint=document.getElementById('clockhint'),hintText=game.won?'Vol réussi':expired?'Temps écoulé':clock.deadline===null?'Prêt · première carte':'Temps restant';if(hint.textContent!==hintText)hint.textContent=hintText;
  const flipU=flipAt&&!reduced?Math.min(1,(now-flipAt)/700):1;const ease=flipU*flipU*(3-2*flipU);glass.rotation.z=angle+(clock.flips*Math.PI-angle)*ease;if(flipU>=1)angle=clock.flips*Math.PI;
  const af=clock.flips%2?1-ratio:ratio,bf=1-af;
  function sand(o,f,top){const q=Math.cbrt(Math.max(0,f));o.visible=f>.001;o.scale.set(q,q,q);o.position.y=top ? .09+.385*q : -.90+.385*q;}
- sand(sandA,af,true);sand(sandB,bf,false);stream.visible=clock.deadline!==null&&!expired&&flipU>=1;stream.position.y=0;
+ sand(sandA,af,true);sand(sandB,bf,false);stream.visible=clock.deadline!==null&&!expired&&!game.won&&flipU>=1;stream.position.y=0;
  const r=document.getElementById('glassview').getBoundingClientRect(),y=innerHeight-r.bottom;
  renderer.setScissorTest(true);renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);renderer.render(clockScene,clockCam);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);
 }
 function notify(message){notice.textContent=message;noticeUntil=performance.now()+4300;}
 function play(action){
- if(motion||expired)return;
+ if(motion||expired||game.won)return;
  enableAudio();const now=performance.now();if(clock.deadline!==null&&tickClock(clock,now)<=0){expire();return;}
  const before=game,result=stepGame(game,action,blocked);const card=hand.querySelector('[data-action="'+action+'"]');
  if(card){card.classList.remove('used','denied');void card.offsetWidth;card.classList.add(result.kind==='reject'?'denied':'used');}
@@ -185,12 +247,18 @@ function play(action){
  clock=advanceClock(clock,now,result.kind==='flip');if(result.kind==='flip'){flipAt=now;angle=(clock.flips-1)*Math.PI;labels.set('-2,2','Dalle consommée');plate.traverse(o=>{if(o.material&&o.material.isMeshBasicMaterial&&!o.userData.ink)o.material=new THREE.MeshBasicMaterial({color:'#52656b'});});}
  usedCount++;document.getElementById('usedCount').textContent=usedCount;flyCard(card);sfx('card');
  game=result.state;keyCount.textContent=game.keys;
+ if(game.northSeen&&!before.northSeen)revealZone(northWing,now);
+ if(game.studySeen&&!before.studySeen){revealZone(study,now);revealZone(annex,now);}
+ if(game.relic&&!before.relic){document.getElementById('loot').textContent='◆ Relique';document.getElementById('loot').classList.add('acquired');document.getElementById('missionTitle').textContent='La fuite';document.getElementById('missionText').textContent='Retourne à la sortie sud (anneau doré).';exitCircle.material=glow('#46d8ca');exitArrow.material=glow('#46d8ca');}
+ if(game.won)finishedRemaining=tickClock(clock,now);
  if(result.kind==='move'||result.kind==='flip')thief.rotation.y=Math.atan2(game.x-before.x,game.z-before.z);
  if(result.kind==='chest')thief.rotation.y=Math.atan2(2-game.x,-1-game.z);
  if(result.kind==='door')thief.rotation.y=Math.atan2(3.52-game.x,-game.z);
+ if(result.kind==='relic')thief.rotation.y=Math.atan2(8-game.x,-1-game.z);
+ if(result.kind==='escape')thief.rotation.y=0;
  motion={kind:result.kind,from:before,to:game,start:now,duration:reduced?110:result.kind==='move'?450:result.kind==='flip'?700:result.kind==='door'?980:760,sounded:false,foot:0};
  if(result.kind==='chest'){labels.set('2,-1','Coffre ouvert');keyModel.visible=true;}
- if(result.kind==='door'){labels.set('3,0','Porte ouverte');annex.visible=true;for(const p of revealParts){p.o.visible=reduced;p.o.position.y=p.y-(reduced?0:.6);}resize();}
+ if(result.kind==='door'){labels.set('3,0','Raccourci ouvert');revealZone(annex,now);}
  for(const button of hand.querySelectorAll('button'))button.disabled=true;
 }
 hand.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)play(b.dataset.action);});
@@ -201,7 +269,7 @@ stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('dra
 addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const action={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W',e:'interact'}[e.key];if(action){e.preventDefault();play(action);}});
 let count=0,last=performance.now(),start=last;noticeUntil=start+6500;
 renderer.setAnimationLoop(()=>{
- const now=performance.now(),t=(now-start)/1000;let gait=0,reach=0,bob=0;if(clock.deadline!==null&&tickClock(clock,now)<=0)expire();
+ const now=performance.now(),t=(now-start)/1000;let gait=0,reach=0,bob=0;if(!game.won&&clock.deadline!==null&&tickClock(clock,now)<=0)expire();
  if(motion){
   const m=motion,u=Math.min(1,(now-m.start)/m.duration),ease=u*u*(3-2*u);
   if(m.kind==='move'||m.kind==='flip'){
@@ -211,12 +279,16 @@ renderer.setAnimationLoop(()=>{
   }else{
    reach=reduced?0:Math.sin(u*Math.PI)*.75;
    if(m.kind==='chest'){lid.rotation.x=-1.38*ease;keyModel.position.y=.72+ease*.85;keyModel.rotation.y=t*2.8;if(!m.sounded&&u>=.18){sfx('chest');m.sounded=true;}if(m.foot===0&&u>=.72){sfx('key');m.foot=1;}}
-   if(m.kind==='door'){door.rotation.y=1.48*ease;if(!m.sounded&&u>=.1){sfx('door');m.sounded=true;}for(const p of revealParts){const v=reduced?1:Math.max(0,Math.min(1,(u-p.delay)/.45));p.o.visible=v>0;p.o.position.y=p.y-(1-v*v*(3-2*v))*.6;}}
+   if(m.kind==='door'){door.rotation.y=1.48*ease;if(!m.sounded&&u>=.1){sfx('door');m.sounded=true;}}
+   if(m.kind==='relic'){relic.scale.setScalar(Math.max(.01,1-ease));if(!m.sounded&&u>.35){sfx('key');m.sounded=true;}}
+   if(m.kind==='escape'){thief.scale.setScalar(1-ease*.55);}
   }
   if(u>=1){
    thief.position.x=game.x;thief.position.z=game.z;
    if(m.kind==='chest')keyModel.visible=false;
-   motion=null;for(const b of hand.querySelectorAll('button'))b.disabled=expired;
+   if(m.kind==='relic'){relic.visible=false;labels.set('8,-1','Piédestal vide');}
+   if(m.kind==='escape'){document.getElementById('summary').textContent='Relique récupérée · '+Math.ceil(finishedRemaining/1000)+' s restantes · '+usedCount+' cartes jouées';document.getElementById('victory').hidden=false;sfx('key');}
+   motion=null;for(const b of hand.querySelectorAll('button'))b.disabled=expired||game.won;
   }
  }
  const breathe=reduced?0:Math.sin(t*2.6)*.018;
@@ -224,6 +296,8 @@ renderer.setAnimationLoop(()=>{
  cape.rotation.x=reduced?0:Math.sin(t*2.1)*.035+Math.abs(gait)*.16;
  legs[0].rotation.x=gait;legs[1].rotation.x=-gait;arms[0].rotation.x=-gait;arms[1].rotation.x=gait-reach;
  marker.position.set(thief.position.x,.09,thief.position.z);
+ for(let i=discoveries.length-1;i>=0;i--){const d=discoveries[i],v=reduced?1:Math.min(1,(now-d.start)/650);d.g.position.y=-.65*(1-v*v*(3-2*v));if(v>=1)discoveries.splice(i,1);}
+ relic.rotation.y=t*.8;relic.position.y=1.26+(reduced?0:Math.sin(t*2)*.045);updateCamera();
  gem.rotation.y=t*.7;gem.position.y=1.12+(reduced?0:Math.sin(t*2)*.045);flame.scale.y=1.7+(reduced?0:Math.sin(t*8)*.12);
  if(noticeUntil&&now>noticeUntil){notice.textContent='';noticeUntil=0;}
  for(let i=0;i<dustCount;i++){const [x,y,z,p]=dustSeeds[i];dustPositions[i*3]=x+(reduced?0:Math.sin(t*.23+p)*.25);dustPositions[i*3+1]=y+(reduced?0:Math.sin(t*.33+p)*.18);dustPositions[i*3+2]=z+(reduced?0:Math.cos(t*.19+p)*.25);}dustGeo.attributes.position.needsUpdate=true;
