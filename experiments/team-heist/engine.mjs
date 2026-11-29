@@ -10,7 +10,7 @@ function generate(seed,level='facile',count=2){
  if(!LEVELS[level]||!Number.isInteger(count)||count<1||count>4)throw Error('Configuration invalide');
  const cfg=LEVELS[level],r=rng(seed),rooms=[],roomMap=new Map(),links=[],cells=new Map(),objects=[],blocked=new Set(),occupied=new Set();
  function add(x,z,parent){const id=rooms.length,room={id,x,z,theme:id===0?'library':THEMES[Math.floor(r()*THEMES.length)]};rooms.push(room);roomMap.set(key(x,z),id);if(parent!==null)links.push({a:parent,b:id,locked:false});return id;}
- add(0,0,null);add(1,0,0);add(1,1,1);add(0,1,2);
+ add(0,0,null);add(1,0,0);add(1,1,1);add(0,1,2);add(2,0,1);add(2,1,4);
  while(rooms.length<cfg.tiles){
  const frontier=[];for(const room of rooms)for(const [dx,dz] of Object.values(DIR)){const x=room.x+dx,z=room.z+dz;if(!roomMap.has(key(x,z)))frontier.push({x,z,parent:room.id,neighbors:Object.values(DIR).filter(([a,b])=>roomMap.has(key(x+a,z+b))).length});}
  const compact=frontier.filter(f=>f.neighbors>=2),pool=compact.length&&r()<.72?compact:frontier;const f=pool[Math.floor(r()*pool.length)];add(f.x,f.z,f.parent);
