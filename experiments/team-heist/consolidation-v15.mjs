@@ -31,8 +31,8 @@ const SOUNDS={
 };
 function createAudio(getContext){
  let ctx=null,master=null,bed=null,enabled=false,epoch=0;
- function stopBed(){if(!bed)return;for(const o of bed)try{o.stop();o.disconnect()}catch{}bed=null;}
- function startBed(){if(!enabled||!ctx||ctx.state!=='running'||bed)return;bed=[];for(const [f,amp] of [[55,.012],[82.41,.008],[110,.006]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=amp;o.connect(g).connect(master);o.start();bed.push(o);}}
+ function stopBed(){if(!bed)return;for(const [o,g] of bed)try{o.stop();o.disconnect();g.disconnect()}catch{}bed=null;}
+ function startBed(){if(!enabled||!ctx||ctx.state!=='running'||bed)return;bed=[];for(const [f,amp] of [[55,.012],[82.41,.008],[110,.006]]){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=amp;o.connect(g).connect(master);o.start();bed.push([o,g]);}}
  async function setEnabled(v){enabled=!!v;const id=++epoch;try{if(!enabled){stopBed();if(master)master.gain.value=0;return false;}if(!ctx){ctx=getContext();master=ctx.createGain();master.gain.value=.65;master.connect(ctx.destination);}await ctx.resume();if(id!==epoch||!enabled)return false;master.gain.value=.65;startBed();return ctx.state==='running';}catch{return false;}}
  function play(kind){if(!enabled||!ctx||ctx.state!=='running')return;for(const [a,b,d,type,amp,delay=0] of SOUNDS[kind]||SOUNDS.card){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+d+.02);}}
  function pause(){stopBed();if(ctx&&master)master.gain.value=0;}
