@@ -20,7 +20,7 @@ Base : v0.16 client, moteur règles 10 (engine-v10.mjs, blob 819cef3594fa91a527f
 1. **Sceaux de concordance** (priorité 1) : dans un contrat avancé, les voleurs doivent prendre position à proximité des différents autels découverts, puis la dernière Manipulation valide le rituel et attribue les artefacts à chacun. Position simultanée exigée au moment de l'action, pas de gestes simultanés ni seconde de latence punitive. Les emplacements sont explicitement indiqués ; un voleur peut quitter son emplacement avant validation. Solo 1 voleur simplifié, solo multi-voleurs même énigme, chacun peut toujours piloter tous les voleurs.
 2. **Évacuation distribuée** (priorité 1, module séparé) : plusieurs issues, une par voleur dans le contrat. Attribution fixe/visible et cohérente, distinctes du départ et des autels si possible. Sorties restent accessibles après le vol ; aucune fermeture aléatoire. Tester petit manoir et tous les comptes avant d'augmenter les objectifs.
 3. **Architecture à dépendances** (priorité 2) : certains coffres et mécanismes conditionnent réellement l'accès à un objectif. Clés et commandes accessibles AVANT leur verrou ; plusieurs ordres possibles. Versionner le générateur et fournir un plan de résolution. Défi alternatif, pas modification de tous les manoirs classiques.
-4. **Exploration active** (priorité 2) : passages inconnus à révéler, observatoire révèle plusieurs salles, carte ou indice donne information utile. Ne pas exiger une carte supplémentaire devant chaque porte ordinaire. Garder l'exploration fluide.
+4. **Exploration active et divination** (reportée au backlog, décision du 30 novembre 2026) : passages inconnus à révéler, observatoire révèle plusieurs salles, carte ou indice donne information utile. Ne pas exiger une carte supplémentaire devant chaque porte ordinaire. Garder l'exploration fluide.
 5. **Connexions magiques** (priorité 3) : miroirs reliés, raccourcis via carte dédiée ; potentiellement utilisables uniquement avant le rituel, avec un chemin de fuite garanti. Cibles explicites et sélection via geste, pas de boutons directionnels.
 6. **Complémentarité des mains** (priorité 3) : ping contextuel sur un voleur ou une salle découverte, demande d'action ; cartes d'assistance/expertise limitées, rotation ou transmission de cartes à étudier. Ne pas introduire de classes permanentes sans validation ; garder les voleurs interchangeables et les mains privées. Ne pas prétendre pouvoir interdire le vocal hors jeu.
 7. **Contrats et journal** : composition de modules compatibles, progression par découverte, coordination, architecture et maîtrise du deck ; médailles et statistiques locales optionnelles (aucun pouvoir permanent requis). Génération déterministe par graine et modules, défis rejouables ; mesures temps, cartes, retournements, échanges, raccourcis. Pas de FOMO.
@@ -34,3 +34,16 @@ Base : v0.16 client, moteur règles 10 (engine-v10.mjs, blob 819cef3594fa91a527f
 
 ## Décisions ouvertes
 Choix du rituel et des issues ; coût/rythme des actions ; partage des cartes ou asymétrie de decks ; géométrie à plusieurs étages (chantier technique ultérieur). Toutes les nouvelles mécaniques sont des propositions, pas encore validées ni implémentées. 
+
+## Roadmap révisée — 30 novembre 2026
+Décision du concepteur : repousser les objets de divination, dont la valeur tactique paraît moins pertinente actuellement. Pas de développement de révélation à distance pour l'instant. L'exploration active reste une piste distincte à réévaluer, sans ajouter systématiquement une action devant chaque porte.
+
+- v0.17–0.19 : concordance, issues individuelles, architecture à dépendances implémentées en alpha ; validation sur appareils et équilibrage temporel ouverts.
+- v0.20 : miroirs de passage (prochain chantier proposé). Connexions entre salles découvertes, déplacement par carte spéciale, utilisations avant le vol ou autre limitation à valider. Ne jamais permettre de contourner un sceau obligatoire. Préserver un chemin de fuite sans miroir. Le module doit rester optionnel et compatible avec les contrats existants.
+- v0.21 : complémentarité des decks et assistance coopérative.
+- v0.22 : manoirs à plusieurs étages.
+- v0.23 : configuration des contrats.
+- v0.24 : journal de progression et défis.
+- Backlog non planifié : divination et exploration active supplémentaire, à réévaluer selon les playtests.
+
+Les nouvelles versions constituent des cibles de développement, pas des fonctionnalités déjà livrées. Aucun piège. Ne pas modifier la v0.19 dans cette étape.
