@@ -18,7 +18,7 @@ Deno.serve(async(req)=>{
   const raw=await req.text();if(raw.length>4096)return reply({error:'Requête trop grande'},413);
   let body;try{body=JSON.parse(raw)}catch{return reply({error:'JSON invalide'},400);}
   if(!body||typeof body.token!=='string'||!P.TOKEN.test(body.token))return reply({error:'Session invalide'},403);
-  const token=await hash(body.token),now=Date.now(),ruleset=body.ruleset??8;if(![8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25].includes(ruleset))return reply({error:'Version du jeu non compatible. Actualise la page.'},409);
+  const token=await hash(body.token),now=Date.now(),ruleset=body.ruleset??8;if(!(Number.isInteger(ruleset)&&ruleset>=8&&ruleset<=41))return reply({error:'Version du jeu non compatible. Actualise la page.'},409);
   if(body.kind==='create'){
    let room;try{room=P.newRoom({level:body.level,mode:body.mode,limit:body.limit,seed:crypto.getRandomValues(new Uint32Array(1))[0],token,ruleset},now)}catch{return reply({error:'Configuration invalide'},400);}
    const c=code(token);const existing=await db('sts_v08_rooms?code=eq.'+c+'&select=payload,version');
@@ -32,7 +32,7 @@ Deno.serve(async(req)=>{
   for(let attempt=0;attempt<5;attempt++){
    const rows=await db(filter+'&select=payload,version');const row=rows[0];
    if(!row||Date.now()>=row.payload.expires)return body.kind==='leave'?reply({left:true}):reply({error:'Salon introuvable ou expiré'},404);
-   const room=row.payload;if((room.ruleset??8)!==ruleset)return reply({error:'Version du salon différente. Utilise la même version du jeu que ton équipe.'},409);const i=P.playerIndex(room,token),version=Number(row.version),t=Date.now();
+   const room=row.payload;if((room.ruleset??8)!==ruleset)return reply({error:'Version du salon différente. Utilise la même version du jeu que ton équipe.',...(body.kind==='join'?{ruleset:room.ruleset??8}:{})},409);const i=P.playerIndex(room,token),version=Number(row.version),t=Date.now();
    if(body.kind==='poll'){if(i<0)return reply({error:'Accès refusé'},403);return reply({code:c,snapshot:P.snapshot(room,i,version,t)});}
    let next,j=i,message='';
    if(body.kind==='leave'){
@@ -47,7 +47,7 @@ Deno.serve(async(req)=>{
     try{next=P.join(room,token,t);j=next.players.length-1}catch{return reply({error:'Salon complet ou déjà lancé'},409);}
    }else{
     if(i<0)return reply({error:'Accès refusé'},403);
-    if(!['start','play','exchange'].includes(body.kind))return reply({error:'Commande inconnue'},400);
+    if(!['start','play','exchange','signal'].includes(body.kind))return reply({error:'Commande inconnue'},400);
     const result=P.reduce(room,i,body,t);if(!result.ok)return reply({error:result.message,code:c,snapshot:P.snapshot(room,i,version,t)},409);
     if(result.duplicate)return reply({code:c,snapshot:P.snapshot(room,i,version,t),message:result.message});
     next=result.room;message=result.message;
