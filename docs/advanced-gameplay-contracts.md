@@ -47,3 +47,18 @@ Décision du concepteur : repousser les objets de divination, dont la valeur tac
 - Backlog non planifié : divination et exploration active supplémentaire, à réévaluer selon les playtests.
 
 Les nouvelles versions constituent des cibles de développement, pas des fonctionnalités déjà livrées. Aucun piège. Ne pas modifier la v0.19 dans cette étape.
+
+## Révision de la complémentarité des decks — 30 novembre 2026
+
+Décision du concepteur : la v0.21 Équipage, qui réserve strictement les directions aux sièges, ressemble trop à Magic Maze. Ne pas poursuivre cette asymétrie imposée comme direction principale. La v0.21 reste une alpha expérimentale archivable ; aucun changement de production dans cette décision.
+
+Principe : tous les joueurs peuvent déplacer tous les voleurs dans les quatre directions et manipuler les objets. La coopération doit découler de la composition des decks, de leurs synergies et des choix de ressources, non d'une incapacité structurelle à aller dans une direction. Pas de classes permanentes. Conserver appels contextuels, contrôle partagé, drag-and-drop, mains privées, modules de contrats et règle sans pièges.
+
+Proposition à valider avant implémentation :
+- Socle commun : 20 cartes (12 bidirectionnelles, 4 Mobilité, 4 Manipulation) et 4 emplacements de spécialisation, soit 24 cartes initiales. Choix libre et combinaison de familles Mobilité, Expertise, Chronomancie, Assistance. Chiffres provisoires ; garantir la disponibilité des quatre directions et des interactions, échanges/recours compris.
+- Choix de départ dans un éditeur de deck simple ; aucune attribution automatique par siège. Exemples de cartes existantes et nouvelles : Sprint, Acrobatie, Crochetage, Reflet selon contrat, Sursis, Résonance (réduction recharge alliée), Relais (renouvellement allié), Prévoyance (choix prochaine pioche). Effets et coûts à équilibrer.
+- En cours de partie : récompense de carte optionnelle à certains coffres ; choix entre 3 cartes déterministes, ajout en défausse ou remplacement contrôlé, plafond expérimental 28 cartes. Éviter les menus bloquants et toute pause du chronomètre partagé ; le choix doit être rapide ou différable, sans rendre une carte rare nécessaire à la résolution. Préserver les coffres runiques et leur rôle. Prévenir duplication/concurrence côté serveur.
+- Après la partie : déblocages latéraux de nouvelles cartes par défis, sans puissance permanente obligatoire, ni achats requis. Progression reportée après le prototype.
+- Tests : validation de composition serveur, conservation des cartes, couverture de toutes les actions fondamentales, prévention des effets d'assistance en boucle, règles anciennes intactes, résolutions complètes solo et multi, cas du module miroir et sceaux ; playtests pour rythme et intérêt des choix.
+
+Priorité : v0.22 (cible proposée) deck building réel en lieu et place des directions exclusives. D'abord constructeur et socle commun, puis récompenses de partie et assistance. Les étages, configurateur et journal sont décalés après cette refonte ; divination toujours reportée. Ne pas implémenter les valeurs proposées avant validation de la conception.
