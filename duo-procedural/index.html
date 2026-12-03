@@ -1,0 +1,644 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Seconds to Steal · Les Autels Jumeaux</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#181923;color:#f0e1c9;font:13px system-ui,sans-serif;overflow:hidden}#stage{position:fixed;inset:0;touch-action:none}canvas{display:block}button,select,input{font:inherit;color:#f0e1c9;background:#302c39;border:1px solid #746044;border-radius:6px;padding:7px 9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{border-color:#e1bf80;background:#514331}button:focus-visible,select:focus-visible{outline:2px solid #46d8ca}header{position:fixed;left:18px;top:14px;pointer-events:none}header small{font-size:10px;letter-spacing:.16em;color:#c6a97a}h1{font:26px Georgia,serif;margin:4px 0}#hud{position:fixed;right:16px;top:15px;width:132px;text-align:center;background:#25232ce8;border:1px solid #65523b;border-radius:9px;padding:7px;pointer-events:none}#glassview{height:82px;width:86px;margin:auto}#time{font-size:22px;font-variant-numeric:tabular-nums}#hud.urgent{border-color:#e36c63;color:#ffa29b}#stats{font-size:10px;line-height:1.5;color:#ccbfa9}#mission{position:fixed;top:82px;left:18px;max-width:220px;color:#e0cbb1;pointer-events:none;font-size:12px}#notice{position:fixed;top:130px;left:50%;transform:translateX(-50%);max-width:70vw;text-align:center;background:#25232ce8;border-radius:6px;padding:6px 10px;pointer-events:none}#notice:empty{display:none}#team{position:fixed;left:18px;bottom:210px;display:flex;gap:5px;flex-wrap:wrap}#team button{min-width:42px;border-bottom:3px solid var(--actor);padding:7px}#team button.selected{background:#514331;border-color:#e3bf80}#hand{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:stretch;max-width:98vw} .card{width:96px;min-height:100px;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(155deg,#53464b,#292936);border:1px solid #b99a59;border-radius:8px;padding:6px 4px;box-shadow:0 5px 16px #0008}.card.special{background:linear-gradient(155deg,#64517c,#292936);border-color:#aa90dc}.card.selected{outline:2px solid #46d8ca}.card small{font:12px Georgia,serif;text-align:center;color:#e9d4ab}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.actions button{padding:4px 6px;min-width:30px;font-size:18px;line-height:1.1;touch-action:manipulation}.card.used{animation:draw .22s ease-out}@keyframes draw{from{transform:translateY(13px);opacity:.4}to{transform:none;opacity:1}}#deckbar{position:fixed;bottom:171px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#25232ceb;padding:4px 7px;border-radius:7px;font-size:11px;white-space:nowrap}#deckbar button{padding:4px 7px;font-size:11px}#exchangeOptions{position:fixed;bottom:201px;left:50%;transform:translateX(-50%);padding:8px;background:#25232c;border:1px solid #b99a59;border-radius:7px;z-index:5;white-space:nowrap}#exchangeOptions[hidden]{display:none}#exchangeOptions button{margin:2px}#tools{position:fixed;bottom:11px;left:50%;transform:translateX(-50%);display:flex;gap:5px;max-width:98vw;flex-wrap:wrap;justify-content:center}#tools button{font-size:11px}#map{position:fixed;right:16px;top:210px;width:112px;height:112px;background:#25232cce;border:1px solid #65523b;border-radius:6px;pointer-events:none}#map svg{width:100%;height:100%}#overlay{position:fixed;inset:0;background:#13121bdc;display:grid;place-items:center;z-index:10;padding:15px}#overlay[hidden]{display:none}#overlay article{max-width:430px;width:100%;background:#292632;border:1px solid #b99a59;border-radius:12px;padding:24px}#overlay h2{font:30px Georgia,serif;margin:4px 0 14px}#overlay label{display:grid;gap:5px;margin:12px 0}#overlay p{line-height:1.5;color:#cdbda9}#overlay button{width:100%;margin-top:8px}#overlay a{color:#c9b184}#error{position:fixed;top:45%;left:10%;right:10%;background:#522f39;padding:15px;z-index:30;display:none}#stage.drag{outline:2px solid #46d8ca;outline-offset:-2px}@media(max-width:640px){header{left:9px;top:9px}h1{font-size:20px}#hud{right:8px;top:9px;width:88px;padding:4px}#glassview{width:66px;height:64px}#time{font-size:18px}#stats{font-size:9px}#mission{left:9px;top:58px;max-width:160px;font-size:10px}#notice{top:117px;max-width:64vw;font-size:11px}#map{right:8px;top:173px;width:76px;height:76px}#team{left:8px;bottom:218px}#hand{bottom:63px;gap:3px}.card{width:min(18.8vw,80px);min-height:94px;padding:5px 2px}.card small{font-size:10px}.actions{gap:2px}.actions button{padding:4px 5px;min-width:23px;font-size:15px}#deckbar{bottom:164px;font-size:9px;gap:4px}#deckbar button{font-size:10px;padding:4px}#exchangeOptions{bottom:195px}#tools{width:96vw;gap:4px}#tools button{padding:6px;font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#hand .card{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}#hand .card.grabbed{opacity:.32}#hand .card.busy{cursor:default}.actions button{touch-action:none}.actions button:disabled{pointer-events:none}#dragHelp{position:fixed;bottom:201px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#c5b292;font-size:10px;pointer-events:none;background:#25232cbb;padding:3px 8px;border-radius:5px}#team{bottom:232px}#aim{position:fixed;inset:0;pointer-events:none;z-index:4}#aim svg{width:100%;height:100%;overflow:visible}.dragGhost{position:fixed;z-index:8;pointer-events:none;transform:translate(-50%,-55%) rotate(-5deg);background:linear-gradient(155deg,#655245,#2a2935);border:2px solid #e6c789;border-radius:8px;width:82px;height:96px;display:grid;align-content:center;text-align:center;gap:7px;color:#f5dfb4;box-shadow:0 10px 25px #0009;font:12px Georgia,serif}.dragGhost b{font:24px system-ui}.dragGhost.bad{border-color:#e36c63;color:#f2a19a}.dragGhost.good{border-color:#46d8ca}.dragGhost.special{background:linear-gradient(155deg,#64517c,#292936)}#stage canvas{cursor:pointer}#stage.drag canvas{cursor:grabbing}@media(max-width:640px){#team{bottom:229px}#dragHelp{bottom:192px;font-size:9px}.dragGhost{width:65px;height:78px}.dragGhost b{font-size:21px}} 
+
+#relayBrief{border-top:1px solid #806b56;margin-top:5px;padding-top:4px;font-size:10px;color:#d4beeb}#relayBrief strong{color:#92e3ca}.duoMedal{color:#f0d7a1!important} #trialSeat{min-height:36px}
+/* Lock the game viewport, not the configuration menu. */
+html,body{overscroll-behavior:none}
+html.playing,html.playing body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+html.playing #stage,html.playing #stage canvas,html.playing #hand,html.playing #hand *{touch-action:none;overscroll-behavior:none}
+html.playing #hand,html.playing #stage{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.playing #overlay{touch-action:pan-y;overflow-y:auto}
+#overlay{overflow-y:auto;align-items:safe center}#overlay article{margin:auto;max-height:none}.net-menu{border-top:1px solid #756144;margin-top:15px;padding-top:7px}.net-menu h3{font:17px Georgia,serif;color:#e1c28e;margin:8px 0}#roomCode{font-size:25px;letter-spacing:.12em;color:#efcf8c}#netStatus{min-height:16px;font-size:11px}#netGame{position:fixed;right:12px;top:345px;max-width:120px;font-size:10px;background:#25232ce8;color:#d5c3a2;padding:5px;border-radius:5px;pointer-events:none}@media(max-width:640px){#overlay article{padding:16px}#netGame{top:254px;right:8px;max-width:95px;font-size:9px}} .cardHint{font-size:9px;text-align:center;color:#d5c2ab;line-height:1.15}.card{gap:3px}.actions button{font-size:16px}@media(max-width:640px){.cardHint{font-size:8px}.actions button{font-size:13px;padding:3px 4px;min-width:22px}} 
+/* Cards are objects, not containers for action buttons. */
+#hand .card{min-height:110px;gap:3px;padding:7px 5px;justify-content:center;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transition:opacity .1s,transform .12s}
+#hand .card.grabbed{opacity:.27;transform:translateY(5px)}
+#hand .card.busy{opacity:.65;cursor:wait}
+#hand .card.exchangeable{cursor:pointer}
+#hand .card .cardFace{width:100%;pointer-events:none}
+.cardFace svg{display:block;width:100%;height:53px;overflow:visible}
+.cardFace .localGlyph{height:53px;display:grid;place-items:center;font-size:29px;color:#f2d8a0}
+.cardHint{min-height:15px;font-size:9px}
+#hand .card .grip{font-size:9px;letter-spacing:.1em;color:#bba487;line-height:1}
+.dragGhost{will-change:transform;left:0;top:0;transform:translate3d(-1000px,-1000px,0);width:76px;height:83px;opacity:.94;gap:2px;transition:none}
+.dragGhost .cardFace svg,.dragGhost .localGlyph{height:47px}
+#aim{contain:layout style paint}#aim svg{display:block}
+#deckbar{bottom:181px}#dragHelp{bottom:211px}#team{bottom:239px}
+#hand .card.newCard{animation:cardArrival .22s ease-out}
+@keyframes cardArrival{from{transform:translateY(12px);opacity:.35}to{transform:none;opacity:1}}
+@media(max-width:640px){#hand .card{min-height:99px;padding:5px 3px}.cardFace svg,.cardFace .localGlyph{height:42px}.cardFace .localGlyph{font-size:23px}.cardHint{font-size:8px;min-height:12px}#deckbar{bottom:169px}#dragHelp{bottom:199px}#team{bottom:226px}.dragGhost{width:60px;height:65px}.dragGhost .cardFace svg,.dragGhost .localGlyph{height:35px}}
+#mechanismHint{color:#e1c2ff;font-size:10px;text-shadow:0 1px 3px #171822;max-width:280px;pointer-events:none;line-height:1.3;margin-top:4px}#mechanismHint:empty{display:none}@media(max-width:640px){#mechanismHint{max-width:210px;font-size:9px}}
+#deckWorkshop{margin:8px 0;padding:8px 10px;border:1px solid #806b56;background:#362f3a;border-radius:8px;text-align:left}
+#deckWorkshop summary{cursor:pointer;color:#ecd1a3;font-weight:700}
+#deckWorkshop p{font-size:11px;margin:6px 0;color:#dccbb7}
+#deckWorkshop .buildSlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+#deckWorkshop label{font-size:11px;min-width:0}#deckWorkshop select{width:100%;margin:2px 0 0}
+#deckWorkshop label span{display:block;color:#dacbb8;font-size:10px;line-height:1.3}
+#deckWorkshop #buildStatus{min-height:1.35em}#deckWorkshop #buildStatus[data-invalid]{color:#ffb8a9}
+
+#trialButtons{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#trialButtons button{flex:1}
+#trialControls{position:fixed;left:8px;top:192px;z-index:5;display:flex;gap:5px;max-width:92vw}
+#trialControls button{min-height:36px;background:#302c39ee}
+#cachePanel{position:fixed;z-index:7;left:8px;top:234px;width:min(315px,calc(100vw - 16px));max-height:calc(100dvh - 270px);overflow:auto;background:#292536f5;border:1px solid #aa90dc;border-radius:10px;padding:10px;box-shadow:0 6px 25px #000b}
+#cachePanel p{margin:5px 0;color:#e0cbb1;font-size:11px}
+#cachePanel button{min-height:37px;text-align:left}
+#cacheCards,#cacheActions{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#cacheCards button{flex:1;min-width:76px;text-align:center;padding:5px}
+#cachePanel select{width:100%;margin-top:5px}
+#cacheActions button{flex:1}
+#trialControls[hidden],#cachePanel[hidden]{display:none}
+@media(max-height:650px){#trialControls{top:145px}#cachePanel{top:187px;max-height:calc(100dvh - 200px)}}
+</style><link rel="stylesheet" href="./interface-v14.css"><style>
+#trainingHint{border-top:1px solid #876b4b;margin-top:7px;padding-top:7px;color:#d6e8cf;font-size:11px;line-height:1.35}#trainingTitle,#trainingText{display:block}#trainingTitle{color:#a9dfc3;margin-bottom:3px}
+#hand .card.trainingFocus{border-color:#88e6c7;box-shadow:0 0 0 2px #88e6c7,0 4px 15px #182b2b}
+#perfInfo{font-size:10px;color:#c4b49d;text-align:center}
+@media(max-width:640px){#trainingHint{font-size:10px}#missionPanel:has(#trainingHint:not([hidden])){width:min(62vw,245px)}}
+</style><style>
+#map{pointer-events:auto;cursor:zoom-in}#map:after{content:"⤢";position:absolute;right:3px;bottom:2px;background:#292530e8;border:1px solid #987a53;padding:1px 4px;border-radius:4px;color:#ead4a8;font-size:12px}
+#tacticalMap{position:fixed;z-index:7;top:calc(10px + var(--safe-t));left:50%;transform:translateX(-50%);width:min(90vw,460px);max-height:calc(100dvh - 36px - var(--safe-t) - var(--safe-b));overflow:auto;background:#282330f7;border:1px solid #bd9a63;border-radius:10px;padding:12px;box-shadow:0 10px 34px #000a;touch-action:none}
+.tacticalHead{display:flex;justify-content:space-between;align-items:center;color:#f0d5a5;font:16px Georgia,serif}.tacticalHead button{min-height:30px;font:11px system-ui}
+#largeMap{width:100%;height:min(53dvh,370px);margin:5px 0;background:#1c1925;border-radius:6px}#largeMap svg{width:100%;height:100%}
+#mapLegend{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:11px;color:#e5d0b0}#mapLegend span{white-space:nowrap}
+#mapTeam{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}#mapTeam button{font-size:11px;min-height:30px;border-left:4px solid var(--actor)}
+#tacticalMap p{font-size:10px;color:#c6b79f;margin:8px 0 0}
+#hand .card .cardStatus{font-size:8px;line-height:1.1;letter-spacing:.01em;color:#d3c5b1;pointer-events:none}
+#hand .card[data-ready=yes] .cardStatus{color:#a8e1c9}
+#hand .card[data-ready=no] .cardStatus{color:#e5b6a6}
+#hand .card[data-ready=no] .cardFace{opacity:.56}
+#hand .card[data-ready=no].exchangeable .cardFace{opacity:1}
+#hand .card .cardMeta{display:none}#hand .card.special .cardMeta{display:block;font-size:7px;line-height:1}
+#cooldownPanel{position:fixed;z-index:6;bottom:calc(var(--hand-top) + 43px);left:50%;transform:translateX(-50%);width:min(88vw,250px);padding:8px 12px;border:1px solid #a88a62;background:#27222ff5;border-radius:8px;color:#f0dcb7}
+.cooldownRow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:11px}.cooldownRow strong{font-variant-numeric:tabular-nums;color:#ceb1ed}
+@media(max-width:640px){#hand .card .cardStatus{font-size:7px}#deckbar{gap:3px}#deckbar button{padding:3px 5px}#deckCount{max-width:41vw;white-space:normal}#tacticalMap{padding:9px}#mapLegend{font-size:10px}}
+</style><style>
+#overlay .crewChoice{display:flex;align-items:center;gap:7px;padding:8px 0;font-size:12px;color:#d9c6a8}#overlay .crewChoice input{width:18px;height:18px;min-height:18px;flex:none;accent-color:#c8a777}.crewPreview{font-size:11px;color:#bfb3a4;margin:0 0 8px;line-height:1.35}
+#crewBadge{border-top:1px solid #806b56;margin-top:5px;padding-top:4px;font-size:10px;color:#cdb5e9}#signalNotice{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;pointer-events:auto}#signalNotice button{font-size:10px;min-height:28px;padding:3px 6px;border-color:#ac94db;color:#f1dcff;background:#4c3b64}
+#signalPanel{position:fixed;z-index:7;bottom:calc(var(--hand-top) + 43px);left:50%;transform:translateX(-50%);width:min(92vw,320px);max-height:45dvh;overflow:auto;touch-action:none;background:#292330f7;border:1px solid #a98bc6;border-radius:9px;padding:9px;color:#eee0c7;box-shadow:0 6px 20px #0009}#signalPanel .signalTitle{font-weight:600;font-size:12px;margin-bottom:5px}#signalPanel .signalButtons{display:flex;gap:5px;flex-wrap:wrap}#signalPanel button{min-height:32px;font-size:11px;padding:5px 8px}#signalPanel p{font-size:10px;margin:6px 0 0;color:#cdbbdc}
+@media(max-width:640px){#deckbar:has(#signalToggle:not([hidden])) #deckCount{max-width:30vw;font-size:8px}#crewBadge{font-size:9px}#signalNotice button{font-size:9px;min-height:25px}}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body>
+<div id="stage"></div><header><svg class="brandSigil" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3 55 19v42L30 77 5 61V19z" fill="#302835" stroke="currentColor" stroke-width="2"/><path d="M30 9 49 22v36L30 71 11 58V22z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M18 20h24M18 60h24M21 23c0 10 4 13 9 17-5 4-9 7-9 17m18-34c0 10-4 13-9 17 5 4 9 7 9 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M25 28h10l-5 7zm5 19 7 9H23z" fill="currentColor"/><path d="M30 16v-5m0 53v5" stroke="#ebd5ad" stroke-width="2"/></svg><div><small>SECONDS TO STEAL · V0.24 · ESSAI</small><h1>Le vol collectif</h1></div></header><div id="missionPanel"><div id="missionPhase">Mission</div><div id="mission"></div><div id="mechanismHint"></div><div id="crewBadge" hidden></div><div id="relayBrief" hidden></div><div id="signalNotice" hidden aria-label="Appels de l’équipe"></div><div id="trainingHint" hidden><strong id="trainingTitle"></strong><span id="trainingText"></span></div></div><div id="hud"><div id="glassview"></div><div id="time">--:--</div><div id="timeTrack" aria-hidden="true"><div id="timeFill"></div></div><div id="stats"></div></div><div id="map" role="button" tabindex="0" aria-label="Agrandir la carte découverte" aria-expanded="false"></div><section id="tacticalMap" hidden aria-label="Carte tactique"><div class="tacticalHead"><strong>Manoir découvert</strong><button id="closeTactical">Fermer</button></div><div id="largeMap"></div><div id="mapLegend"></div><div id="mapTeam"></div><p>Le sablier continue de s’écouler.</p></section><div id="notice" role="status" aria-live="polite"></div><div id="team"></div><div id="dragHelp">1. Sélectionne un voleur · 2. Glisse une carte entière</div><div id="aim" aria-hidden="true"></div><div id="hand"></div><div id="deckbar"><span id="deckCount"></span><button id="signalToggle" hidden aria-expanded="false">Appel</button><button id="cooldownToggle" hidden aria-expanded="false">Recharge</button><button id="exchange">Échanger · −1 s</button></div><div id="exchangeOptions" hidden></div><div id="signalPanel" hidden aria-label="Demander une action"></div><div id="cooldownPanel" hidden aria-label="Cartes en recharge"></div><details id="optionsPanel"><summary>Réglages</summary><div class="optionList"><button id="outline" aria-pressed="true">Contours</button><button id="grid" aria-pressed="false">Grille</button><button id="camera" aria-pressed="false">Vue haute</button><button id="sound" aria-pressed="false">Son : off</button><button id="quality">Qualité : auto</button><span id="perfInfo" aria-live="off"></span></div></details><div id="tools"><button id="restart">Rejouer</button><button id="newplan">Nouveau plan</button><button id="menu">Menu</button></div>
+<div id="overlay"><article><div class="menuBrand"><svg class="brandSigil" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 3 55 19v42L30 77 5 61V19z" fill="#302835" stroke="currentColor" stroke-width="2"/><path d="M30 9 49 22v36L30 71 11 58V22z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M18 20h24M18 60h24M21 23c0 10 4 13 9 17-5 4-9 7-9 17m18-34c0 10-4 13-9 17 5 4 9 7 9 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M25 28h10l-5 7zm5 19 7 9H23z" fill="currentColor"/><path d="M30 16v-5m0 53v5" stroke="#ebd5ad" stroke-width="2"/></svg><div><div class="brandName">Seconds<br>to Steal</div><small>LE MANOIR MAGIQUE · V0.24 · ESSAI</small></div></div><h2 id="overlayTitle">Le vol collectif</h2><div id="setup"><p class="intro">Dérobons les artefacts. Échappons-nous avant que le dernier grain ne tombe.</p><div class="modeTabs" aria-label="Mode de jeu"><button id="soloTab" aria-pressed="true" type="button">Solo</button><button id="multiTab" aria-pressed="false" type="button">Multijoueur</button></div><div class="settingsGrid"><label class="full">Difficulté<select id="difficulty"><option value="initiation">Initiation · 6 tuiles</option><option value="facile" selected>Facile · 10 tuiles</option><option value="normal">Normal · 16 tuiles</option><option value="difficile">Difficile · 24 tuiles</option><option value="expert">Expert · 32 tuiles</option></select></label><label id="soloCountLabel">Voleurs<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label id="multiCountLabel" hidden>Joueurs<select id="multiCount"><option>2</option><option>3</option><option>4</option></select></label><label class="full">Contrat<select id="contract"><option value="10">Classique · vol libre</option><option value="11">Concordance · vol coordonné</option><option value="12">Évasion répartie · issues individuelles</option><option value="13">Concordance + évasion répartie</option><option value="14">Sceaux runiques · zones verrouillées</option><option value="15">Sceaux + concordance</option><option value="16">Sceaux + évasion répartie</option><option value="17">Grand cambriolage · trois modules</option><optgroup label="Avec miroirs"><option value="18">Classique + miroirs</option><option value="19">Concordance + miroirs</option><option value="20">Évasion + miroirs</option><option value="21">Concordance + évasion + miroirs</option><option value="22">Sceaux + miroirs</option><option value="23">Sceaux + concordance + miroirs</option><option value="24">Sceaux + évasion + miroirs</option><option value="25">Grand cambriolage + miroirs</option></optgroup></select></label><p id="contractHelp" class="full" style="font-size:11px;margin:0;color:#d5c2a2">Chaque voleur récupère son artefact.</p><label>Deck<select id="mode"><option value="BC" selected>Flexible + recharge</option><option value="B">Flexible seul</option></select></label></div><div id="soloSetup"><details id="deckWorkshop"><summary id="buildSummary">Atelier du deck · optionnel</summary><p>20 cartes communes pour bouger dans toutes les directions et manipuler. Choisis 4 cartes spéciales (2 exemplaires max par carte). La première est dans ta main de départ.</p><div id="buildSlots" class="buildSlots"></div><p id="buildStatus" role="status"></p><button id="buildReset" type="button">Revenir au deck standard</button></details><button class="primary" id="start">Commencer le cambriolage</button><button id="trainingStart">Entraînement guidé · sans chrono</button><p class="crewPreview">Défi solo sur plan fixe. Duo local : un nouveau manoir à chaque partie.</p><div id="trialButtons"><button id="trialSolo" type="button">Défi des coffres · solo</button><button id="trialDuo" type="button">Relais · essai libre</button></div><button id="contractDuo" class="primary" type="button">Duo procédural · Autels Jumeaux</button><details class="howTo" id="duoBrief"><summary>Briefing du duo procédural</summary><p>Place un voleur auprès de chaque autel, puis joue Manipulation. Ensuite, chacun s’échappe par son issue numérotée.</p><p>Éclaireur et Acrobate ont des decks différents, mais chacun peut diriger les deux voleurs. Glisse Relais pour accélérer une carte de l’autre deck ; si elle a cinq secondes ou moins de recharge, elle revient directement dans sa main.</p><p>La difficulté choisie règle la taille du manoir. « Nouveau manoir » génère une autre carte ; « Rejouer » garde la même. Défi bonus : renvoyer une carte dans la main de chaque partenaire avant de sortir.</p></details></div><div id="multiSetup" class="net-menu" hidden><label class="crewChoice"><input type="checkbox" id="crewMode"> Decks complémentaires (coopération avancée)</label><p id="crewPreview" class="crewPreview">Chaque joueur possède des directions exclusives ; tous peuvent manipuler et contrôler tous les voleurs.</p><button class="primary" id="createRoom">Créer un salon privé</button><button id="createDuoRoom" type="button">Salon duo · Autels Jumeaux</button><p class="crewPreview">Un manoir procédural partagé sur deux appareils. Les cartes Relais sont en essai local uniquement.</p><div class="joinBlock"><label>Code d’invitation<input id="joinCode" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDEFGHIJ"></label><button id="joinRoom">Rejoindre un salon</button></div></div><details class="howTo"><summary>Comment jouer ?</summary><p>1. Sélectionne un voleur sur le plateau.</p><p>2. Glisse une carte entière vers une flèche autour du voleur.</p><p>3. Relâche quand la destination s'allume. Pour interagir, glisse une carte Manipulation sur le terrain.</p><p>Récupère un artefact par voleur puis évacue toute l'équipe. Le violet signale les mécanismes secrets.</p></details><p class="history"><a href="../v020/">v0.20</a> · <a href="../v019/">v0.19</a> · <a href="../v018/">v0.18</a> · <a href="../v017/">v0.17</a> · <a href="../v016/">v0.16</a> · <a href="../v015/">v0.15</a> · <a href="../v014/">v0.14</a> · <a href="../v013/">v0.13</a> · <a href="../v012/">v0.12</a> · <a href="../v011/">v0.11</a> · <a href="../v010/">v0.10</a> · <a href="../v091/">v0.9.1</a> · <a href="../v081/">v0.8.1</a> · <a href="../v061/">v0.6.1</a></p></div><div id="lobby" hidden><p>Invitation privée</p><strong id="roomCode"></strong><div id="lobbySeats" aria-hidden="true"></div><p id="lobbyInfo"></p><p id="lobbyHint"></p><button id="shareRoom">Partager l’invitation</button><button class="primary" id="startRoom">Lancer la partie</button><button id="leaveRoom">Retour au menu</button></div><div id="result" hidden><div id="resultSeal" aria-hidden="true"></div><p id="summary"></p><div id="resultStats"></div><p id="resultSeed"></p><button class="primary" id="again">Rejouer ce plan</button><button id="another">Nouveau plan</button><button id="back">Menu</button></div><p id="netStatus" role="status"></p></article></div><div id="netGame" hidden></div><div id="trialControls" hidden><button id="trialSeat" hidden type="button" aria-label="Changer de deck joueur"></button><button id="cacheToggle" hidden type="button" aria-controls="cachePanel" aria-expanded="false"></button></div><section id="cachePanel" hidden aria-label="Choix de carte du coffre"><strong id="cacheTitle"></strong><p>Le sablier continue. Tu peux reprendre le choix plus tard.</p><div id="cacheCards"></div><p id="cacheEffect"></p><label id="cacheLabel" hidden>Remplacer<select id="cacheReplace"></select></label><div id="cacheActions"><button id="cacheTake" type="button">Échanger</button><button id="cacheSkip" type="button">Passer</button><button id="cacheClose" type="button">Plus tard</button></div></section><div id="error" role="alert"></div>
+<script type="module">
+import * as E from './engine-v15.mjs';
+import {DEFAULT_BUILD,SPECIALS,availableSpecials,validBuild,readBuild,makeWorkshopDeck} from './deck-workshop.mjs';
+import {STYLES,decor} from './decor-v11.mjs';
+import {wallArchitecture,portalArchitecture} from './architecture-v12.mjs';
+import {MOODS,atmosphere,flamePose,dustPose,materialPixels} from './atmosphere-v13.mjs';
+import {cardArt,cardCategory,clockDisplay,resultData} from './interface-v14.mjs';
+import {qualityState,qualitySample,trainingHint,createAudio} from './consolidation-v15.mjs';
+import {handReadiness,discoveredObjects,cooldownInfo,interactionTarget} from './tactics-v16.mjs';
+import {TRIAL_SEED,cacheIds,discoverCache,startCaches,replacementOptions,settleCache,trialDeck,relayTarget,playRelay,aimDirection} from './heist-trial.mjs';
+import {DUO_CONTRACT,DUO_PROFILES,makeContractDeck,relayPreview,playContractRelay} from './duo-contract.mjs';
+const $=id=>document.getElementById(id), stage=$('stage');
+let THREE;
+function selectMode(multi){$('soloTab').setAttribute('aria-pressed',String(!multi));$('multiTab').setAttribute('aria-pressed',String(multi));$('soloSetup').hidden=multi;$('multiSetup').hidden=!multi;$('soloCountLabel').hidden=multi;$('multiCountLabel').hidden=!multi;}
+$('soloTab').onclick=()=>selectMode(false);$('multiTab').onclick=()=>selectMode(true);
+const url=new URL(location.href),raw=url.searchParams.get('seed'),seed=raw!==null&&/^\d{1,10}$/.test(raw)&&Number(raw)<=4294967295?Number(raw)>>>0:crypto.getRandomValues(new Uint32Array(1))[0];
+if(Object.hasOwn(E.LEVELS,url.searchParams.get('level')))$('difficulty').value=url.searchParams.get('level');
+if(['1','2','3','4'].includes(url.searchParams.get('count')))$('count').value=url.searchParams.get('count');
+if(['B','BC'].includes(url.searchParams.get('mode')))$('mode').value=url.searchParams.get('mode');
+const CONTRACTS={10:{name:'Classique',help:'Chaque voleur récupère son artefact, puis toute l’équipe rejoint la même sortie.'},11:{name:'Concordance',help:'Un voleur près de chaque autel, puis une Manipulation pour tous les artefacts.'},12:{name:'Évasion répartie',help:'Chaque voleur récupère un artefact. Il doit ensuite rejoindre sa propre issue.'},13:{name:'Concordance + évasion',help:'Vol coordonné aux autels, puis une issue distincte pour chaque voleur.'},14:{name:'Sceaux runiques',help:'Trouve les coffres runiques numérotés et ouvre les zones protégées avec Manipulation.'},15:{name:'Sceaux + concordance',help:'Ouvre les zones runiques, puis positionne toute l’équipe aux autels.'},16:{name:'Sceaux + évasion',help:'Ouvre les zones runiques, puis rejoins les issues individuelles.'},17:{name:'Grand cambriolage',help:'Zones runiques obligatoires, vol coordonné et issues individuelles.'}};
+for(let v=18;v<=25;v++)CONTRACTS[v]={name:CONTRACTS[v-8].name+' + miroirs',help:CONTRACTS[v-8].help+' Reflet : traverse deux miroirs découverts avant le vol complet.'};
+for(let v=26;v<=41;v++)CONTRACTS[v]={name:CONTRACTS[v-16].name+' · Équipage',help:CONTRACTS[v-16].help+' Directions réparties entre joueurs.'};
+const trialParam=url.searchParams.get('trial'),trialKind=['solo','duo','contract'].includes(trialParam)?trialParam:null;
+const requestedContract=Number(url.searchParams.get('contract'));if(Object.hasOwn(CONTRACTS,requestedContract)){$('contract').value=String(E.hasCrew(requestedContract)?requestedContract-16:requestedContract);$('crewMode').checked=E.hasCrew(requestedContract);}
+function selectedRuleset(){return Number($('contract').value)+($('crewMode').checked?16:0);}
+function contractHelp(){$('contractHelp').textContent=CONTRACTS[$('contract').value].help;const count=Number($('multiCount').value);$('crewPreview').textContent=$('crewMode').checked?Array.from({length:count},(_,i)=>'J'+(i+1)+' : '+E.crewProfile(count,i,selectedRuleset()).name).join(' · ')+' · Manipulation commune.':'Chaque joueur possède un deck complet.';}
+const buildKey='sts-solo-workshop-v1',buildRules=()=>Number($('contract').value);
+const buildStorageKey=()=>buildKey+(E.hasMirrors(buildRules())?':mirrors':':classic');
+const incomingBuild=readBuild(url.searchParams.get('build'),buildRules());
+function savedBuild(){try{return readBuild(localStorage.getItem(buildStorageKey()),buildRules());}catch{return null;}}
+let build=incomingBuild??savedBuild();
+function renderBuild(){
+ const rules=buildRules(),cards=build??DEFAULT_BUILD,valid=!build||validBuild(build,rules);
+ $('buildSummary').textContent=build?'Atelier du deck · 4 cartes choisies':'Atelier du deck · optionnel';
+ $('buildStatus').textContent=!valid?'Deux exemplaires maximum par carte.':build?'Deck personnalisé · 24 cartes.':'Deck standard actif. Modifie un emplacement pour essayer ton deck.';
+ $('buildStatus').toggleAttribute('data-invalid',!valid);$('start').disabled=!valid||netBusyForBuild;
+ if(valid){try{if(build)localStorage.setItem(buildStorageKey(),build.join('.'));else localStorage.removeItem(buildStorageKey());}catch{}}
+}
+function rebuildSlots(){
+ const box=$('buildSlots');box.replaceChildren();
+ const rules=buildRules();
+ (build??DEFAULT_BUILD).forEach((value,i)=>{
+  const label=document.createElement('label'),select=document.createElement('select'),help=document.createElement('span');
+  label.append(i===0?'1 · En main au départ':'Emplacement '+(i+1),select,help);
+  for(const name of availableSpecials(rules)){const opt=document.createElement('option');opt.value=name;opt.textContent=E.TYPES[name].name;select.append(opt);}
+  select.value=value;help.textContent=SPECIALS[select.value];
+  select.onchange=()=>{build=[...(build??DEFAULT_BUILD)];build[i]=select.value;help.textContent=SPECIALS[select.value];renderBuild();};box.append(label);
+ });
+ renderBuild();
+}
+let netBusyForBuild=false;
+$('buildReset').onclick=()=>{build=null;rebuildSlots();};
+if(incomingBuild)$('deckWorkshop').open=true;
+rebuildSlots();
+$('contract').onchange=()=>{contractHelp();build=savedBuild();rebuildSlots();};$('crewMode').onchange=contractHelp;$('multiCount').onchange=contractHelp;contractHelp();if(E.hasCrew(requestedContract))selectMode(true);
+function launch(newSeed,showMenu=false){const u=new URL(location.href);u.searchParams.delete('trial');u.searchParams.delete('room');u.searchParams.delete('training');u.searchParams.set('seed',String(newSeed));u.searchParams.set('level',$('difficulty').value);u.searchParams.set('count',$('count').value);u.searchParams.set('mode',$('mode').value);u.searchParams.set('contract',$('contract').value);if(build&&validBuild(build,buildRules()))u.searchParams.set('build',build.join('.'));else u.searchParams.delete('build');if(showMenu)u.searchParams.delete('play');else u.searchParams.set('play','1');location.assign(u);}
+const fresh=()=>{let n=crypto.getRandomValues(new Uint32Array(1))[0];return n===seed?(n+1)>>>0:n;};
+$('trainingStart').onclick=()=>{const u=new URL(location.href);u.search='';for(const [k,v] of Object.entries({play:'1',training:'1',seed:'0',level:'initiation',count:'1',mode:'BC'}))u.searchParams.set(k,v);location.assign(u);};$('start').onclick=()=>launch(seed);
+function launchTrial(kind,newSeed=fresh()){
+ const u=new URL(location.href);
+ u.search='';
+ const c=kind==='contract'?DUO_CONTRACT:null;
+ for(const [key,value] of Object.entries({trial:kind,seed:c?newSeed:TRIAL_SEED,level:c?$('difficulty').value:'initiation',mode:'BC',count:c?.count??(kind==='duo'?2:1),contract:c?.ruleset??10,play:'1'}))u.searchParams.set(key,value);
+ if(!c&&build&&validBuild(build,10))u.searchParams.set('build',build.join('.'));
+ location.assign(u);
+}
+$('trialSolo').onclick=()=>launchTrial('solo');
+$('trialDuo').onclick=()=>launchTrial('duo');$('contractDuo').onclick=()=>launchTrial('contract');$('restart').onclick=$('again').onclick=()=>launch(seed);$('newplan').onclick=$('another').onclick=()=>launch(fresh());$('menu').onclick=$('back').onclick=()=>launch(seed,true);
+
+const endpoint='https://cepmzlrykhoswohzvojz.supabase.co/functions/v1/sts-room-v08';
+const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
+let network=null,netBusy=false,netTimer=null,netApply=null,netStarting=false,pollInFlight=null,pendingCommand=false,pollFailures=0,createToken=null,leaving=false,uncertain=null;
+const roomParam=(url.searchParams.get('room')||'').toUpperCase();
+if(url.searchParams.get('online')==='1')selectMode(true);
+function netStatus(msg){$('netStatus').textContent=msg;}
+function sessionKey(code){return 'sts-v08:'+code;}
+function readToken(code){try{return sessionStorage.getItem(sessionKey(code));}catch{return null;}}
+function storeToken(code,token){try{sessionStorage.setItem(sessionKey(code),token);}catch{}}
+async function api(payload,ruleset=network?.ruleset??selectedRuleset()){
+ const sent=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,ruleset}),signal:controller.signal,cache:'no-store'});const data=await response.json();if(!response.ok&&!data.snapshot){const error=Error(data.error||'Serveur indisponible');error.status=response.status;error.ruleset=data.ruleset;throw error;}if(data.snapshot)data.snapshot.localReceived=performance.now(),data.snapshot.rtt=data.snapshot.localReceived-sent;return data;}finally{clearTimeout(timeout);}
+}
+function netButtons(disabled){netBusyForBuild=disabled;for(const id of ['createRoom','createDuoRoom','joinRoom','startRoom','soloTab','multiTab','start','trainingStart','contract','crewMode'])$(id).disabled=disabled||id==='start'&&!!build&&!validBuild(build,buildRules());}
+function showLobby(snap){
+ $('setup').hidden=true;$('lobby').hidden=false;$('roomCode').textContent=network.code;
+ $('lobbyInfo').textContent=snap.players+' / '+snap.limit+' joueurs · Joueur '+(snap.you+1)+' · '+(CONTRACTS[snap.ruleset]?.name||'Classique')+' · '+E.LEVELS[snap.level].tiles+' salles';
+ $('lobbySeats').replaceChildren();for(let i=0;i<snap.limit;i++){const el=document.createElement('span');el.className='seat'+(i<snap.players?' present':'')+(i===snap.you?' self':'');el.textContent=i<snap.players?'J'+(i+1):'·';if(E.hasCrew(snap.ruleset))el.title=E.crewProfile(snap.limit,i,snap.ruleset).name;$('lobbySeats').append(el);}
+ $('startRoom').hidden=snap.you!==0;$('startRoom').disabled=snap.players!==snap.limit||netBusy;
+ $('lobbyHint').textContent=(E.hasCrew(snap.ruleset)?'Ton deck : '+E.crewProfile(snap.limit,snap.you,snap.ruleset).name+' · Manipulation commune. ':'')+(snap.you===0?'Partage le code ou le lien, puis lance la partie.':'En attente du lancement par l’hôte.');
+}
+function schedulePoll(){clearTimeout(netTimer);if(network&&!network.done&&!pendingCommand&&!leaving)netTimer=setTimeout(poll,pollFailures?Math.min(12000,1000*2**Math.min(pollFailures,4)):document.hidden?4000:network.snapshot?.phase==='lobby'?1500:850);}
+function terminalNetwork(e){if(![403,404].includes(e.status))return false;network.done=true;clearTimeout(netTimer);netStatus(e.message+' · retourne au menu.');return true;}
+addEventListener('online',()=>{pollFailures=0;clearTimeout(netTimer);if(network&&!network.done&&!pendingCommand&&!leaving)poll();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&network&&!network.done&&!pendingCommand&&!leaving){clearTimeout(netTimer);poll();}});
+async function receive(data){
+ if(!network||!data.snapshot||leaving)return;const snap=data.snapshot;if(network.snapshot&&snap.version<network.snapshot.version)return;
+ network.snapshot=snap;network.received=performance.now();if(uncertain&&snap.next>uncertain.seq){netStatus(snap.lastRequest===uncertain.request?'Action confirmée après reconnexion.':'État resynchronisé.');uncertain=null;}
+ if(snap.phase==='lobby'){showLobby(snap);return;}
+ if(!netApply&&!netStarting){netStarting=true;try{THREE=await import('three');boot(snap);}catch(e){$('error').style.display='block';$('error').textContent='Erreur de démarrage : '+e.message;network.done=true;}finally{netStarting=false;}}
+ else if(netApply)netApply(snap,data.message||data.error||'');
+}
+async function poll(){
+ if(!network||network.done||pendingCommand||leaving)return;if(netBusy){schedulePoll();return;}netBusy=true;
+ pollInFlight=(async()=>{try{const data=await api({kind:'poll',code:network.code,token:network.token});await receive(data);pollFailures=0;if(uncertain){if(data.snapshot.next===uncertain.seq){const retry=await api(uncertain);await receive(retry);uncertain=null;netStatus(retry.error||'Action resynchronisée.');}}else netStatus('Connecté');}catch(e){if(!terminalNetwork(e)){pollFailures++;netStatus('Connexion interrompue · reconnexion automatique');}}finally{netBusy=false;if(network?.snapshot?.phase==='lobby'&&!network.done&&!leaving)showLobby(network.snapshot);}})();
+ try{await pollInFlight;}finally{pollInFlight=null;schedulePoll();}
+}
+async function enterRoom(kind){
+ if(netBusy||network)return;const c=$('joinCode').value.trim().toUpperCase();if(kind==='join'&&!/^[A-Z2-9]{10}$/.test(c)){netStatus('Saisis un code de 10 caractères.');return;}
+ const token=kind==='join'?(readToken(c)||hex(32)):(createToken||=hex(32));if(kind==='join')storeToken(c,token);netBusy=true;netButtons(true);netStatus('Connexion…');
+ try{const payload={kind,code:c,token,level:$('difficulty').value,mode:$('mode').value,limit:Number($('multiCount').value)};let ruleset=selectedRuleset(),data;const candidates=kind==='join'?[ruleset,...Object.keys(CONTRACTS).map(Number).filter(v=>v!==ruleset)]:[ruleset];for(const [i,v] of candidates.entries()){ruleset=v;try{data=await api(payload,v);break;}catch(e){if(kind!=='join'||i===candidates.length-1||e.status!==409||!e.message.startsWith('Version du salon différente'))throw e;if(Object.hasOwn(CONTRACTS,e.ruleset)&&!candidates.slice(0,i+1).includes(e.ruleset))candidates.splice(i+1,0,...candidates.splice(candidates.indexOf(e.ruleset),1));}}createToken=null;pollFailures=0;network={code:data.code,token,ruleset:data.snapshot.ruleset??ruleset,snapshot:null,done:false};$('contract').value=String(E.hasCrew(network.ruleset)?network.ruleset-16:network.ruleset);$('crewMode').checked=E.hasCrew(network.ruleset);contractHelp();storeToken(data.code,token);const u=new URL(location.href);u.searchParams.delete('play');u.searchParams.delete('build');u.searchParams.set('room',data.code);u.searchParams.set('contract',String(network.ruleset));history.replaceState(null,'',u);await receive(data);netStatus('Connecté');}
+ catch(e){if(kind==='create'&&[400,409,429].includes(e.status))createToken=null;netStatus(e.message||'Connexion impossible');}
+ finally{netBusy=false;netButtons(false);if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
+}
+async function sendCommand(kind,extra={}){
+ if(!network||network.done||pendingCommand||uncertain||leaving||!network.snapshot)return false;
+ pendingCommand=true;clearTimeout(netTimer);if(pollInFlight)await pollInFlight;if(network.done||leaving){pendingCommand=false;return false;}
+ netBusy=true;netStatus('Action en cours…');
+ const command={kind,code:network.code,token:network.token,seq:network.snapshot.next,request:hex(16),...extra};
+ try{let data;try{data=await api(command);}catch(e){data=await api(command);}await receive(data);netStatus(data.error||'Connecté');return !data.error;}
+ catch(e){if(!terminalNetwork(e)){uncertain=command;pollFailures++;netStatus('Confirmation perdue · resynchronisation automatique');}return false;}
+ finally{netBusy=false;pendingCommand=false;if(network?.snapshot?.phase==='lobby')showLobby(network.snapshot);schedulePoll();}
+}
+$('createRoom').onclick=()=>enterRoom('create');$('createDuoRoom').onclick=()=>{$('multiCount').value=String(DUO_CONTRACT.count);$('contract').value=String(DUO_CONTRACT.ruleset);$('crewMode').checked=false;contractHelp();rebuildSlots();enterRoom('create');};$('joinRoom').onclick=()=>enterRoom('join');$('startRoom').onclick=()=>sendCommand('start');
+$('shareRoom').onclick=async()=>{const u=new URL(location.href);u.search='';u.searchParams.set('room',network.code);u.searchParams.set('contract',String(network.ruleset));try{if(navigator.share)await navigator.share({title:'Seconds to Steal',url:u.href});else{await navigator.clipboard.writeText(u.href);netStatus('Lien copié.');}}catch{netStatus('Partage le code '+network.code);}};
+async function leaveRoom(){if(leaving)return;leaving=true;clearTimeout(netTimer);if(network&&network.snapshot?.phase==='lobby'&&!network.done){netStatus('Départ du salon…');try{if(pollInFlight)await pollInFlight;await api({kind:'leave',code:network.code,token:network.token});try{sessionStorage.removeItem(sessionKey(network.code));}catch{}}catch(e){leaving=false;netStatus('Départ non confirmé · réessaie.');schedulePoll();return;}}if(network)network.done=true;const u=new URL(location.href);u.search='';location.assign(u);}
+$('leaveRoom').onclick=leaveRoom;
+if(roomParam){selectMode(true);$('joinCode').value=roomParam;if(readToken(roomParam))enterRoom('join');else netStatus('Invitation reçue · rejoins le salon.');}
+
+function boot(initial=null){
+const online=!!initial,training=!online&&url.searchParams.get('training')==='1',trial=!online&&!training?trialKind:null,duoContract=trial==='contract',duo=trial==='duo'||duoContract,gameSeed=training?0:trial&&!duoContract?TRIAL_SEED:initial?.seed??seed;
+const ruleset=duoContract?DUO_CONTRACT.ruleset:training||trial?10:initial?.ruleset??Number($('contract').value),ritualMode=E.hasConcordance(ruleset),distributedMode=E.hasDistributedExits(ruleset),dependencyMode=E.hasDependencies(ruleset),mirrorMode=E.hasMirrors(ruleset),crewMode=online&&E.hasCrew(ruleset),crew=crewMode?E.crewProfile(initial.limit,initial.you,ruleset):null;
+const plan=E.generate(gameSeed,training||trial&&!duoContract?'initiation':initial?.level??$('difficulty').value,training?1:trial?(duo?2:1):initial?.limit??Number($('count').value),ruleset),mode=training||trial?'BC':initial?.mode??$('mode').value,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const localClock=s=>({...s.clock,deadline:s.clock.deadline===null?null:(s.localReceived??performance.now())+s.clock.deadline-s.serverNow-Math.min(1500,(s.rtt??0)/2)});
+const workshop=duoContract?null:trial?readBuild(url.searchParams.get('build'),10):!online&&!training?incomingBuild:null;
+const trialStart=duoContract?makeContractDeck(gameSeed,0):trial?trialDeck(gameSeed,ruleset,0,workshop??DEFAULT_BUILD):null;
+const bonusIds=trial&&!duoContract?new Set(cacheIds(plan)):new Set();
+let caches=startCaches(),seat=0,otherDeck=duoContract?makeContractDeck(gameSeed,1):duo?trialDeck(gameSeed,ruleset,1,DEFAULT_BUILD):null,relayCount=0,returnedTo=[0,0],cacheChoice=null,cacheOfferId=null,cacheSignature='';
+let game=initial?.game??E.start(plan),deck=initial?.deck??E.rescue(plan,game,trialStart??(workshop?makeWorkshopDeck(gameSeed,ruleset,workshop):E.makeDeck(gameSeed,ruleset)),0),clock=initial?localClock(initial):{total:plan.seconds*1000,deadline:null,flips:0},active=game.actors.find(a=>!a.escaped)?.id??0,motion=null,expired=false,finished=null,flipAt=0,flipFrom=0,selected=-1,exchangeMode=false,noticeUntil=0,gridOn=false,outlines=true,high=false;
+let gesture=null,suppressClickUntil=0,handSignature='',lastHand=[],aimDirty=false,aimFrame=null,lastTacticalRefresh=0,readinessSignature='',cooldownSignature='',mapSignature='';
+const scene=new THREE.Scene();scene.background=new THREE.Color('#211e2a');const camera=new THREE.OrthographicCamera(-6,6,6,-6,.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});let quality=qualityState(devicePixelRatio),qualityMode='auto',lastFrame=0,lastPerf=0,frameIndex=0,glassRect=null;renderer.setPixelRatio(quality.scale);renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;stage.append(renderer.domElement);
+const ambient=new THREE.HemisphereLight(0xffecd7,0x666380,1.18);scene.add(ambient);const light=new THREE.DirectionalLight(0xffe3bc,1.72);light.position.set(-4,10,6);light.castShadow=true;light.shadow.mapSize.set(1024,1024);Object.assign(light.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.5,far:35});light.shadow.normalBias=.025;light.shadow.bias=-.0005;scene.add(light,light.target);const fill=new THREE.DirectionalLight(0xb1b8ed,.35);fill.position.set(5,4,-5);scene.add(fill);
+const gradient=new THREE.DataTexture(new Uint8Array([57,57,57,255,148,148,148,255,251,251,251,255]),3,1,THREE.RGBAFormat);gradient.minFilter=gradient.magFilter=THREE.NearestFilter;gradient.generateMipmaps=false;gradient.needsUpdate=true;
+const materialMaps=new Map();
+function detailMap(kind){if(!materialMaps.has(kind)){const t=new THREE.DataTexture(materialPixels(kind),64,64,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.colorSpace=THREE.NoColorSpace;t.needsUpdate=true;materialMaps.set(kind,t);}return materialMaps.get(kind);}
+const materials=new Map(),ink=new THREE.MeshBasicMaterial({color:0x302936,side:THREE.BackSide});function mat(c,kind=''){const k=c+'|'+kind;if(!materials.has(k))materials.set(k,new THREE.MeshToonMaterial({color:c,gradientMap:gradient,...(kind?{map:detailMap(kind)}:{})}));return materials.get(k);}
+function mesh(g,m,x,y,z,p=scene,outline=false){const o=new THREE.Mesh(g,typeof m==='string'?mat(m):m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);if(outline){const l=new THREE.Mesh(g,ink);l.scale.setScalar(1.035);l.visible=outlines;l.userData.ink=true;o.add(l);}return o;}
+const geoCache=new Map();function cachedGeo(k,create){if(!geoCache.has(k))geoCache.set(k,create());return geoCache.get(k);}
+const box=(w,h,d,c,x,y,z,p=scene,e=false)=>mesh(cachedGeo('b:'+w+','+h+','+d,()=>new THREE.BoxGeometry(w,h,d)),c,x,y,z,p,e);
+const cyl=(a,b,h,c,x,y,z,p=scene,e=false,n=12)=>mesh(cachedGeo('c:'+a+','+b+','+h+','+n,()=>new THREE.CylinderGeometry(a,b,h,n)),c,x,y,z,p,e);
+const ball=(r,c,x,y,z,p=scene,e=false)=>mesh(cachedGeo('s:'+r,()=>new THREE.IcosahedronGeometry(r,1)),c,x,y,z,p,e);
+const glowCache=new Map();const glow=c=>{if(!glowCache.has(c))glowCache.set(c,new THREE.MeshBasicMaterial({color:c}));return glowCache.get(c);},wood='#694635',dark='#422b2a',gold='#c09b56',teal='#46d8ca';
+const palettes=Object.fromEntries(Object.entries(STYLES).map(([theme,v])=>[theme,[v.floor,v.rug]]));
+const themeNames={library:'Bibliothèque',alchemy:'Laboratoire',bedroom:'Chambre',vault:'Chambre forte',observatory:'Observatoire'};
+const roomViews=new Map(),objectViews=new Map(),doorViews=new Map(),archViews=new Map(),animations=[];
+function instancedBoxes(entries,w,h,d,color,parent,kind=''){if(!entries.length)return;const m=new THREE.InstancedMesh(cachedGeo('b:'+w+','+h+','+d,()=>new THREE.BoxGeometry(w,h,d)),mat(color,kind),entries.length),dummy=new THREE.Object3D();entries.forEach(([x,y,z],i)=>{dummy.position.set(x,y,z);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.castShadow=m.receiveShadow=true;parent.add(m);}
+// One instance batch per primitive/shadow category, plus selective major-prop ink shells.
+const propGeometry={
+ box:()=>new THREE.BoxGeometry(1,1,1),
+ cyl:()=>new THREE.CylinderGeometry(.5,.5,1,12),
+ cone:()=>new THREE.ConeGeometry(.5,1,8),
+ sphere:()=>new THREE.IcosahedronGeometry(.5,1),
+ torus:()=>new THREE.TorusGeometry(.41,.09,6,18)
+};
+function renderDecor(spec,parent){
+ const groups=new Map();
+ for(const a of spec.pieces){const k=a.kind+'|'+Number(a.shadow)+'|'+(a.texture||'');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a);}
+ const dummy=new THREE.Object3D(),color=new THREE.Color();
+ for(const pieces of groups.values()){
+  const first=pieces[0],geometry=cachedGeo('prop:'+first.kind,propGeometry[first.kind]);
+  const batch=new THREE.InstancedMesh(geometry,mat('#ffffff',first.texture||''),pieces.length);
+  batch.castShadow=first.shadow;batch.receiveShadow=true;
+  const contour=first.shadow?new THREE.InstancedMesh(geometry,ink,pieces.length):null;
+  if(contour){contour.userData.ink=true;contour.visible=outlines;contour.castShadow=false;contour.receiveShadow=false;}
+  pieces.forEach((a,i)=>{
+   dummy.position.set(a.x,a.y,a.z);dummy.rotation.set(a.rx,a.ry,a.rz);dummy.scale.set(a.w,a.h,a.d);dummy.updateMatrix();
+   batch.setMatrixAt(i,dummy.matrix);batch.setColorAt(i,color.set(a.color));
+   if(contour){dummy.scale.multiplyScalar(1.025);dummy.updateMatrix();contour.setMatrixAt(i,dummy.matrix);}
+  });
+  batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true;parent.add(batch);
+  if(contour){contour.instanceMatrix.needsUpdate=true;parent.add(contour);}
+ }
+}
+function buildArch(link,room,x,z,dx,g){
+ if(archViews.has(link.id))return;
+ const group=new THREE.Group();group.position.set(x,.05,z);group.rotation.y=dx?Math.PI/2:0;g.add(group);
+ const upper=new THREE.Group();group.add(upper);
+ // Stable style regardless of which player discovers the doorway first.
+ const theme=plan.rooms[Math.min(link.a,link.b)].theme,spec=portalArchitecture(theme,!!link.secret);
+ renderDecor({pieces:spec.lower},group);renderDecor({pieces:spec.upper},upper);
+ const wx=room.x*5+x,wz=room.z*5+z;archViews.set(link.id,{upper,x:wx,z:wz});
+}
+function updateArchCutaways(){
+ // A high arch is cut away when a thief is nearby or while dragging, preserving aim and movement readability.
+ for(const v of archViews.values()){
+  const close=game.actors.some(a=>!a.escaped&&Math.hypot(a.x-v.x,a.z-v.z)<2.05);
+  v.upper.visible=!gesture?.dragging&&!close;
+ }
+}
+const flameMaterial=new THREE.MeshBasicMaterial({color:'#ffb968'});
+const flameCore=new THREE.MeshBasicMaterial({color:'#ffedbe'});
+const effectsDummy=new THREE.Object3D(),moodWarm=new THREE.Color(),moodCool=new THREE.Color();
+let moodRoom=-1,fxLast=0;
+function createAtmosphere(spec,parent){
+ const flames=spec.flames.length?new THREE.InstancedMesh(cachedGeo('flame',()=>new THREE.IcosahedronGeometry(.5,1)),flameMaterial,spec.flames.length):null;
+ const cores=spec.flames.length?new THREE.InstancedMesh(cachedGeo('flame',()=>new THREE.IcosahedronGeometry(.5,1)),flameCore,spec.flames.length):null;
+ const dust=spec.dust.length?new THREE.InstancedMesh(cachedGeo('dust',()=>new THREE.OctahedronGeometry(1)),glow(spec.mood.particle),spec.dust.length):null;
+ for(const batch of [flames,cores,dust])if(batch){batch.castShadow=false;batch.receiveShadow=false;batch.frustumCulled=false;parent.add(batch);}
+ const effect={spec,flames,cores,dust};updateRoomEffects(effect,0);return effect;
+}
+function updateRoomEffects(e,t){
+ const {spec,flames,cores,dust}=e;
+ for(let i=0;i<spec.flames.length;i++){
+  const p=flamePose(t,spec.flames[i],reduced);
+  effectsDummy.position.set(p.x,p.y,p.z);effectsDummy.rotation.set(0,0,p.rz);effectsDummy.scale.set(p.sx,p.sy,p.sz);effectsDummy.updateMatrix();flames.setMatrixAt(i,effectsDummy.matrix);
+  effectsDummy.position.y=p.y-p.sy*.15;effectsDummy.scale.set(p.sx*.48,p.sy*.48,p.sz*.48);effectsDummy.updateMatrix();cores.setMatrixAt(i,effectsDummy.matrix);
+ }
+ if(flames){flames.instanceMatrix.needsUpdate=true;cores.instanceMatrix.needsUpdate=true;}
+ for(let i=0;i<spec.dust.length;i++){
+  const p=dustPose(t,spec.dust[i],reduced);effectsDummy.position.set(p.x,p.y,p.z);effectsDummy.rotation.set(0,0,0);effectsDummy.scale.setScalar(p.scale);effectsDummy.updateMatrix();dust.setMatrixAt(i,effectsDummy.matrix);
+ }
+ if(dust)dust.instanceMatrix.needsUpdate=true;
+}
+function updateAtmosphere(now,t){
+ const id=plan.cells.get(E.key(game.actors[active].x,game.actors[active].z));
+ if(id!==moodRoom){moodRoom=id;const mood=MOODS[plan.rooms[id]?.theme]||MOODS.library;moodWarm.set(mood.warm);moodCool.set(mood.cool);}
+ light.color.lerp(moodWarm,reduced?1:.045);ambient.groundColor.lerp(moodCool,reduced?1:.045);
+ if(reduced||now-fxLast<50)return;fxLast=now;
+ for(const [id,v] of roomViews){if(!v.g.visible||!v.effect)continue;const r=plan.rooms[id];if(Math.abs(r.x*5+2-focus.x)<9&&Math.abs(r.z*5+2-focus.z)<9)updateRoomEffects(v.effect,t);}
+}
+function buildRoom(id,now){if(roomViews.has(id))return;const room=plan.rooms[id],g=new THREE.Group();g.position.set(room.x*5,0,room.z*5);scene.add(g);const decoration=decor(plan,room),architecture=wallArchitecture(plan,room),style=decoration.style,{floor,rug}=style;
+decoration.pieces=decoration.pieces.filter(p=>p.zone!=='wall').concat(architecture.pieces);
+const effectSpec=atmosphere(plan,room,decoration.pieces),flameSources=new Set(effectSpec.flames.map(f=>f.source));decoration.pieces=decoration.pieces.filter(p=>!flameSources.has(p)).map(p=>({...p,texture:p.kind==='box'&&p.zone==='furniture'&&(p.color===style.wood||p.color===style.light)?'wood':''}));
+const hasCell=(x,z)=>plan.cells.get(E.key(room.x*5+x,room.z*5+z))===id;
+const tiles=[];for(let z=0;z<5;z++)for(let x=0;x<5;x++)if(hasCell(x,z))tiles.push([x,0,z]);
+instancedBoxes(tiles.map(([x,y,z])=>[x,-.16,z]),1.004,.26,1.004,'#312a36',g);instancedBoxes(tiles.filter(([x,,z])=>(x+z)%2===0),.974,.10,.974,floor,g,'stone');instancedBoxes(tiles.filter(([x,,z])=>(x+z)%2===1),.974,.10,.974,style.alt,g,'stone');
+if(room.layout==='corridor'){instancedBoxes(tiles.map(([x,,z])=>[x,.057,z]),.45,.015,.45,rug,g);}
+else{
+ // Individual textile tiles preserve seams and the original movement grid.
+ const carpet=tiles.filter(([x,,z])=>x>=1&&x<=3&&z>=1&&z<=3).map(([x,,z])=>[x,.057,z]);
+ instancedBoxes(carpet,.92,.014,.92,rug,g);
+ for(const x of [.63,3.37])box(.045,.012,2.73,style.trim,x,.071,2,g);
+ for(const z of [.63,3.37])box(2.73,.012,.045,style.trim,2,.071,z,g);
+ const detail=room.theme==='observatory'?'#a8a6c3':room.theme==='alchemy'?'#9da883':style.trim;
+ for(const x of [.75,3.25])for(const z of [.75,3.25]){const d=box(.13,.008,.13,detail,x,.075,z,g);d.rotation.y=Math.PI/4;d.castShadow=false;}
+}
+ for(const [x,,z] of tiles)for(const [dx,dz] of Object.values(E.DIR)){
+ const nx=x+dx,nz=z+dz;if(nx<0||nx>4||nz<0||nz>4||hasCell(nx,nz))continue;
+ box(dx?.12:1,.38,dx?1:.12,style.wall,x+dx*.49,.19,z+dz*.49,g);
+ box(dx?.16:1,.06,dx?1:.16,style.trim,x+dx*.49,.41,z+dz*.49,g);
+ }
+for(const [dx,dz] of Object.values(E.DIR)){const neighbor=plan.rooms.find(r=>r.x===room.x+dx&&r.z===room.z+dz),link=neighbor&&plan.links.find(l=>l.id===E.edge(room.id,neighbor.id));for(let i=0;i<5;i++){const x=dx?2+dx*2.51:i,z=dz?2+dz*2.51:i;const w=dx ? .13 : 1,d=dx?1:.13;
+if(!hasCell(dx?2+dx*2:i,dz?2+dz*2:i))continue;
+if(link&&i===2){box(dx ? .23 : .7,.06,dx ? .7 : .23,style.trim,x,.075,z,g);buildArch(link,room,x,z,dx,g);if((link.locked||link.secret)&&!doorViews.has(link.id)){const door=new THREE.Group();door.position.set(x,.05,z);g.add(door);door.rotation.y=dx?Math.PI/2:0;const panel=new THREE.Group();door.add(panel);panel.position.x=-.42;box(.84,1.15,link.secret?.3:.12,link.secret?'#443749':wood,.42,.58,0,panel,true);if(link.secret){for(const y of [.22,.57,.92]){box(.84,.06,.34,wood,.42,y,0,panel);for(let j=0;j<5;j++)box(.11,.23,.25,['#6e4656','#3d6c70','#ac8d54'][j%3],.12+j*.14,y+.14,0,panel);}const seal=mesh(new THREE.OctahedronGeometry(.085),glow('#b690e8'),.42,.57,.19,panel);seal.rotation.z=.25;}else{for(const y of [.22,.94])box(.86,.06,.16,gold,.42,y,0,panel);for(const face of [-1,1]){for(const y of [.40,.76]){box(.55,.29,.035,style.wood,.42,y,face*.07,panel);box(.43,.20,.025,style.light,.42,y,face*.096,panel);}box(.14,.24,.035,style.trim,.70,.58,face*.09,panel);ball(.055,gold,.70,.58,face*.125,panel);box(.027,.065,.013,'#362d36',.70,.49,face*.116,panel);} }if(link.seals&&!link.secret){for(const [j,k] of link.seals.entries()){const n=Number(k.split(':')[1]);for(const face of [-1,1]){const badge=mesh(new THREE.OctahedronGeometry(.115),glow(sealColors[k]),.42,.55+j*.26,face*.11,panel);badge.rotation.z=Math.PI/4;for(let i=0;i<n;i++)box(.045,.045,.03,'#e8e0c7',.42+(i-(n-1)/2)*.075,.36+j*.26,face*.13,panel);}}}doorViews.set(link.id,{panel,door,secret:!!link.secret});}continue;}
+const tall=(!link&&(dx<0||dz<0))?1.35:.23;box(w,tall,d,style.wall,x,tall/2,z,g);box(w+.045,.07,d+.045,style.trim,x,tall,z,g);
+if(tall>1){box(w+.025,.32,d+.025,style.wood,x,.18,z,g);box(w+.035,.055,d+.035,style.trim,x,.36,z,g);box(w+.03,.045,d+.03,style.light,x,1.20,z,g);box(w+.055,.085,d+.055,style.edge||style.light,x,1.33,z,g);}
+
+}}
+const lines=[];for(const [x,,z] of tiles){lines.push(x-.5,.091,z-.5,x+.5,.091,z-.5,x+.5,.091,z-.5,x+.5,.091,z+.5,x+.5,.091,z+.5,x-.5,.091,z+.5,x-.5,.091,z+.5,x-.5,.091,z-.5);}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));const grid=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x695444}));grid.visible=gridOn;g.add(grid);
+for(const o of plan.objects.filter(o=>o.room===id)){const m=new THREE.Group();m.position.set(o.x-room.x*5,.05,o.z-room.z*5);g.add(m);const v={group:m};
+if(o.type==='chest'){box(.76,.45,.66,'#8c5b36',0,.225,0,m,true);box(.65,.035,.55,dark,0,.453,0,m);const lid=new THREE.Group();lid.position.set(0,.45,-.33);m.add(lid);box(.82,.18,.71,'#aa7744',0,.09,.33,lid,true);for(const x of [-.25,.25])box(.10,.07,.73,gold,x,.19,.33,lid);box(.19,.18,.05,gold,0,.05,.69,lid);v.lid=lid;if(o.loot==='seal'){const c=sealColors[o.seal];box(.74,.13,.64,'#4e5066',0,.16,0,m);const gem=mesh(new THREE.OctahedronGeometry(.11),glow(c),0,.29,.35,m);gem.rotation.z=.3;for(let i=0;i<Number(o.seal.split(':')[1]);i++)box(.05,.05,.025,'#e8e0c7',(i-(Number(o.seal.split(':')[1])-1)/2)*.08,.12,.35,m);}}
+else if(o.type==='mirror'){const c=o.pair===1?'#a7b3ff':'#e4a6dc';box(.83,.075,.83,'#51435c',0,.04,0,m,true);cyl(.38,.38,.035,'#a48b62',0,.09,0,m,false,24);v.mirrorFace=cyl(.31,.31,.025,'#736987',0,.115,0,m,false,24);const ring=mesh(new THREE.TorusGeometry(.34,.023,8,24),glow(c),0,.14,0,m);ring.rotation.x=-Math.PI/2;v.mirrorRing=ring;for(let j=0;j<o.pair;j++)box(.055,.025,.055,'#f0d8a7',(j-(o.pair-1)/2)*.10,.15,.25,m);}
+else if(o.type==='plate'){box(.83,.09,.83,'#384c52',0,.045,0,m,true);const r=mesh(new THREE.TorusGeometry(.29,.03,8,24),glow(teal),0,.105,0,m);r.rotation.x=-Math.PI/2;v.ring=r;const r2=mesh(new THREE.TorusGeometry(.14,.025,8,16),glow(teal),0,.106,0,m);r2.rotation.x=-Math.PI/2;v.ring2=r2;}
+else if(o.type==='lever'){box(.58,.09,.58,'#514265',0,.045,0,m,true);cyl(.11,.17,.33,'#b29a67',0,.23,0,m);const handle=new THREE.Group();handle.position.set(0,.38,0);m.add(handle);box(.075,.27,.075,'#c4a771',0,.12,0,handle);ball(.10,glow('#bb91f1'),0,.28,0,handle);handle.rotation.z=-.58;v.handle=handle;v.indicator=mesh(new THREE.TorusGeometry(.29,.025,8,24),glow('#bb91f1'),0,.105,0,m);v.indicator.rotation.x=-Math.PI/2;}
+else if(o.type==='rune'){box(.84,.055,.84,'#453454',0,.027,0,m,true);const ring=mesh(new THREE.TorusGeometry(.30,.035,8,24),glow('#bb91f1'),0,.073,0,m);ring.rotation.x=-Math.PI/2;v.indicator=ring;const diamond=mesh(new THREE.BoxGeometry(.28,.025,.28),glow('#bb91f1'),0,.072,0,m);diamond.rotation.y=Math.PI/4;v.diamond=diamond;}
+else if(o.type==='artifact'){cyl(.37,.42,.12,dark,0,.06,0,m,false,8);cyl(.23,.3,.65,'#81768a',0,.43,0,m,true,8);cyl(.34,.3,.11,gold,0,.79,0,m);v.gem=mesh(new THREE.OctahedronGeometry(.26),glow('#f0bd61'),0,1.11,0,m,true);if(ritualMode){v.seals=[];const ring=mesh(new THREE.TorusGeometry(.34,.025,8,24),glow('#b690e8'),0,.84,0,m);ring.rotation.x=-Math.PI/2;v.altarRing=ring;for(const [dx,dz] of Object.values(E.DIR)){const x=o.x+dx,z=o.z+dz;if(plan.cells.get(E.key(x,z))!==o.room||plan.blocked.has(E.key(x,z)))continue;const seal=mesh(new THREE.TorusGeometry(.27,.024,6,20),glow('#b690e8'),x-room.x*5,.098,z-room.z*5,g);seal.rotation.x=-Math.PI/2;v.seals.push({seal,x,z});}}}
+else if(o.type==='exit'){const c=distributedMode?exitColors[o.actor]:'#c09b56';const r=mesh(new THREE.TorusGeometry(.35,.035,8,28),glow(c),0,.045,0,m);r.rotation.x=-Math.PI/2;v.ring=r;const a=mesh(new THREE.ConeGeometry(.17,.31,3),glow(c),0,.055,0,m);a.rotation.x=Math.PI/2;v.arrow=a;if(distributedMode){v.pips=[];for(let j=0;j<=o.actor;j++){const pip=mesh(new THREE.BoxGeometry(.065,.025,.065),glow('#f4e1b9'),(j-o.actor/2)*.105,.082,.26,m);v.pips.push(pip);}}}
+else if(o.type==='furniture'){ // The visual-only batch below occupies this exact logical tile.
+ m.visible=false;
+}
+objectViews.set(o.id,v);}
+renderDecor(decoration,g);const effect=createAtmosphere(effectSpec,g);roomViews.set(id,{g,grid,effect,props:decoration.variants.length});if(id!==0&&!reduced){g.position.y=-.7;animations.push({g,start:now});}}
+const colors=['#387e7d','#ad5c54','#8b76b8','#b69a55'],exitColors=['#60d8c8','#ff9c8e','#cdb0ff','#f7d07b'],sealColors={'seal:1':'#77c7f2','seal:2':'#f0a36c'};
+function makeThief(color){
+const thief=new THREE.Group();scene.add(thief);thief.rotation.y=-.4;
+const upper=new THREE.Group();thief.add(upper);upper.position.y=.34;
+const legs=[],arms=[];
+for(const x of [-.12,.12]){const leg=new THREE.Group();leg.position.set(x,.34,0);thief.add(leg);legs.push(leg);box(.14,.25,.17,'#343345',0,-.12,0,leg,true);box(.18,.11,.25,'#40343a',0,-.27,.06,leg);box(.15,.045,.19,'#665055',0,-.20,.035,leg);box(.18,.035,.25,'#302936',0,-.318,.06,leg);}
+const torso=mesh(new THREE.CylinderGeometry(.24,.18,.45,8),color,0,.18,0,upper,true);torso.scale.z=.70;
+const cape=mesh(new THREE.ConeGeometry(.31,.62,6,1,true,Math.PI*.54,Math.PI*.92),color,0,.14,-.055,upper,true);cape.rotation.y=Math.PI;const mantle=cyl(.27,.21,.13,color,0,.39,-.015,upper,true,8);mantle.scale.z=.76;for(const x of [-.21,.21]){const clasp=ball(.047,'#d1aa66',x,.365,.12,upper);clasp.scale.z=.55;}
+for(const x of [-.26,.26]){const arm=new THREE.Group();arm.position.set(x,.28,0);upper.add(arm);arms.push(arm);let a=cyl(.08,.07,.32,color,0,-.13,0,arm,true,8);a.rotation.z=-x*1.8;box(.16,.09,.17,'#493b45',0,-.22,.02,arm);ball(.084,'#c79876',x*.2,-.29,.04,arm);}
+cyl(.20,.20,.085,dark,0,.06,0,upper,true);box(.12,.09,.05,gold,0,.06,.18,upper);box(.064,.048,.018,'#4c3940',0,.06,.21,upper);box(.13,.17,.10,'#805940',-.20,.03,.04,upper,true);box(.11,.06,.115,'#b48c56',-.20,.12,.04,upper);
+const hood=ball(.265,color,0,.55,0,upper,true);hood.scale.set(1,1.1,.95);
+const face=ball(.17,'#d0a27f',0,.51,.17,upper);face.scale.set(.8,.96,.5);
+for(const x of [-.055,.055]){ball(.025,'#262933',x,.55,.244,upper);const brow=box(.07,.022,.025,'#4b3940',x,.59,.24,upper);brow.rotation.z=x>0?-.17:.17;}const hoodTip=ball(.10,color,0,.735,-.12,upper);hoodTip.scale.set(.8,1.2,1.1);
+box(.17,.06,.05,color,0,.42,.20,upper);
+
+box(.12,.16,.08,'#735140',.19,.13,-.10,upper,true);
+const carry=mesh(new THREE.OctahedronGeometry(.13),glow('#f0bd61'),.29,.54,-.16,thief,true);carry.visible=false;return {thief,upper,legs,arms,cape,carry};}
+const actors=game.actors.map(a=>{const v=makeThief(colors[a.id]);v.thief.position.set(a.x,.05,a.z);return v;});
+const marker=mesh(new THREE.TorusGeometry(.3,.024,8,24),glow(teal),0,.085,0);marker.rotation.x=-Math.PI/2;marker.castShadow=false;
+const clockScene=new THREE.Scene();clockScene.background=new THREE.Color('#27232e');
+const clockCam=new THREE.OrthographicCamera(-1.10,1.10,1.28,-1.28,.1,20);clockCam.position.set(0,.24,5);clockCam.lookAt(0,0,0);
+clockScene.add(new THREE.HemisphereLight(0xffead6,0x62516a,1.6));const clockLight=new THREE.DirectionalLight(0xffddb0,2);clockLight.position.set(-3,5,4);clockScene.add(clockLight);
+const glass=new THREE.Group();clockScene.add(glass);
+for(const y of [-1.03,1.03]){cyl(.53,.53,.12,'#c09b56',0,y,0,glass,false,24);cyl(.45,.45,.09,'#49383e',0,y*.89,0,glass,false,24);}
+for(const y of [-1,1]){cyl(.55,.55,.065,'#e0bc7d',0,y*1.09,0,glass,false,24);cyl(.42,.42,.08,'#76583f',0,y*1.15,0,glass,false,24);for(let i=0;i<8;i++){const a=i*Math.PI/4;ball(.036,'#e4c68d',Math.cos(a)*.46,y*1.075,Math.sin(a)*.46,glass);}}
+for(const x of [-.44,.44])for(const z of [-.28,.28]){cyl(.038,.038,1.85,'#a98451',x,0,z,glass,false,10);for(const y of [-.90,.90]){cyl(.064,.064,.095,'#d1b37b',x,y,z,glass,false,10);ball(.057,'#c1a06b',x,y*.83,z,glass);}}
+const waist=mesh(new THREE.TorusGeometry(.12,.018,6,24),'#b79b70',0,0,0,glass);waist.rotation.x=Math.PI/2;
+const glassProfile=[[-.94,.38],[-.82,.43],[-.59,.39],[-.36,.25],[-.11,.085],[0,.055],[.11,.085],[.36,.25],[.59,.39],[.82,.43],[.94,.38]].map(([y,x])=>new THREE.Vector2(x,y));
+const shell=new THREE.Mesh(new THREE.LatheGeometry(glassProfile,32),new THREE.MeshBasicMaterial({color:0xb3e7e7,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false}));glass.add(shell);shell.renderOrder=5;
+const sandMat=new THREE.MeshBasicMaterial({color:0xe8bb69});
+const sandHighlight=new THREE.MeshBasicMaterial({color:0xf4d69b});
+const sandA=new THREE.Mesh(new THREE.ConeGeometry(.35,.77,24),sandMat),sandB=new THREE.Mesh(new THREE.ConeGeometry(.35,.77,24),sandMat);
+sandA.rotation.z=Math.PI;glass.add(sandA,sandB);
+const stream=new THREE.Mesh(new THREE.CylinderGeometry(.014,.011,.28,8),sandMat);glass.add(stream);const fallingGrains=[];for(let i=0;i<3;i++){const grain=new THREE.Mesh(cachedGeo('grain',()=>new THREE.IcosahedronGeometry(.017,0)),sandHighlight);glass.add(grain);fallingGrains.push(grain);}
+
+const focus=new THREE.Vector3(2,.45,2),target=new THREE.Vector3();
+function resize(){if(gesture)cancelGesture(true);glassRect=null;const w=innerWidth,h=innerHeight,aspect=w/h,span=Math.max(10.8,9.2/aspect);camera.left=-span*aspect/2;camera.right=span*aspect/2;camera.top=span/2;camera.bottom=-span/2;camera.updateProjectionMatrix();renderer.setSize(w,h);}addEventListener('resize',resize);resize();
+const audio=createAudio(()=>new (window.AudioContext||window.webkitAudioContext)());let soundOn=false,soundEpoch=0;
+function sound(kind){if(soundOn)try{audio.play(kind)}catch{}}
+document.addEventListener('visibilitychange',()=>{lastFrame=0;if(document.hidden)audio.pause();else audio.resume();});
+addEventListener('pagehide',()=>audio.pause());addEventListener('pageshow',()=>audio.resume());
+function applyQuality(scale){renderer.setPixelRatio(scale);renderer.setSize(innerWidth,innerHeight);glassRect=null;renderer.shadowMap.needsUpdate=true;}
+$('quality').onclick=()=>{qualityMode=({auto:'high',high:'eco',eco:'auto'})[qualityMode];$('quality').textContent='Qualité : '+({auto:'auto',high:'haute',eco:'éco'})[qualityMode];const next=qualitySample(quality,16.7,qualityMode);if(next.scale!==quality.scale)applyQuality(next.scale);quality=next;};
+function toggle(id,fn){const b=$(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));fn(v);};}
+toggle('outline',v=>{outlines=v;scene.traverse(o=>{if(o.userData.ink)o.visible=v;});});toggle('grid',v=>{gridOn=v;for(const r of roomViews.values())r.grid.visible=v;});toggle('camera',v=>{if(gesture)cancelGesture();high=v;});toggle('sound',async v=>{const epoch=++soundEpoch;soundOn=v;$('sound').textContent='Son : '+(v?'on':'off');const ok=await audio.setEnabled(v);if(epoch!==soundEpoch)return;if(document.hidden){audio.pause();return;}if(v&&soundOn&&ok)sound('card');else if(v&&soundOn&&!ok){soundOn=false;$('sound').setAttribute('aria-pressed','false');$('sound').textContent='Son : off';}});
+function notify(msg){$('notice').textContent=msg;noticeUntil=performance.now()+3000;}
+const localActions=['interact','pick','reserve','reflect','relay'];const cardNotes={RELAY:duoContract?'Rappelle une carte alliée':'Recharge alliée : −5 s',REFLECT:'Sur un miroir · avant la fuite',VAULT:'Franchis un meuble, 2 cases',PICK:'Porte adjacente, sans clé',RESERVE:'1 trésor → jusqu’à 12 s',RUN:'2 cases libres'};
+const icons={N:'↗',E:'↘',S:'↙',W:'↖',interact:'✧',N2:'↗²',E2:'↘²',S2:'↙²',W2:'↖²',NJ:'↗⌃',EJ:'↘⌃',SJ:'↙⌃',WJ:'↖⌃',pick:'⚿',reserve:'+12s',reflect:'◉',relay:'⧖'};
+
+// iOS/WebViews can still rubber-band a fixed root. Cancel scrolling at the original touch target before the pointer crosses the drag threshold.
+function preventGameScroll(e){if(!expired&&!game.won&&$('overlay').hidden&&e.cancelable)e.preventDefault();}
+document.addEventListener('touchmove',preventGameScroll,{capture:true,passive:false});
+// Suppress native multi-touch page gestures while a game is active, without blocking ordinary taps.
+for(const name of ['gesturestart','gesturechange'])document.addEventListener(name,preventGameScroll,{capture:true,passive:false});
+function choose(id){if(gesture||motion||expired||game.won||!game.actors[id]||game.actors[id].escaped)return;active=id;selected=-1;exchangeMode=false;renderUI();}
+function renderMap(){
+ const signature=JSON.stringify([game.seen,game.taken,game.opened,game.usedPlates,game.unlocked,game.actors,active]);if(signature===mapSignature&&($('tacticalMap').hidden||$('largeMap').innerHTML))return;mapSignature=signature;
+ const rooms=plan.rooms.filter(r=>game.seen.includes(r.id)),xs=rooms.map(r=>r.x),zs=rooms.map(r=>r.z),minX=Math.min(...xs),minZ=Math.min(...zs),maxX=Math.max(...xs),maxZ=Math.max(...zs),unit=100/Math.max(maxX-minX+1,maxZ-minZ+1),pad=6,cell=unit/5;
+ const pos=(x,z)=>[pad+(x/5-minX)*unit+cell*.5,pad+(z/5-minZ)*unit+cell*.5];
+ let html='<svg viewBox="0 0 112 112" xmlns="http://www.w3.org/2000/svg">';
+ for(const r of rooms){for(let z=0;z<5;z++)for(let x=0;x<5;x++)if(plan.cells.get(E.key(r.x*5+x,r.z*5+z))===r.id){const [px,pz]=pos(r.x*5+x,r.z*5+z);html+='<rect x="'+(px-cell*.47)+'" y="'+(pz-cell*.47)+'" width="'+(cell*.94)+'" height="'+(cell*.94)+'" rx=".4" fill="'+palettes[r.theme][0]+'" opacity=".75"/>';}}
+ for(const l of plan.links){if(!game.seen.includes(l.a)||!game.seen.includes(l.b)||l.secret&&!game.unlocked.includes(l.id))continue;const [x,z]=pos(l.from.x,l.from.z),[nx,nz]=pos(l.to.x,l.to.z),closed=l.locked&&!game.unlocked.includes(l.id);html+='<path d="M'+x+' '+z+' L'+nx+' '+nz+'" stroke="'+(closed?'#df8e73':l.secret?'#c5a1ff':'#d9c7a0')+'" stroke-width="'+Math.max(1,cell*.28)+'" '+(closed?'stroke-dasharray="1 1"':'')+'/>';}
+ if(dependencyMode)for(const l of plan.links){if(l.secret||!l.seals?.some(k=>!game.unlocked.includes(k)))continue;const knownA=game.seen.includes(l.a),knownB=game.seen.includes(l.b);if(!knownA&&!knownB)continue;const k=l.seals.find(k=>!game.unlocked.includes(k)),p=knownA?l.from:l.to,[x,z]=pos(p.x,p.z),r=Math.max(1.9,cell*.45);html+='<rect x="'+(x-r)+'" y="'+(z-r)+'" width="'+(r*2)+'" height="'+(r*2)+'" rx=".4" fill="'+sealColors[k]+'" stroke="#251f29" stroke-width=".6"/><text x="'+x+'" y="'+(z+r*.58)+'" text-anchor="middle" font-size="'+(r*1.65)+'" font-weight="bold" fill="#251f29">'+k.split(':')[1]+'</text>';}
+ if(mirrorMode)for(const pair of plan.mirrors){const [a,b]=pair.map(id=>plan.objects[id]);if(!game.seen.includes(a.room)||!game.seen.includes(b.room))continue;const [x,z]=pos(a.x,a.z),[nx,nz]=pos(b.x,b.z);html+='<path d="M'+x+' '+z+' L'+nx+' '+nz+'" stroke="'+(E.ready(game)?'#777080':a.pair===1?'#a7b3ff':'#e4a6dc')+'" stroke-width=".7" stroke-dasharray="1.5 1.5" opacity=".7"/>';}
+ const objects=discoveredObjects(plan,game).concat(mirrorMode?plan.objects.filter(o=>o.type==='mirror'&&game.seen.includes(o.room)).map(o=>({...o,label:'Miroir'})):[]),mapColors={exit:'#77d6c3',artifact:'#f0bd61',chest:'#e1aa7b',plate:'#82c8da',lever:'#b690e8',rune:'#cbb5f6',mirror:'#a7b3ff'};
+ for(const o of objects){const [x,z]=pos(o.x,o.z),r=Math.max(1.3,cell*.36);const owner=distributedMode&&o.type==='exit'?plan.objects[o.id].actor:null,c=owner!==null?(game.actors[owner].escaped?'#6c6977':exitColors[owner]):ritualMode&&o.type==='artifact'?(game.actors.some(a=>!a.escaped&&a.artifact===null&&E.distance(a,o)===1&&plan.cells.get(E.key(a.x,a.z))===o.room)?'#77d6c3':'#b690e8'):mapColors[o.type];if(o.type==='mirror'){const size=Math.max(2,cell*.46),col=E.ready(game)?'#777080':o.pair===1?'#a7b3ff':'#e4a6dc';html+='<ellipse cx="'+x+'" cy="'+z+'" rx="'+(size*.8)+'" ry="'+size+'" fill="#302a43" stroke="'+col+'" stroke-width=".8"/><text x="'+x+'" y="'+(z+size*.55)+'" text-anchor="middle" font-size="'+(size*1.5)+'" fill="'+col+'">'+o.pair+'</text>';}else if(dependencyMode&&o.type==='chest'&&plan.objects[o.id].loot==='seal'){const k=plan.objects[o.id].seal,size=Math.max(2,cell*.45);html+='<circle cx="'+x+'" cy="'+z+'" r="'+size+'" fill="'+sealColors[k]+'" stroke="#251f29" stroke-width=".65"/><text x="'+x+'" y="'+(z+size*.55)+'" text-anchor="middle" font-size="'+(size*1.6)+'" font-weight="bold" fill="#251f29">'+k.split(':')[1]+'</text>';}else if(o.type==='plate')html+='<circle cx="'+x+'" cy="'+z+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width=".9"/>';else if(o.type==='exit'){if(owner!==null){const size=Math.max(2.4,cell*.51);html+='<rect x="'+(x-size)+'" y="'+(z-size)+'" width="'+(size*2)+'" height="'+(size*2)+'" rx=".6" fill="'+c+'" stroke="#251f29" stroke-width=".65"/><text x="'+x+'" y="'+(z+size*.58)+'" text-anchor="middle" font-size="'+(size*1.6)+'" font-weight="bold" fill="#251f29">'+(owner+1)+'</text>';}else html+='<path d="M'+(x-r)+' '+(z-r)+' L'+(x+r)+' '+z+' L'+(x-r)+' '+(z+r)+' Z" fill="'+c+'"/>';}else if(o.type==='lever')html+='<path d="M'+x+' '+(z-r)+' V'+(z+r)+' M'+(x-r)+' '+z+' H'+(x+r)+'" stroke="'+c+'" stroke-width="1.1"/>';else html+='<rect x="'+(x-r)+'" y="'+(z-r)+'" width="'+(r*2)+'" height="'+(r*2)+'" rx=".4" fill="'+(o.type==='rune'?'none':c)+'" stroke="'+(o.type==='rune'?c:'#2c2330')+'" stroke-width=".65"'+(o.type==='artifact'||o.type==='rune'?' transform="rotate(45 '+x+' '+z+')"':'')+'/>';}
+ for(const a of game.actors.filter(a=>!a.escaped)){const [x,z]=pos(a.x,a.z);html+='<circle cx="'+x+'" cy="'+z+'" r="'+Math.max(1.6,cell*.38)+'" fill="'+colors[a.id]+'" stroke="'+(a.id===active?'#fff':'#ddd')+'" stroke-width="'+(a.id===active?1.15:.55)+'"/>';}
+ $('map').innerHTML=html+'</svg>';if(!$('tacticalMap').hidden){$('largeMap').innerHTML=html+'</svg>';$('mapLegend').replaceChildren();for(const type of Object.keys(mapColors)){const count=objects.filter(o=>o.type===type).length;if(!count)continue;const o=objects.find(o=>o.type===type),el=document.createElement('span');el.textContent=({exit:'▶',artifact:'◆',chest:'■',plate:'○',lever:'+',rune:'◇',mirror:'◉'})[type]+' '+(distributedMode&&type==='exit'?'Issues numérotées':ritualMode&&type==='artifact'?'Autel de concordance':o.label)+' · '+count;el.style.color=mapColors[type];$('mapLegend').append(el);}if(dependencyMode){const el=document.createElement('span');el.textContent='Carré numéroté : porte runique · rond numéroté : coffre runique';el.style.color='#c4d5eb';$('mapLegend').append(el);}$('mapTeam').replaceChildren();for(const a of game.actors){const b=document.createElement('button');b.textContent='V'+(a.id+1)+(a.escaped?' · sorti':distributedMode?(game.seen.includes(plan.exits[a.id].room)?' · issue '+(a.id+1):' · issue inconnue'):a.artifact!==null?' · artefact':'');b.style.setProperty('--actor',colors[a.id]);b.disabled=a.escaped;b.onclick=()=>{closeTactical();choose(a.id);};$('mapTeam').append(b);}}
+}
+function closeTactical(){$('tacticalMap').hidden=true;$('map').setAttribute('aria-expanded','false');$('largeMap').replaceChildren();}
+function openTactical(){if(gesture||expired||game.won)return;closeSignals();$('optionsPanel').open=false;$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');$('tacticalMap').hidden=false;$('map').setAttribute('aria-expanded','true');mapSignature='';renderMap();}
+$('map').onclick=()=> $('tacticalMap').hidden?openTactical():closeTactical();
+$('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('map').click();}};
+$('closeTactical').onclick=closeTactical;
+$('cooldownToggle').onclick=()=>{if(gesture)return;closeSignals();const p=$('cooldownPanel');p.hidden=!p.hidden;$('cooldownToggle').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){cooldownSignature='';refreshTactics(performance.now());}};
+let signalSignature='',signalPanelSignature='';
+function closeSignals(){$('signalPanel').hidden=true;$('signalToggle').setAttribute('aria-expanded','false');}
+function signalTargets(action){return Array.from({length:plan.count},(_,j)=>j).filter(j=>j!==network.snapshot.you&&(action==='interact'||E.crewProfile(plan.count,j,ruleset).dirs.includes(action)));}
+function refreshSignals(now){
+ if(!crewMode)return;
+ $('signalToggle').hidden=false;$('crewBadge').hidden=false;$('crewBadge').textContent='Deck J'+(network.snapshot.you+1)+' · '+crew.name+' · '+crew.specials.map(t=>E.TYPES[t].name).join(', ');
+ const serverTime=network.snapshot.serverNow+Math.max(0,now-network.received),signals=(network.snapshot.signals||[]).filter(p=>p.until>serverTime&&p.target.includes(network.snapshot.you)&&p.revision===(network.snapshot.revisions?.[p.actor]??0)&&!game.actors[p.actor].escaped),sig=JSON.stringify(signals);
+ if(sig!==signalSignature){signalSignature=sig;const notice=$('signalNotice');notice.replaceChildren();notice.hidden=!signals.length;for(const p of signals){const b=document.createElement('button');b.textContent='J'+(p.from+1)+' → V'+(p.actor+1)+' '+icons[p.action];b.title='Sélectionner le voleur demandé';b.onclick=()=>{closeSignals();choose(p.actor);};notice.append(b);}}
+ if($('signalPanel').hidden)return;
+ const options=E.BASE.filter(a=>signalTargets(a).length&&E.actionAllowed(plan,game,active,a,clock,now).ok),sigPanel=JSON.stringify([active,options,game.actors[active].x,game.actors[active].z]);
+ if(sigPanel===signalPanelSignature)return;signalPanelSignature=sigPanel;const panel=$('signalPanel');panel.replaceChildren();const title=document.createElement('div');title.className='signalTitle';title.textContent='Appel sur V'+(active+1);panel.append(title);const buttons=document.createElement('div');buttons.className='signalButtons';for(const a of options){const b=document.createElement('button');b.textContent=icons[a]+' · '+signalTargets(a).map(j=>'J'+(j+1)).join('/');b.onclick=()=>{if(pendingCommand||uncertain||gesture||expired)return;const actor=active,revision=network.snapshot.revisions?.[actor]??0;closeSignals();sendCommand('signal',{actor,action:a,expectedRevision:revision}).then(ok=>{if(!ok)notify($('netStatus').textContent||'Appel refusé');});};buttons.append(b);}panel.append(buttons);const hint=document.createElement('p');hint.textContent=options.length?'Demande une action légale à un partenaire. Le sablier continue.':'Aucune action à demander depuis cette position.';panel.append(hint);
+}
+$('signalToggle').onclick=()=>{if(!crewMode||gesture||expired||pendingCommand||uncertain)return;if(!$('signalPanel').hidden){closeSignals();return;}closeTactical();$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');exchangeMode=false;selected=-1;renderUI();$('signalPanel').hidden=false;$('signalToggle').setAttribute('aria-expanded','true');signalPanelSignature='';refreshSignals(performance.now());};
+function refreshTactics(now){
+ if(gesture||expired)return;refreshSignals(now);
+ if(duoContract){const target=relayPreview(otherDeck,now),has=deck.hand.includes('RELAY');const tip=!has?'Relais hors de ta main':target?(target.name+' · '+(target.returns?'retour en main':'−5 s de recharge')):'Relais : attends une recharge alliée';const report=tip+' · Bonus '+returnedTo.filter(Boolean).length+'/2';const el=$('relayBrief');el.hidden=false;if(el.textContent!==report)el.textContent=report;}
+ const states=handReadiness(duo?duoActions:E,plan,game,deck,active,clock,now),signature=JSON.stringify([active,states,exchangeMode]);
+ if(signature!==readinessSignature){readinessSignature=signature;for(const [i,c] of Array.from($('hand').children).entries()){const st=states[i];if(!st)continue;c.dataset.ready=st.ready?'yes':'no';const el=c.querySelector('.cardStatus');if(el)el.textContent=st.ready?(st.total===1?'Disponible':st.legal.length+'/'+st.total+' directions'):'Bloquée ici';c.title=st.ready?(cardNotes[st.type]||cardNotes[st.type.split('_')[0]]||E.TYPES[st.type].name):st.reason;c.setAttribute('aria-label',E.TYPES[st.type].name+' · '+(st.ready?'utilisable':'bloquée pour ce voleur'));}}
+ const serverTime=online?(network.snapshot.serverNow+Math.max(0,now-network.received)+Math.min(1500,(network.snapshot.rtt??0)/2)):now;
+ const cooling=cooldownInfo(deck,serverTime,E.TYPES);$('cooldownToggle').hidden=!cooling.length;
+ if(!cooling.length){$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');}
+ else {$('cooldownToggle').textContent='Recharge '+cooling.length;if(!$('cooldownPanel').hidden){const sig=JSON.stringify(cooling);if(sig!==cooldownSignature){cooldownSignature=sig;$('cooldownPanel').replaceChildren();for(const c of cooling){const row=document.createElement('div');row.className='cooldownRow';const name=document.createElement('span'),time=document.createElement('strong');name.textContent=c.name;time.textContent=c.seconds?c.seconds+' s':'Retour pioche';row.append(name,time);$('cooldownPanel').append(row);}}}}
+}
+function cardFace(type){const face=document.createElement('div');face.className='cardFace';face.innerHTML=type==='RELAY'?'<span class="localGlyph" aria-hidden="true">⧖</span>':type==='REFLECT'?'<svg viewBox="0 0 80 62" aria-hidden="true"><ellipse cx="25" cy="31" rx="15" ry="23" fill="#514d7d" stroke="#dbc098" stroke-width="3"/><ellipse cx="55" cy="31" rx="15" ry="23" fill="#8072a5" stroke="#dbc098" stroke-width="3"/><path d="M25 31H55m-8-7 8 7-8 7" fill="none" stroke="#e8d2ff" stroke-width="3" stroke-linecap="round"/><path d="M19 15l-5 10m46 10-5 10" stroke="#d9cbff" stroke-width="2"/></svg>':cardArt(type.split('_')[0],E.TYPES[type].actions);return face;}
+function renderHand(){
+ const busy=!!motion||expired||game.won||pendingCommand||!!uncertain||!!network?.done;
+ const signature=JSON.stringify([deck.hand,exchangeMode,selected,busy]);
+ if(signature===handSignature)return;
+ const hand=$('hand'),previous=lastHand;handSignature=signature;
+ // Keep matching nodes mounted, especially during routine network snapshots.
+ deck.hand.forEach((type,i)=>{
+  let card=hand.children[i];const fresh=!card||card.dataset.type!==type;
+  if(fresh){
+   const def=E.TYPES[type],el=document.createElement('div');el.dataset.index=String(i);el.dataset.type=type;el.dataset.category=E.TYPES[type].cooldown?'special':cardCategory(type);el.setAttribute('aria-label',def.name+' : glisser la carte');el.title=cardNotes[type]||cardNotes[type.split('_')[0]]||def.name;
+   const name=document.createElement('small');name.textContent=def.name;el.append(name,cardFace(type));
+   const hint=document.createElement('span');hint.className='cardHint';hint.textContent=cardNotes[type]||cardNotes[type.split('_')[0]]||(type==='I'?'Interagir à proximité':'1 case');el.append(hint);
+   const status=document.createElement('span');status.className='cardStatus';el.append(status);const meta=document.createElement('span');meta.className='cardMeta';meta.textContent=mode==='BC'&&def.cooldown?'Recharge '+def.cooldown/1000+' s':cardCategory(type)==='utility'?'Interaction':'Glisser';el.append(meta);
+   if(card)card.replaceWith(el);else hand.append(el);card=el;
+  }
+  card.className='card'+(E.TYPES[type].cooldown?' special':'')+(selected===i?' selected':'')+(busy?' busy':'')+(exchangeMode?' exchangeable':'')+(fresh&&previous.length?' newCard':'');
+  card.setAttribute('aria-disabled',String(busy));
+ });
+ while(hand.children.length>deck.hand.length)hand.lastElementChild.remove();
+ lastHand=deck.hand.slice();readinessSignature='';
+}
+
+function checkAction(board,state,id,action,timer,now){
+ if(action==='relay'){
+  const i=duo?relayTarget(otherDeck,now):-1;
+  return i>=0?{ok:true,state,kind:'relay'}:{ok:false,state,message:'Aucune carte alliée en recharge.'};
+ }
+ return E.actionAllowed(board,state,id,action,timer,now);
+}
+const duoActions={TYPES:E.TYPES,actionAllowed:checkAction};
+const currentCache=()=>caches.offers.find(x=>x.seat===seat);
+function closeCache(){
+ $('cachePanel').hidden=true;$('cacheToggle').setAttribute('aria-expanded','false');
+}
+function renderTrial(){
+ if(!trial)return;
+ const offer=currentCache();
+ $('trialControls').hidden=expired||game.won;
+ $('trialSeat').hidden=!duo;
+ $('trialSeat').disabled=!!motion||expired||game.won;
+ $('trialSeat').textContent=duoContract?'J'+(seat+1)+' · '+DUO_PROFILES[seat].name+' ⇄':'Deck J'+(seat+1)+' · changer';
+ $('cacheToggle').hidden=!offer;
+ $('cacheToggle').textContent='Butin de cartes · '+caches.offers.filter(o=>o.seat===seat).length;
+ if(!offer||expired||game.won){closeCache();return;}
+ if($('cachePanel').hidden)return;
+ if(cacheOfferId!==offer.id){cacheOfferId=offer.id;cacheChoice=null;}
+ const options=offer.choices.map(t=>[t,replacementOptions(deck,t)]);
+ const signature=JSON.stringify([offer.id,cacheChoice,options]);
+ if(signature===cacheSignature)return;
+ cacheSignature=signature;
+ $('cacheTitle').textContent='Coffre '+([...bonusIds].indexOf(offer.id)+1)+' · choisir une carte';
+ const box=$('cacheCards');box.replaceChildren();
+ for(const [card,replacements] of options){
+  const button=document.createElement('button');button.type='button';button.textContent=E.TYPES[card].name;
+  button.dataset.card=card;button.disabled=!replacements.length;
+  button.setAttribute('aria-pressed',String(card===cacheChoice));
+  button.onclick=()=>{cacheChoice=card;renderTrial();};box.append(button);
+ }
+ const replacements=options.find(([t])=>t===cacheChoice)?.[1]??[];
+ if(!replacements.length)cacheChoice=null;
+ $('cacheEffect').textContent=cacheChoice?SPECIALS[cacheChoice]:'Choisis une spéciale, ou garde ton deck.';
+ $('cacheLabel').hidden=!cacheChoice;
+ const select=$('cacheReplace'),previous=select.value;
+ select.replaceChildren(...replacements.map(t=>{const el=document.createElement('option');el.value=t;el.textContent=E.TYPES[t].name;return el;}));
+ if(replacements.includes(previous))select.value=previous;
+ $('cacheTake').disabled=!cacheChoice||!replacements.length;
+}
+function finishCache(take){
+ if(gesture||motion||expired||game.won||!E.remaining(clock,performance.now()))return;
+ const offer=currentCache();if(!offer||take&&!cacheChoice)return;
+ const result=settleCache(caches,deck,{id:offer.id,seat,incoming:take?cacheChoice:null,outgoing:take?$('cacheReplace').value:null});
+ if(!result)return;
+ deck=result.deck;caches=result.caches;cacheChoice=null;cacheSignature='';closeCache();
+ notify(take?'Deck modifié · 24 cartes conservées.':'Coffre laissé · deck inchangé.');renderUI();
+}
+$('cacheToggle').onclick=()=>{if(gesture||motion||expired||!currentCache())return;if(!$('cachePanel').hidden){closeCache();return;}closeTactical();closeSignals();$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');exchangeMode=false;selected=-1;cacheSignature='';$('cachePanel').hidden=false;$('cacheToggle').setAttribute('aria-expanded','true');renderUI();};
+$('cacheClose').onclick=closeCache;$('cacheSkip').onclick=()=>finishCache(false);$('cacheTake').onclick=()=>finishCache(true);
+$('trialSeat').onclick=()=>{
+ if(!duo||gesture||motion||expired||game.won)return;
+ const now=performance.now();if(!E.remaining(clock,now)){end(false);return;}
+ [deck,otherDeck]=[E.rescue(plan,game,E.tickDeck(otherDeck,now),now),deck];
+ seat=1-seat;closeCache();exchangeMode=false;selected=-1;
+ $('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');
+ notify('Deck J'+(seat+1)+' · tous les voleurs restent disponibles.');renderUI();
+};
+function renderUI(){const a=game.actors[active];$('team').replaceChildren();for(const t of game.actors){const b=document.createElement('button');b.style.setProperty('--actor',colors[t.id]);b.textContent='V'+(t.id+1)+(t.escaped?' ✓':t.artifact!==null?' ◆':ritualMode&&plan.artifacts.some(o=>E.distance(t,o)===1&&plan.cells.get(E.key(t.x,t.z))===o.room)?' ✦':' ◇');b.className=t.id===active?'selected':'';b.disabled=t.escaped||!!motion||expired||game.won;b.onclick=()=>choose(t.id);$('team').append(b);}
+const ritual=ritualMode&&!E.ready(game)?E.concordance(plan,game):null;$('missionPhase').textContent=E.ready(game)?(distributedMode?'Fuite · issues individuelles':'Fuite · rejoins la sortie'):ritual?'Concordance · '+ritual.occupied+'/'+plan.count+' autels':'Vol · récupère les artefacts';$('mission').textContent=(game.taken.length+'/'+plan.count+' artefacts')+(dependencyMode?' · '+plan.seals.filter(k=>game.unlocked.includes(k.id)).length+'/'+plan.seals.length+' sceaux':'')+' · '+game.seen.length+'/'+plan.rooms.length+' tuiles · '+themeNames[plan.rooms[plan.cells.get(E.key(a.x,a.z))].theme]+' · '+({hall:'Grande salle',alcoves:'Alcôves',corridor:'Couloir'}[plan.rooms[plan.cells.get(E.key(a.x,a.z))].layout]||'Salle');
+const currentRoom=plan.cells.get(E.key(a.x,a.z)),lever=plan.objects.find(o=>o.type==='lever'&&o.room===currentRoom&&!game.unlocked.includes(o.link)),hereRune=plan.objects.find(o=>o.type==='rune'&&o.room===currentRoom&&!game.unlocked.includes(o.link));const rune=lever?.rune===undefined?null:plan.objects[lever.rune];const onRune=rune&&game.actors.some(v=>!v.escaped&&v.x===rune.x&&v.z===rune.z);$('mechanismHint').textContent=lever?(rune?(onRune?'Rune occupée · active le levier avec un autre voleur':'Passage secret · un voleur sur la rune, un autre au levier'):'Passage secret · utilise Manipulation sur le levier'):hereRune?'Rune de coopération · reste dessus pendant qu’un autre voleur actionne le levier':'';
+
+if(ritual){const tip=ritual.complete?'Tous les autels sont occupés : joue Manipulation.':'Place un voleur sur un anneau violet près de chaque autel.';$('mechanismHint').textContent=tip+($('mechanismHint').textContent?' · '+$('mechanismHint').textContent:'');}
+if(mirrorMode){const here=plan.objects.find(o=>o.type==='mirror'&&o.x===a.x&&o.z===a.z);const tip=E.ready(game)?'Miroirs éteints · fuite à pied':here?E.act(plan,game,active,'reflect').message:'';if(tip)$('mechanismHint').textContent=tip+($('mechanismHint').textContent?' · '+$('mechanismHint').textContent:'');}
+if(dependencyMode){const seal=plan.seals.find(k=>!game.unlocked.includes(k.id));if(seal){const n=seal.id.split(':')[1],tip='Sceau '+n+' : '+(game.opened.includes(seal.chest)?'clé acquise · active une porte numérotée':'trouve le coffre runique '+n);$('mechanismHint').textContent=tip+($('mechanismHint').textContent?' · '+$('mechanismHint').textContent:'');}}
+if(distributedMode){const exit=plan.exits[active],known=game.seen.includes(exit.room);const tip='V'+(active+1)+' : '+(a.escaped?'évacué':known?'issue '+(active+1)+' découverte':'issue à découvrir')+(E.ready(game)?' · rejoins ton issue et joue Manipulation':'');$('mechanismHint').textContent=tip+($('mechanismHint').textContent?' · '+$('mechanismHint').textContent:'');}
+renderHand();
+$('deckCount').textContent=(workshop?'Atelier · ':'')+'Pioche '+deck.draw.length+' · Défausse '+deck.discard.length+' · ⏳ '+deck.cooling.length+' · ⇄ '+deck.exchanges;$('exchange').disabled=!!motion||expired||game.won;$('exchange').textContent=exchangeMode?'Annuler échange':training?'Échanger · gratuit':'Échanger · −1 s';
+const options=$('exchangeOptions');options.hidden=!exchangeMode;options.replaceChildren();if(exchangeMode){if(selected<0)options.textContent='Choisis une carte à échanger';else for(const a of E.BASE){const b=document.createElement('button');b.textContent=icons[a];b.disabled=E.exchange(deck,selected,a,0)===deck;b.onclick=()=>swap(a);options.append(b);}}
+renderTrial();renderMap();refreshTactics(performance.now());if(training){const hint=trainingHint(E,plan,game,deck);$('trainingHint').hidden=false;$('trainingTitle').textContent=hint.title;$('trainingText').textContent=hint.text;for(const [i,c] of Array.from($('hand').children).entries())c.classList.toggle('trainingFocus',!exchangeMode&&!motion&&hint.slot===i);}}
+$('exchange').onclick=()=>{if(gesture||pendingCommand||uncertain)return;closeCache();closeSignals();$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');exchangeMode=!exchangeMode;selected=-1;renderUI();};
+function swap(action){if(!exchangeMode||selected<0||motion||expired||game.won||pendingCommand||uncertain||network?.done)return;if(online){const i=selected;exchangeMode=false;selected=-1;sendCommand('exchange',{slot:i,card:deck.hand[i],action}).then(ok=>{if(!ok)notify($('netStatus').textContent||'Échange refusé · réessaie.');if(!gesture)renderUI();});return;}if(!E.remaining(clock,performance.now())){end(false);return;}const n=E.exchange(deck,selected,action,performance.now());if(n===deck)return;const now=performance.now();if(!training){clock=E.clockAction(clock,now);clock.deadline-=1000;}deck=E.rescue(plan,game,n,now);exchangeMode=false;selected=-1;notify(training?'Carte échangée · entraînement':'Carte échangée · 1 seconde');renderUI();}
+function syncObjects(){for(const [id,v] of objectViews){const o=plan.objects[id];if(o.type==='lever'||o.type==='rune'){const opened=game.unlocked.includes(o.link),pressed=o.type==='rune'&&game.actors.some(a=>!a.escaped&&a.x===o.x&&a.z===o.z),color=opened?'#596779':pressed?teal:'#bb91f1';v.indicator.material=glow(color);if(v.diamond)v.diamond.material=v.indicator.material;if(v.handle)v.handle.rotation.z=opened?.58:-.58;}if(v.mirrorRing){const to=plan.objects[o.partner],known=game.seen.includes(to.room),open=known&&E.mirrorRouteOpen(plan,game,o.room,to.room);v.mirrorRing.material=glow(E.ready(game)?'#596779':open?(o.pair===1?'#a7b3ff':'#e4a6dc'):'#877365');}if(v.gem)v.gem.visible=!game.taken.includes(id);if(v.seals){const done=game.taken.includes(id),held=game.actors.some(a=>!a.escaped&&a.artifact===null&&E.distance(a,o)===1&&plan.cells.get(E.key(a.x,a.z))===o.room);v.altarRing.visible=!done;v.altarRing.material=glow(held?teal:'#b690e8');for(const q of v.seals){q.seal.visible=!done;const occupied=game.actors.some(a=>!a.escaped&&a.artifact===null&&a.x===q.x&&a.z===q.z);q.seal.material=glow(occupied?teal:'#b690e8');}}if(o.type==='plate'&&game.usedPlates.includes(id)){v.ring.material=glow('#52656b');v.ring2.material=glow('#52656b');}if(o.type==='exit'){if(distributedMode){const done=game.actors[o.actor].escaped;v.ring.material=glow(done?'#596779':exitColors[o.actor]);v.arrow.material=glow(done?'#596779':E.ready(game)?exitColors[o.actor]:'#837a82');}else{v.ring.material=glow(E.ready(game)?teal:gold);v.arrow.material=v.ring.material;}}if(v.lid&&game.opened.includes(id))v.lid.rotation.x=-1.38;}for(const [id,v] of doorViews)if(game.unlocked.includes(id))v.panel.rotation.y=1.48;for(const a of game.actors)actors[a.id].carry.visible=a.artifact!==null&&!a.escaped;}
+function play(i,action){if(gesture||motion||expired||game.won||exchangeMode||pendingCommand||uncertain||network?.done)return;if(online){const card=deck.hand[i];if(!E.TYPES[card]?.actions.includes(action))return;sendCommand('play',{actor:active,slot:i,card,action,expectedRevision:network.snapshot.revisions?.[active]??0}).then(ok=>{if(!ok)notify($('netStatus').textContent||'Action refusée · carte conservée.');if(!gesture)renderUI();});return;}const now=performance.now();if(!E.remaining(clock,now)){end(false);return;}const type=deck.hand[i];if(!Number.isInteger(i)||!E.TYPES[type]?.actions.includes(action))return;if(action==='relay'&&duo){
+ const r=(duoContract?playContractRelay:playRelay)(deck,otherDeck,i,now);
+ if(!r){notify('Aucune carte alliée en recharge · Relais conservé.');return;}
+ deck=E.rescue(plan,game,r.source,now);otherDeck=r.ally;relayCount++;if(duoContract&&r.returns)returnedTo[1-seat]++;
+ clock=E.clockAction(clock,now);notify(duoContract?'Relais · '+r.name+(r.returns?' de retour dans la main alliée.':' allié · −5 s de recharge.'):'Relais · '+r.target+' allié récupéré plus vite.');sound('secret');renderUI();return;
+}
+const r=checkAction(plan,game,active,action,clock,now);if(!r.ok){notify(r.message);sound('reject');return;}const old=game.actors[active],id=active;game=r.state;const next=game.actors[id];deck=E.rescue(plan,game,E.playCard(deck,i,action,now,mode),now);if(trial&&!duoContract&&r.kind==='chest')caches=discoverCache(caches,plan,game,r.object,seat);if(!training)clock=E.clockAction(clock,now,r.flips?.length||0,r.timeBonus||0);if(!training&&r.flips?.length){flipFrom=(clock.flips-r.flips.length)*Math.PI;flipAt=now;}
+for(const room of game.seen)buildRoom(room,now);const v=actors[id];if(r.kind==='move')v.thief.rotation.y=Math.atan2(next.x-old.x,next.z-old.z);else if(r.object!==undefined){const o=plan.objects[r.object];v.thief.rotation.y=Math.atan2(o.x-old.x,o.z-old.z);}motion={id,old,next,r,start:now,duration:reduced?100:r.kind==='move'?(/[2J]$/.test(action)?620:410):650};if(game.won)finished=E.remaining(clock,now);notify(training&&r.flips?.length?'Dalle temporelle découverte · chrono désactivé':r.message+(r.kind==='chest'&&bonusIds.has(r.object)?' Butin de cartes disponible.':''));sound(r.kind==='mirror'?'secret':r.kind==='concordance'?'artifact':!training&&r.flips?.length?'flip':r.kind);renderUI();}
+
+const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function screenPoint(x,y,z){const rect=renderer.domElement.getBoundingClientRect(),p=new THREE.Vector3(x,y,z).project(camera);return {x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2};}
+function directionFrame(){camera.updateMatrixWorld();const a=game.actors[active],origin=screenPoint(a.x,.08,a.z),vectors={};for(const [dir,[dx,dz]] of Object.entries(E.DIR)){const p=screenPoint(a.x+dx,.08,a.z+dz);vectors[dir]={x:p.x-origin.x,y:p.y-origin.y};}return {origin,vectors};}
+function isTerrain(x,y){const el=document.elementFromPoint(x,y);return !!el&&(el===stage||stage.contains(el));}
+function updateAim(){if(!gesture?.dragging)return;const g=gesture,{origin,vectors}=aimFrame||directionFrame(),actions=E.TYPES[g.type].actions;const action=aimDirection(origin,vectors,{x:g.x,y:g.y},actions,{touch:g.touch,previous:g.action});
+ const now=performance.now();
+ const dynamic=actions.includes('reserve')||actions.includes('relay');
+ if(!g.checks||g.checkedGame!==game||dynamic){g.checkedGame=game;g.checks=new Map(actions.map(a=>[a,checkAction(plan,game,active,a,clock,now)]));}
+ const legalResults=g.checks,result=action?legalResults.get(action):null,terrain=isTerrain(g.x,g.y);const valid=!!result?.ok&&!uncertain&&!pendingCommand&&!network?.done&&terrain;
+ g.action=action;g.valid=valid;
+ g.ghost.style.transform='translate3d('+(g.x-g.ghostW/2)+'px,'+(g.y-g.ghostH-16)+'px,0) rotate(-4deg)';g.ghost.classList.toggle('good',valid);g.ghost.classList.toggle('bad',!valid);
+ const aimKey=[action,valid,terrain,result?.message,g.actor,g.revision,clock.flips,...actions.map(a=>legalResults.get(a).ok)].join('|');if(g.aimKey===aimKey)return;g.aimKey=aimKey;
+ const svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+innerWidth+' '+innerHeight+'">'];
+ svg.push('<circle cx="'+origin.x+'" cy="'+origin.y+'" r="19" fill="#171822" fill-opacity=".42" stroke="#e9d1a2" stroke-width="1.5"/>');
+ if(actions.some(a=>localActions.includes(a)))svg.push('<text x="'+origin.x+'" y="'+(origin.y+5)+'" text-anchor="middle" font-size="17" fill="'+(valid?'#46d8ca':'#e9d1a2')+'">'+icons[actions[0]]+'</text>');
+ else for(const [dir,v] of Object.entries(vectors)){
+  const a=actions.find(a=>a[0]===dir);if(!a)continue;
+  const len=Math.hypot(v.x,v.y);if(!len)continue;const ux=v.x/len,uy=v.y/len;
+  const reach=Math.max(48,Math.min(100,len*(/[2J]$/.test(a)?1.65:1.25))),sx=origin.x+ux*21,sy=origin.y+uy*21,ex=origin.x+ux*reach,ey=origin.y+uy*reach;
+  const legal=legalResults.get(a).ok,c=legal?(action===a?'#46d8ca':'#d8c5a1'):'#c76e67',width=action===a?5:3;
+  const bx=ex-ux*11,by=ey-uy*11;
+  svg.push('<path d="M'+sx+' '+sy+' L'+ex+' '+ey+'" stroke="#171822" stroke-width="'+(width+3)+'" stroke-linecap="round"/><path data-move="'+a+'" d="M'+sx+' '+sy+' L'+ex+' '+ey+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round"/><path d="M'+ex+' '+ey+' L'+(bx-uy*6)+' '+(by+ux*6)+' L'+(bx+uy*6)+' '+(by-ux*6)+' Z" fill="'+c+'"/>');
+  if(/[2J]$/.test(a))svg.push('<text x="'+(ex+ux*12)+'" y="'+(ey+uy*12+4)+'" fill="'+c+'" font-size="12" text-anchor="middle">2</text>');
+ }
+ if(valid&&localActions.includes(action)&&action!=='relay'){const hit=action==='reflect'?{x:game.actors[active].x,z:game.actors[active].z,label:'Miroir '+plan.objects[result.object].pair+' · destination connue'}:interactionTarget(plan,result,action,game.actors[active]);if(hit){const p=screenPoint(hit.x,.55,hit.z);svg.push('<circle cx="'+p.x+'" cy="'+p.y+'" r="18" fill="#46d8ca" fill-opacity=".16" stroke="#46d8ca" stroke-width="2"/><text x="'+p.x+'" y="'+(p.y-23)+'" text-anchor="middle" fill="#e8f7eb" stroke="#25232c" stroke-width="3" paint-order="stroke" font-size="12">'+(ritualMode&&result.kind==='concordance'?'Concordance':distributedMode&&result.kind==='escape'?'Issue V'+(active+1):dependencyMode&&result.kind==='door'&&plan.links.find(l=>l.id===result.door)?.seals?'Sceau runique':dependencyMode&&result.kind==='chest'&&plan.objects[result.object]?.loot==='seal'?'Coffre runique':result.kind==='chest'&&bonusIds.has(result.object)?'Coffre + carte':hit.label)+'</text>');}}
+ if(valid&&!localActions.includes(action)){const a=game.actors[active],[dx,dz]=E.DIR[action[0]],n=/[2J]$/.test(action)?2:1;for(let i=action.endsWith('J')?2:1;i<=n;i++){const x=a.x+dx*i,z=a.z+dz*i,points=[[-.43,-.43],[.43,-.43],[.43,.43],[-.43,.43]].map(([u,v])=>{const p=screenPoint(x+u,.10,z+v);return p.x+','+p.y;}).join(' ');svg.push('<polygon data-landing="'+(i===n?'yes':'no')+'" points="'+points+'" fill="#46d8ca" fill-opacity="'+(i===n?'.34':'.14')+'" stroke="#46d8ca" stroke-width="'+(i===n?2.5:1)+'"/>');}}
+ $('aim').innerHTML=svg.join('')+'</svg>';
+ $('dragHelp').textContent=valid?(action==='relay'?'Relâche pour aider l’autre deck':action==='reflect'?'Relâche pour traverser le miroir':action==='pick'?'Relâche pour crocheter':action==='reserve'?'Relâche pour gagner du temps':action==='interact'?(result.kind==='secret'?'Relâche pour ouvrir le passage secret':'Relâche pour interagir'):action.endsWith('J')?'Relâche pour franchir le meuble':action.endsWith('2')?'Relâche pour courir · 2 cases':'Relâche pour avancer · 1 case'):!terrain?'Glisse vers le terrain':!action?'Direction non disponible · annule en relâchant':(result?.message||'Action bloquée')+' · carte conservée';
+}
+function cancelGesture(refresh=true){if(!gesture)return;const g=gesture;gesture=null;aimFrame=null;aimDirty=false;g.card.classList.remove('grabbed');g.ghost?.remove();stage.classList.remove('drag');$('aim').replaceChildren();$('dragHelp').textContent='Sélectionne un voleur · Glisse une carte dans sa direction';if(g.dragging)suppressClickUntil=performance.now()+120;try{if($('hand').hasPointerCapture(g.id))$('hand').releasePointerCapture(g.id);}catch(e){}if(refresh&&!motion&&!expired&&!game.won)renderUI();}
+
+function startDrag(g){
+ if(g.dragging)return;g.dragging=true;aimFrame=directionFrame();aimDirty=true;
+ g.card.classList.add('grabbed');stage.classList.add('drag');closeCache();closeSignals();closeTactical();$('cooldownPanel').hidden=true;$('cooldownToggle').setAttribute('aria-expanded','false');sound('card');
+ const ghost=document.createElement('div');ghost.className='dragGhost'+(E.TYPES[g.type].cooldown?' special':'');const title=document.createElement('span');title.textContent=E.TYPES[g.type].name;ghost.append(title,cardFace(g.type));document.body.append(ghost);g.ghost=ghost;g.ghostW=ghost.offsetWidth;g.ghostH=ghost.offsetHeight;updateAim();
+}
+$('hand').addEventListener('pointerdown',e=>{
+ const card=e.target.closest('.card[data-index]');if(!card||gesture||motion||expired||game.won||exchangeMode||pendingCommand||uncertain||network?.done||!e.isPrimary||e.button!==0)return;
+ const i=Number(card.dataset.index),type=deck.hand[i];if(!E.TYPES[type])return;
+ if(e.cancelable)e.preventDefault();
+ gesture={id:e.pointerId,touch:e.pointerType==='touch'||e.pointerType==='pen',i,type,actor:active,revision:network?.snapshot?.revisions?.[active]??0,card,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,dragging:false};
+ try{$('hand').setPointerCapture(e.pointerId);}catch{}
+ startDrag(gesture);
+},{passive:false});
+addEventListener('pointermove',e=>{const g=gesture;if(!g||g.id!==e.pointerId)return;if(e.cancelable)e.preventDefault();g.x=e.clientX;g.y=e.clientY;aimDirty=true;},{passive:false});
+addEventListener('pointerup',e=>{
+ const g=gesture;if(!g||g.id!==e.pointerId)return;
+ g.x=e.clientX;g.y=e.clientY;g.aimKey=null;updateAim();
+ const valid=g.valid&&g.actor===active&&deck.hand[g.i]===g.type&&Math.hypot(g.x-g.sx,g.y-g.sy)>=(g.touch?8:6),action=g.action,i=g.i;
+ cancelGesture(false);if(valid){play(i,action);if(online&&!expired)renderHand();}else{if(Math.hypot(g.x-g.sx,g.y-g.sy)>=6)notify('Carte conservée.');renderUI();}
+ if(e.cancelable)e.preventDefault();
+},{passive:false});
+addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId)cancelGesture();});
+$('hand').addEventListener('lostpointercapture',e=>{if(e.target===$('hand')&&gesture?.id===e.pointerId)cancelGesture();});
+addEventListener('blur',()=>cancelGesture());$('hand').addEventListener('dragstart',e=>e.preventDefault());
+$('hand').addEventListener('click',e=>{if(performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();return;}if(exchangeMode&&!pendingCommand&&!uncertain){const card=e.target.closest('.card[data-index]');if(card){selected=Number(card.dataset.index);renderUI();}}},true);
+renderer.domElement.addEventListener('click',e=>{
+ if(gesture||motion||expired||game.won||performance.now()<suppressClickUntil)return;
+ const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);camera.updateMatrixWorld();scene.updateMatrixWorld(true);raycaster.setFromCamera(ndc,camera);
+ const available=game.actors.filter(a=>!a.escaped),roots=available.map(a=>actors[a.id].thief);
+ const hit=raycaster.intersectObjects(roots,true)[0];if(hit){let o=hit.object;while(o&&!roots.includes(o))o=o.parent;const id=actors.findIndex(v=>v.thief===o);if(id>=0){choose(id);return;}}
+ let closest=null,dist=24;for(const a of available){const p=screenPoint(a.x,.48,a.z),d=Math.hypot(e.clientX-p.x,e.clientY-p.y);if(d<dist){closest=a.id;dist=d;}}if(closest!==null)choose(closest);
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&gesture){cancelGesture();return;}if(e.key==='Escape'&&!$('tacticalMap').hidden){closeTactical();return;}if(!$('tacticalMap').hidden)return;if(gesture||e.repeat||e.target.tagName==='SELECT'||e.target.tagName==='BUTTON')return;const action={ArrowUp:'N',ArrowRight:'E',ArrowDown:'S',ArrowLeft:'W',e:'interact'}[e.key];if(action){e.preventDefault();const i=deck.hand.findIndex(t=>E.TYPES[t].actions.includes(action));if(i>=0)play(i,action);else notify('Action absente : échange une carte.');}else if(/^[1-4]$/.test(e.key))choose(Number(e.key)-1);});
+function end(won){if(expired)return;closeCache();closeSignals();$('signalNotice').hidden=true;closeTactical();$('cooldownPanel').hidden=true;expired=true;sound(won?'win':'lost');if(online){network.done=true;clearTimeout(netTimer);$('again').hidden=true;$('another').hidden=true;$('back').onclick=leaveRoom;$('lobby').hidden=true;}cancelGesture(false);document.documentElement.classList.remove('playing');$('overlayTitle').textContent=training?'Entraînement terminé !':won?'Cambriolage réussi !':'Temps écoulé';if(training){$('again').hidden=true;$('another').hidden=true;$('summary').textContent='Tu peux maintenant jouer une vraie partie.';}$('result').dataset.outcome=won?'won':'lost';$('resultSeal').textContent=won?'◆':'⌛';$('summary').textContent=training?'Tu as appris à te déplacer, récupérer un artefact et trouver la sortie.':won?'Tous les voleurs sont sortis avec leur artefact.':'Le dernier grain est tombé avant la fuite de toute l’équipe.';const stats=$('resultStats');stats.replaceChildren();const finalDeck=duo?{...deck,played:deck.played+otherDeck.played,exchanges:deck.exchanges+otherDeck.exchanges,rescues:deck.rescues+otherDeck.rescues}:deck;for(const item of resultData(game,finalDeck,plan.count,plan.rooms.length,finished??E.remaining(clock,performance.now()),online)){if(training&&item.label==='Temps restant')item.value='Libre';const block=document.createElement('div');block.className='resultStat';const value=document.createElement('strong');value.textContent=item.value;const label=document.createElement('span');label.textContent=item.label;block.append(value,label);stats.append(block);}if(duoContract&&won){const bonus=returnedTo.filter(Boolean).length;$('summary').classList.add('duoMedal');$('summary').textContent=DUO_CONTRACT.name+' · les deux voleurs sont sortis. '+(bonus===2?'Bonus Relais réussi : une carte rendue à chaque partenaire.':'Bonus Relais : '+bonus+'/2 partenaires aidés.');}$('resultSeed').textContent=(duoContract?DUO_CONTRACT.name:(CONTRACTS[ruleset]?.name||'Classique'))+' · Graine '+gameSeed+' · Secours '+(deck.rescues+(otherDeck?.rescues??0))+(trial&&!duoContract?' · Cartes échangées au coffre '+caches.taken:'')+(duo?' · Relais '+relayCount:'');$('setup').hidden=true;$('result').hidden=false;$('overlay').hidden=false;renderUI();}
+let lastTime='',lastStats='';
+function renderClock(now){const left=finished??E.remaining(clock,now),display=clockDisplay(left,clock.total,clock.deadline!==null,expired||game.won),ratio=display.percent/100;if(display.text!==lastTime){lastTime=display.text;$('time').textContent=training?'Libre':display.text;if(!training&&display.urgent&&display.stream)sound('tick');$('hud').classList.toggle('urgent',display.urgent);}const stats='Clés '+game.keys+' · Or '+game.gold+' · ◆ '+game.taken.length+'/'+plan.count;if(stats!==lastStats){lastStats=stats;$('stats').textContent=stats;}$('timeFill').style.transform='scaleX('+ratio+')';
+const u=flipAt&&!reduced?Math.min(1,(now-flipAt)/650):1;glass.rotation.z=flipFrom+(clock.flips*Math.PI-flipFrom)*u;const af=clock.flips%2?1-ratio:ratio,bf=1-af;for(const [o,f,top] of [[sandA,af,true],[sandB,bf,false]]){const q=Math.cbrt(Math.max(0,f));o.visible=f>.001;o.scale.set(q,q,q);o.position.y=top ? .09+.385*q : -.90+.385*q;}stream.visible=display.stream&&u>=1;for(let i=0;i<fallingGrains.length;i++){const g=fallingGrains[i];g.visible=stream.visible&&!reduced;const p=(now/650+i/3)%1;g.position.set(0,(clock.flips%2?1:-1)*p*.30,0);}
+const r=glassRect||(glassRect=$('glassview').getBoundingClientRect()),w=Math.max(1,r.width-2),h=Math.max(1,r.height-1);renderer.setScissorTest(true);renderer.setViewport(r.left+1,innerHeight-r.bottom,w,h);renderer.setScissor(r.left+1,innerHeight-r.bottom,w,h);renderer.render(clockScene,clockCam);renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);}
+for(const room of game.seen)buildRoom(room,performance.now());syncObjects();for(const a of game.actors)actors[a.id].thief.visible=!a.escaped;renderUI();document.documentElement.classList.add('playing');$('overlay').hidden=true;
+const remoteMoves=new Map();if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{glassRect=null;});ro.observe($('glassview'));}if(training){$('restart').onclick=$('trainingStart').onclick;$('newplan').hidden=true;}else if(trial){$('restart').onclick=$('again').onclick=()=>location.reload();if(duoContract){$('newplan').textContent=$('another').textContent='Nouveau manoir';$('newplan').onclick=$('another').onclick=()=>launchTrial('contract');}else{$('newplan').hidden=true;$('another').hidden=true;}}
+if(online){$('restart').hidden=true;$('newplan').hidden=true;$('menu').onclick=leaveRoom;$('netGame').hidden=false;netApply=(snap,msg)=>{if(expired)return;const now=performance.now(),old=game,oldDeck=deck;game=snap.game;deck=snap.deck;if(gesture){const a=game.actors[gesture.actor],before=old.actors[gesture.actor];if(a.escaped||a.x!==before.x||a.z!==before.z||(snap.revisions?.[gesture.actor]??0)!==gesture.revision||deck.hand[gesture.i]!==gesture.type){cancelGesture(false);notify('Le jeu a changé · reprends la carte.');}}const newSecret=plan.links.find(l=>l.secret&&!old.unlocked.includes(l.id)&&game.unlocked.includes(l.id));if(newSecret){sound('secret');notify('Passage secret ouvert !');}const prevFlips=clock.flips;clock=localClock(snap);if(clock.flips!==prevFlips){flipFrom=prevFlips*Math.PI;flipAt=now;sound('flip');}for(const room of game.seen)buildRoom(room,now);for(const a of game.actors){const v=actors[a.id],before=old.actors[a.id];if(a.x!==before.x||a.z!==before.z){v.thief.rotation.y=Math.atan2(a.x-before.x,a.z-before.z);const mirror=mirrorMode&&plan.objects.some(o=>o.type==='mirror'&&o.x===before.x&&o.z===before.z&&plan.objects[o.partner].x===a.x&&plan.objects[o.partner].z===a.z);remoteMoves.set(a.id,{mirror,x:v.thief.position.x,z:v.thief.position.z,toX:a.x,toZ:a.z,vault:Math.abs(a.x-before.x)+Math.abs(a.z-before.z)===2&&plan.objects.some(o=>o.type==='furniture'&&o.x===(a.x+before.x)/2&&o.z===(a.z+before.z)/2),start:now,duration:reduced?1:Math.abs(a.x-before.x)+Math.abs(a.z-before.z)>1?520:340});}v.thief.visible=!a.escaped;}syncObjects();if(game.actors[active].escaped&&!game.won)active=game.actors.find(a=>!a.escaped).id;if(msg)notify(msg);if(clock.flips===prevFlips&&!newSecret){if(game.taken.length>old.taken.length){sound('artifact');if(ritualMode)notify('Concordance accomplie ! Tous les artefacts sont récupérés.');}else if(game.opened.length>old.opened.length)sound('chest');else if(game.unlocked.length>old.unlocked.length)sound('door');else if(game.actors.some(a=>a.escaped&&!old.actors[a.id].escaped))sound('escape');else if(game.actors.some(a=>a.x!==old.actors[a.id].x||a.z!==old.actors[a.id].z))sound('move');else if(game.gold<old.gold)sound('reserve');}const changed=JSON.stringify(old)!==JSON.stringify(game)||JSON.stringify(oldDeck)!==JSON.stringify(deck);if(changed&&!gesture)renderUI();else if(changed&&gesture){gesture.aimKey=null;aimDirty=true;}if(snap.phase==='won'||snap.phase==='lost'){finished=snap.phase==='won'?snap.finished:0;end(snap.phase==='won');}};if(initial.phase==='won'||initial.phase==='lost'){finished=initial.phase==='won'?initial.finished:0;end(initial.phase==='won');}}
+renderer.setAnimationLoop(()=>{const now=performance.now(),t=now/1000;if(document.hidden){lastFrame=0;return;}if(lastFrame&&!gesture&&!expired){const next=qualitySample(quality,now-lastFrame,qualityMode);if(next.scale!==quality.scale)applyQuality(next.scale);quality=next;}lastFrame=now;if(now-lastPerf>1000){lastPerf=now;$('perfInfo').textContent=Math.round(1000/quality.ms)+' FPS estimés · ×'+quality.scale.toFixed(2);}if(expired)return;if(now-lastTacticalRefresh>250&&!gesture){lastTacticalRefresh=now;refreshTactics(now);}frameIndex++;const updated=online?deck:E.tickDeck(deck,now);if(updated!==deck){deck=updated;if(!motion&&!gesture){deck=E.rescue(plan,game,deck,now);renderUI();}}if(!online&&!expired&&!game.won&&clock.deadline!==null&&!E.remaining(clock,now))end(false);
+for(const v of actors){v.upper.scale.y=1+(reduced?0:Math.sin(t*2.6)*.018);v.upper.rotation.z=0;v.cape.rotation.x=reduced?0:Math.sin(t*2.1)*.035;for(const l of [...v.legs,...v.arms])l.rotation.x=0;}
+if(online){const text='Salon '+network.code+' · J'+(network.snapshot.you+1)+' · '+(uncertain?'Resynchronisation…':pendingCommand?'Action…':$('netStatus').textContent);if($('netGame').textContent!==text)$('netGame').textContent=text;for(const [id,m] of remoteMoves){const v=actors[id],u=Math.min(1,(now-m.start)/m.duration),ease=u*u*(3-2*u);if(m.mirror){v.thief.scale.setScalar(reduced?1:Math.max(.05,Math.abs(2*u-1)));if(u>=.5){v.thief.position.set(m.toX,.05,m.toZ);if(id===active)focus.set(m.toX,.45,m.toZ);}}else{v.thief.scale.setScalar(1);v.thief.position.x=THREE.MathUtils.lerp(m.x,m.toX,ease);v.thief.position.z=THREE.MathUtils.lerp(m.z,m.toZ,ease);}v.thief.position.y=.05+(m.vault&&!reduced?Math.sin(u*Math.PI)*1.55:0);const gait=reduced?0:Math.sin(u*Math.PI*4)*.55;v.cape.rotation.x=reduced?0:-.13*Math.sin(u*Math.PI);v.upper.rotation.z=gait*.10;v.legs[0].rotation.x=gait;v.legs[1].rotation.x=-gait;v.arms[0].rotation.x=-gait;v.arms[1].rotation.x=gait;if(u>=1){v.thief.scale.setScalar(1);v.thief.position.set(m.toX,.05,m.toZ);remoteMoves.delete(id);}}}
+if(motion){const m=motion,v=actors[m.id],u=Math.min(1,(now-m.start)/m.duration),ease=u*u*(3-2*u);if(m.r.kind==='mirror'){v.thief.scale.setScalar(reduced?1:Math.max(.05,Math.abs(2*u-1)));if(u>=.5){v.thief.position.set(m.next.x,.05,m.next.z);if(m.id===active)focus.set(m.next.x,.45,m.next.z);}}else if(m.r.kind==='move'){v.thief.position.x=THREE.MathUtils.lerp(m.old.x,m.next.x,ease);v.thief.position.z=THREE.MathUtils.lerp(m.old.z,m.next.z,ease);const gait=reduced?0:Math.sin(u*Math.PI*4*(Math.abs(m.next.x-m.old.x)+Math.abs(m.next.z-m.old.z)))*.55;v.upper.rotation.z=gait*.10;v.cape.rotation.x=reduced?0:-.16*Math.sin(u*Math.PI);v.legs[0].rotation.x=gait;v.legs[1].rotation.x=-gait;v.arms[0].rotation.x=-gait;v.arms[1].rotation.x=gait;v.thief.position.y=.05+(reduced?0:m.r.vault?Math.sin(u*Math.PI)*1.55:Math.abs(Math.sin(u*Math.PI*2))*.06);}else{v.arms[1].rotation.x=-Math.sin(u*Math.PI)*.8;if(m.r.kind==='chest')objectViews.get(m.r.object).lid.rotation.x=-1.38*ease;if(m.r.kind==='door'||m.r.kind==='secret'){const d=doorViews.get(m.r.door);if(d)d.panel.rotation.y=1.48*ease;if(m.r.kind==='secret'){const l=objectViews.get(m.r.object);if(l?.handle)l.handle.rotation.z=-.58+1.16*ease;}}if(m.r.kind==='artifact'){const g=objectViews.get(m.r.object).gem;g.scale.setScalar(Math.max(.01,1-ease));}if(m.r.kind==='escape')v.thief.scale.setScalar(1-ease*.6);}
+if(u>=1){if(m.r.kind==='mirror')v.thief.scale.setScalar(1);v.thief.position.set(m.next.x,.05,m.next.z);if(m.next.escaped)v.thief.visible=false;syncObjects();motion=null;if(game.actors[active].escaped&&!game.won)active=game.actors.find(a=>!a.escaped).id;if(game.won)end(true);else renderUI();}}
+for(let i=animations.length-1;i>=0;i--){const a=animations[i],u=Math.min(1,(now-a.start)/500);a.g.position.y=-.7*(1-u);if(u>=1)animations.splice(i,1);}for(const v of objectViews.values())if(v.gem&&v.gem.visible){v.gem.rotation.y=t*.8;v.gem.position.y=1.11+(reduced?0:Math.sin(t*2)*.05);}
+const a=actors[active].thief;target.set(a.position.x,.45,a.position.z);if(!gesture?.dragging)focus.lerp(target,reduced?1:.17);camera.position.set(focus.x+7,focus.y+(high?20:13),focus.z+7);camera.lookAt(focus);if(gesture?.dragging&&aimDirty){aimDirty=false;updateAim();}light.position.set(focus.x-4,10,focus.z+6);light.target.position.set(focus.x,0,focus.z);marker.position.set(a.position.x,.087,a.position.z);marker.visible=!game.actors[active].escaped;for(const [id,v] of roomViews){const r=plan.rooms[id];v.g.visible=Math.abs(r.x*5+2-focus.x)<13&&Math.abs(r.z*5+2-focus.z)<13;}if(noticeUntil&&now>noticeUntil){$('notice').textContent='';noticeUntil=0;}updateArchCutaways();updateAtmosphere(now,t);renderer.shadowMap.needsUpdate=renderer.shadowMap.needsUpdate||frameIndex%(qualityMode==='high'?1:qualityMode==='eco'?3:2)===0;renderer.render(scene,camera);renderClock(now);});
+}
+if(!roomParam&&url.searchParams.get('play')==='1'){try{THREE=await import('three');boot();}catch(e){$('error').style.display='block';$('error').textContent='Erreur de démarrage : '+e.message;console.error(e);}}
+</script></body></html>
