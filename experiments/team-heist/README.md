@@ -121,3 +121,13 @@ Ce lot ne change pas les règles ni les decks multijoueurs. Les récompenses en 
 
 - Logique : `node test-deck-workshop.mjs` (288 configurations, 10 368 opérations de deck, 24 cambriolages simulés jusqu’à la sortie). Régression réseau : `node network/test-protocol.mjs` (36 parties simulées).
 - Navigateur : servir ce dossier avec `python -m http.server 8765`, puis lancer `node test-deck-workshop-browser.cjs` avec Playwright et Chromium installés. Options : `STS_URL` (URL du jeu), `PLAYWRIGHT_MODULE` (chemin vers Playwright), `CHROMIUM_PATH` (exécutable), `THREE_FIXTURE` (copie locale de Three.js r160 si le navigateur n’a pas accès au CDN). Validation WebGL sous Chromium au format iPhone 13 : édition, validation, lancement du vrai plateau, échange, rejeu, réinitialisation. Safari sur iPhone et l’équilibrage humain restent à tester.
+
+## v0.23 expérimentale — Coffres et Relais
+
+Depuis **Solo**, deux essais indépendants sur un manoir d’initiation de graine 15 :
+
+- **Défi des coffres** : les deux coffres ordinaires gardent leur butin (clé/or) et proposent chacun trois cartes spéciales déterministes. Ouvrir le coffre révèle le bouton de choix. Remplacer une spéciale, passer ou différer est facultatif. Le sable continue de s’écouler. L’échange garde 24 cartes, laisse intactes les 20 cartes communes et conserve une éventuelle recharge. Aucun coffre runique n’est concerné.
+- **Relais · duo local** : deux decks affichés séparément sur le même écran, deux voleurs communs, cartes ordinaires identiques en couverture, pas de direction imposée. Avec J1, joue un Sprint ; passe à J2 et glisse Relais sur le plateau : il retire jusqu’à cinq secondes à la recharge la plus proche du deck allié, sauf celle d’un Relais. Relais coûte sa carte et recharge en douze secondes. Le même sablier et les mêmes règles de fuite s’appliquent aux deux joueurs.
+- **Saisie tactile** : stabilise la direction près de la frontière entre deux flèches, distingue la case d’arrivée d’un pas intermédiaire, annule un geste interrompu sans consommer la carte. Les actions légales non dépendantes de l’horloge ne sont plus recalculées pour chaque pixel de déplacement du doigt.
+
+Validation : `node test-heist-trial.mjs` (1 152 plans, 2 304 échanges, refus de doublon et vérifications Relais/toucher). `node test-heist-trial-browser.cjs` utilise le même environnement que le test atelier (ajouter `STS_TEST_PROXY` si nécessaire) : interaction tactile annulée puis rejouée, vraie partie solo de 32 actions gagnée, deux coffres traités avec le sablier actif, Sprint et Relais exécutés dans le duo. Chromium/WebGL au format iPhone 13, pas de Safari ou de mesure de performance sur un iPhone physique. Le duo local ne change ni les salons existants ni le serveur.
