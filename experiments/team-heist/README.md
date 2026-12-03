@@ -131,3 +131,29 @@ Depuis **Solo**, deux essais indépendants sur un manoir d’initiation de grain
 - **Saisie tactile** : stabilise la direction près de la frontière entre deux flèches, distingue la case d’arrivée d’un pas intermédiaire, annule un geste interrompu sans consommer la carte. Les actions légales non dépendantes de l’horloge ne sont plus recalculées pour chaque pixel de déplacement du doigt.
 
 Validation : `node test-heist-trial.mjs` (1 152 plans, 2 304 échanges, refus de doublon et vérifications Relais/toucher). `node test-heist-trial-browser.cjs` utilise le même environnement que le test atelier (ajouter `STS_TEST_PROXY` si nécessaire) : interaction tactile annulée puis rejouée, vraie partie solo de 32 actions gagnée, deux coffres traités avec le sablier actif, Sprint et Relais exécutés dans le duo. Chromium/WebGL au format iPhone 13, pas de Safari ou de mesure de performance sur un iPhone physique. Le duo local ne change ni les salons existants ni le serveur.
+
+### v0.24 · Les Autels Jumeaux
+
+Le menu Solo contient un casse duo local à manoir procédural. Tous les niveaux du sélecteur sont
+utilisables. Nouveau manoir tire une nouvelle graine ; Rejouer conserve le
+plan et les decks. Le préréglage Autels Jumeaux de l’onglet Multijoueur
+ouvre un salon sur deux appareils avec les mêmes objectifs et le générateur
+partagé, mais sans la carte Relais du mode local. Deux
+voleurs se placent auprès des deux autels, l’un joue Manipulation, puis
+chacun rejoint son issue numérotée. La coopération se fait en passant le
+même appareil : J1 Éclaireur débute avec Sprint et J2 Acrobate avec
+Acrobatie. Les deux decks peuvent jouer dans toutes les directions et
+contrôler chacun des deux voleurs.
+
+Chaque deck a un Relais. Il cible la carte alliée dont la recharge
+non terminée est la plus courte, hors Relais. Il déduit cinq secondes ;
+si cela termine la recharge, la carte revient directement en main.
+La carte éventuellement déplacée est replacée au sommet de la pioche.
+Le bonus facultatif demande un retour en main dans chacun des deux
+decks. Le casse local n'utilise ni salon, ni service réseau de partie.
+
+Validation : `node test-duo-contract.mjs`, puis
+`node test-duo-contract-browser.cjs` (Playwright, Chromium WebGL :
+menu, deux Relais tactiles, concordance, deux issues, victoire, rejeu), puis
+`node test-duo-online-browser.cjs` (deux clients, service de test du
+protocole, même carte au sein du salon et cartes différentes entre salons).
