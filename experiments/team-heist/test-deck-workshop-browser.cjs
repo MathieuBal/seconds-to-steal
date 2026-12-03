@@ -1,0 +1,54 @@
+const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const b = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--ignore-certificate-errors']});
+  try {
+    const p = await b.newPage({...devices['iPhone 13'], reducedMotion:'reduce', ignoreHTTPSErrors:true});
+    if (process.env.THREE_FIXTURE) await p.route('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', route => route.fulfill({ path:process.env.THREE_FIXTURE, contentType:'text/javascript', headers:{'access-control-allow-origin':'*'} }));
+    const errors = [];
+    p.on('pageerror', e => errors.push(e.message));
+    const base=process.env.STS_URL || 'http://127.0.0.1:8765/';
+    await p.goto(base+'?seed=15&level=initiation&count=1');
+    await p.locator('#buildSummary').tap();
+    const selects = p.locator('#buildSlots select');
+    assert.equal(await selects.count(),4);
+    assert.deepEqual(await selects.nth(0).locator('option').allTextContents(),['Sprint','Acrobatie','Crochetage','Sursis']);
+    await selects.nth(0).selectOption('PICK');
+    await selects.nth(1).selectOption('PICK');
+    assert.equal(await p.locator('#start').isDisabled(),true);
+    await selects.nth(2).selectOption('RUN');
+    assert.equal(await p.locator('#start').isEnabled(),true);
+    await p.locator('#contract').selectOption('18');
+    assert.ok((await selects.nth(0).locator('option').allTextContents()).includes('Reflet'));
+    await p.locator('#contract').selectOption('10');
+    assert.equal(await selects.nth(0).inputValue(),'PICK');
+    await p.locator('#start').tap();
+    await p.waitForURL(/play=1/);
+    await p.locator('#stage canvas').waitFor({timeout:18000});
+    assert.match(new URL(p.url()).searchParams.get('build'),/^PICK\.PICK\.RUN\.RESERVE$/);
+    const hand=p.locator('#hand .card');
+    await hand.nth(4).waitFor();
+    assert.equal(await hand.count(),5);
+    assert.match(await hand.nth(4).innerText(),/Crochetage/i);
+    assert.match(await p.locator('#deckCount').innerText(),/Atelier · Pioche 19/);
+    await p.locator('#exchange').tap();
+    await hand.nth(4).tap();
+    const exchange = p.locator('#exchangeOptions button:enabled').first();
+    await exchange.tap();
+    assert.match(await p.locator('#deckCount').innerText(),/⇄ 1/);
+    await p.locator('#restart').tap();
+    await p.waitForURL(/play=1/);
+    await p.locator('#stage canvas').waitFor();
+    assert.match(await hand.nth(4).innerText(),/Crochetage/i);
+    await p.locator('#menu').tap();
+    await p.locator('#buildReset').tap();
+    await p.locator('#start').tap();
+    await p.locator('#stage canvas').waitFor();
+    assert.equal(new URL(p.url()).searchParams.get('build'),null);
+    assert.doesNotMatch(await p.locator('#deckCount').innerText(),/Atelier/);
+    assert.match(await hand.nth(4).innerText(),/Sprint/i);
+    assert.deepEqual(errors,[]);
+    console.log('Chromium/WebGL, profil iPhone 13 : atelier, validation, Reflet, mémoire, lancement, échange, rejeu, réinitialisation');
+  } finally {await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
