@@ -1,0 +1,38 @@
+/* The guide uses offline renders of the game's figurines and objects; no WebGL in the dialog. */
+#fieldGuide{width:min(36rem,calc(100vw - 1rem));max-height:calc(100dvh - 1rem);padding:0;overflow:hidden;background:linear-gradient(160deg,#282130,#1b171f 72%);color:#fff3dd;border:1px solid #6e5264;border-radius:20px;box-shadow:0 24px 90px #07050bd9}
+#fieldGuide[open]{display:flex;flex-direction:column}
+#fieldGuide::backdrop{background:#100c15df}
+#fieldGuide .guide-head,#fieldGuide .guide-foot{position:static;inset:auto;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;padding:6px clamp(13px,3vw,23px);gap:10px;background:#1d1723}
+#fieldGuide .guide-head{border-bottom:1px solid #ead3ac22}
+#fieldGuide .guide-foot{border-top:1px solid #ead3ac22}
+#fieldGuide .guide-head span{letter-spacing:.13em;color:#e3c18d;font-size:.72rem;text-transform:uppercase}
+#fieldGuide .guide-head #guideStep{color:#f9e8ca;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#fieldGuide #guideBody{min-height:0;overflow:auto;overscroll-behavior:contain;padding:7px clamp(12px,3vw,22px) 15px}
+#fieldGuide #guideTitle{margin:.5rem 0 .65rem;font-size:clamp(1.42rem,5.3vw,2.1rem);text-align:left;color:#fff4de;letter-spacing:-.02em}
+#fieldGuide #guideArt{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;aspect-ratio:720/335;border:1px solid #ead3ac2a;border-radius:13px;background:radial-gradient(ellipse at 52% 43%,#40324b,#1b1721 80%);box-shadow:inset 0 0 24px #100b1966}
+#fieldGuide #guideArt>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+#fieldGuide #guideArt[data-slide=mission]{aspect-ratio:2/1}
+#fieldGuide .lore-frame{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+#fieldGuide .lore-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 63%;transform:scale(1.03);animation:guide-manor 14s ease-in-out infinite alternate}
+#fieldGuide .lore-mist{position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 27% at 73% 80%,#ca9abe58,transparent 71%),radial-gradient(65% 24% at 21% 56%,#ad9cb64a,transparent 67%);mix-blend-mode:screen;animation:guide-mist 10s ease-in-out infinite alternate}
+#fieldGuide .lore-branches{position:absolute;inset:0;width:100%;height:100%;opacity:.8;transform:scale(1.06);animation:guide-branches 10s ease-in-out infinite alternate}
+@keyframes guide-manor{to{transform:translate3d(-1.3%,.6%,0) scale(1.08)}}
+@keyframes guide-mist{from{transform:translateX(-11%);opacity:.38}to{transform:translateX(10%);opacity:.82}}
+@keyframes guide-branches{to{transform:translate3d(1.8%,-1.5%,0) scale(1.09)}}
+#fieldGuide .guide-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fieldGuide .guide-card{box-sizing:border-box;position:absolute;z-index:2;left:8%;bottom:11%;width:clamp(66px,17%,95px);padding:4px 3px 1px;border-radius:7px;transform:rotate(-8deg);border:1px solid #e1ba7d;background:linear-gradient(150deg,#544234,#221b2a);box-shadow:0 6px 12px #100a19e6;text-align:center}
+#fieldGuide .guide-card[data-card=I]{left:12%;border-color:#9dd9bd;background:linear-gradient(150deg,#324941,#211d30)}
+#fieldGuide .guide-card span{display:block;color:#ffedc5;font-size:clamp(8px,2.2vw,12px);font-weight:750}
+#fieldGuide .guide-card svg{display:block;width:70%;margin:auto}
+#fieldGuide .guide-exit{position:absolute;left:59%;top:4%;transform:translateX(-50%);white-space:nowrap;padding:.2em .52em;color:#f1fff5;background:#14433b;border:1px solid #9ff8d8;border-radius:4px;font-size:clamp(.65rem,2.6vw,.95rem);font-weight:850;box-shadow:0 0 10px #62d5b662}
+#fieldGuide #guideCopy{font-size:clamp(.94rem,3.8vw,1.08rem);line-height:1.42;margin:.68rem 0 0;color:#faecda}
+#fieldGuide #guideCopy b{color:#fff5be}
+#fieldGuide #guideNote{font-size:.84rem;line-height:1.4;margin:.43rem 0 0;color:#dec8b3}
+#fieldGuide #guideDots{display:flex;gap:4px;justify-content:stretch;margin:.46rem 0 .2rem}
+#fieldGuide #guideDots span{height:3px;flex:1;background:#6c506465;border-radius:2px}
+#fieldGuide #guideDots span[data-read]{background:#e2ad76}
+#fieldGuide #guideClose,#fieldGuide #guidePrev,#fieldGuide #guideNext{font-size:.88rem;min-height:44px;padding:.42rem .76rem;box-sizing:border-box}
+#fieldGuide #guidePrev:disabled{opacity:.34}
+#fieldGuide #guideNext{min-width:100px}
+@media(max-width:500px){#fieldGuide #guideArt[data-slide=mission]{aspect-ratio:1.68}}
+@media(prefers-reduced-motion:reduce){#fieldGuide .lore-frame img,#fieldGuide .lore-mist,#fieldGuide .lore-branches{animation:none}}
