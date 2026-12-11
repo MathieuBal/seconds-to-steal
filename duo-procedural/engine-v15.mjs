@@ -211,17 +211,17 @@ const CREW_DIRECTIONS={2:['NE','SW'],3:['NE','S','W'],4:['N','E','S','W']};
 const DIR_NAMES={N:'Nord',E:'Est',S:'Sud',W:'Ouest'};
 for(const d of Object.keys(DIR))TYPES['CAP_'+d]={actions:[d],name:'Cap '+DIR_NAMES[d].toLowerCase()};
 for(const d of ['NE','SW','N','E','S','W'])for(const [type,suffix] of [['RUN','2'],['VAULT','J']])TYPES[type+'_'+d]={name:TYPES[type].name,cooldown:TYPES[type].cooldown,actions:[...d].map(a=>a+suffix)};
-function crewProfile(count,index,ruleset){
+function crewProfile(count,index,ruleset,balanced=false){
  if(!hasCrew(ruleset)||!CREW_DIRECTIONS[count]||!Number.isInteger(index)||index<0||index>=count)throw Error('Équipage invalide');
  const dirs=CREW_DIRECTIONS[count][index],specials=[];
  if(index===0){specials.push('RUN_'+dirs);if(hasMirrors(ruleset))specials.push('REFLECT');}
  if(index===1)specials.push('VAULT_'+dirs);
- if(index===Math.min(2,count-1))specials.push('PICK');
+ if(index===(balanced&&count===2?0:Math.min(2,count-1)))specials.push('PICK');
  if(index===count-1)specials.push('RESERVE');
  return {dirs:[...dirs],name:[...dirs].map(d=>DIR_NAMES[d]).join(' / '),specials};
 }
-function makeCrewDeck(seed,ruleset,count,index){
- const profile=crewProfile(count,index,ruleset),dirs=profile.dirs,primary=dirs.length===2?dirs.join(''):'CAP_'+dirs[0];
+function makeCrewDeck(seed,ruleset,count,index,balanced=false){
+ const profile=crewProfile(count,index,ruleset,balanced),dirs=profile.dirs,primary=dirs.length===2?dirs.join(''):'CAP_'+dirs[0];
  const movement=dirs.length===2?[primary,'CAP_'+dirs[0],'CAP_'+dirs[1]]:[primary];
  const hand=[primary,primary,movement.at(-1),'I',profile.specials[0]||'I'];
  const composition={I:6};for(const t of profile.specials)composition[t]=2;
