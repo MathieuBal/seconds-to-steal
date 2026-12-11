@@ -86,3 +86,27 @@ header{left:18px;top:calc(12px + var(--safe-t));display:flex;align-items:center;
 @media(max-width:640px){#map{top:calc(165px + var(--safe-t))}#netGame{top:calc(255px + var(--safe-t))}}
 @media(max-height:540px) and (orientation:landscape){#team{left:50%;bottom:calc(var(--hand-top) + 65px);transform:translateX(-50%)}#map{top:calc(150px + var(--safe-t))}#netGame{top:calc(234px + var(--safe-t))}}
 @media(max-width:360px){#hand .card small{font-size:9px}#hand .card .cardHint{font-size:7.5px}#tools button{padding:3px 5px}}
+
+/* Duo onboarding: explicit game actions and responsive field guide. */
+#dragHelp{font-size:.85rem;line-height:1.26;max-width:70ch;text-wrap:pretty}
+#lobbySeats .seat{min-width:6.4rem;min-height:44px;width:auto;padding:.45rem .6rem;font-size:.81rem;white-space:nowrap;display:inline-grid;place-items:center}
+#lobbySeats .seat.is-ready{background:#1d443e;color:#b9ffdf;border-color:#86ddba}
+#lobby [aria-pressed=true]{background:#235247;border-color:#91e6be;color:#e3fff4}
+#lobby .primary:disabled{opacity:.52}
+#fieldGuide{box-sizing:border-box;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 1.5rem);overflow:auto;border:1px solid #927a5b;border-radius:16px;background:#1f1b1b;color:#fbeacb;padding:clamp(.85rem,4vw,1.35rem);box-shadow:0 12px 50px #000a}
+#fieldGuide::backdrop{background:#07080cdc}
+#fieldGuide header,#fieldGuide footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#fieldGuide header span{font-size:.86rem;color:#d7b580;font-weight:700;letter-spacing:.1em}
+#fieldGuide h2{margin:.65rem 0;font-size:clamp(1.45rem,6vw,2.1rem);line-height:1.15}
+#fieldGuide p{margin:.75rem 0 1rem;font-size:1rem;line-height:1.48}
+#guideArt svg{display:block;width:100%;height:auto}
+#fieldGuide button{min-width:44px;min-height:44px}
+#guideDots{display:flex;gap:.25rem;flex-wrap:wrap;margin:.6rem 0}
+#guideDots [aria-current=step]{background:#584335;border-color:#e7c786;color:#ffe9b6}
+.game-start-hint{border-left:3px solid #e8ba6e;padding-left:.6rem}
+#gameGuide{min-height:40px}
+@media(max-width:500px){
+ #dragHelp{font-size:.74rem;line-height:1.25}
+ #guideDots button{padding:.15rem .38rem}
+ #lobbySeats .seat{min-width:5.5rem}
+}
