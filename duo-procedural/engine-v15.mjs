@@ -243,4 +243,38 @@ function actionAllowed(plan,state,id,action,clock=null,now=0){const r=act(plan,s
 function remaining(c,now){return c.deadline===null?c.total:Math.max(0,Math.min(c.total,c.deadline-now));}
 function clockAction(c,now,flips=0,bonus=0){let n={...c,deadline:c.deadline??now+c.total};for(let i=0;i<flips;i++)n={...n,deadline:now+n.total-remaining(n,now),flips:n.flips+1};if(bonus>0)n={...n,deadline:now+Math.min(n.total,remaining(n,now)+bonus)};return n;}
 
-export {DIR,LEVELS,THEMES,key,edge,distance,generate,start,ready,walkable,act,TYPES,BASE,makeDeck,tickDeck,playCard,exchange,rescue,remaining,clockAction,actionAllowed,concordance,hasConcordance,hasDistributedExits,hasDependencies,hasMirrors,mirrorRouteOpen,hasCrew,crewProfile,makeCrewDeck};
+
+// Only existing cards move between piles; unexpired specials never return early.
+const HAND_EXCHANGE_MS=3000;
+function handOptions(plan,state,d,clock,now){
+ const found=new Map(),types=new Set([...d.hand,...d.draw,...d.discard,...d.cooling.filter(c=>c.until<=now).map(c=>c.type)]);
+ const actors=state.actors.filter(a=>!a.escaped);
+ const playable=type=>(TYPES[type]?.actions||[]).some(a=>{
+  if(!found.has(a))found.set(a,actors.some(v=>actionAllowed(plan,state,v.id,a,clock,now).ok));
+  return found.get(a);
+ });
+ const available=new Set([...types].filter(playable)),blocked=!d.hand.some(t=>available.has(t));
+ return {available,blocked,cost:blocked?2000:4000,possible:d.hand.length>0&&available.size>0};
+}
+function redrawHand(d,options,now){
+ if(!options.possible)return d;
+ const n=copyDeck(d);
+ // Draw from the rest of the deck before returning the discarded hand to circulation.
+ const spent=n.hand;n.hand=[];replenish(n,now);n.discard.push(...spent);
+ // With a nearly empty pile, fill the remaining slots without duplicating cards.
+ if(n.hand.length<5)replenish(n,now);
+ // Prevent consecutive dead hands whenever a playable card exists in these piles.
+ if(!n.hand.some(t=>options.available.has(t))){
+  for(const pile of [n.draw,n.discard]){
+   const j=pile.findIndex(t=>options.available.has(t));if(j<0)continue;
+   const candidate=pile.splice(j,1)[0],replaced=n.hand.pop();
+   if(replaced!==undefined)n.discard.push(replaced);
+   n.hand.push(candidate);break;
+  }
+ }
+ if(n.hand.length===d.hand.length&&n.hand.every((t,i)=>t===d.hand[i]))return d;
+ n.redraws=(d.redraws??0)+1;
+ return n;
+}
+
+export {HAND_EXCHANGE_MS,handOptions,redrawHand,DIR,LEVELS,THEMES,key,edge,distance,generate,start,ready,walkable,act,TYPES,BASE,makeDeck,tickDeck,playCard,exchange,rescue,remaining,clockAction,actionAllowed,concordance,hasConcordance,hasDistributedExits,hasDependencies,hasMirrors,mirrorRouteOpen,hasCrew,crewProfile,makeCrewDeck};
