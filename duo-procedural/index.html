@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="sts-release" content="202612131620"><meta name="theme-color" content="#17151e"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Seconds to Steal · Les Autels Jumeaux</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="sts-release" content="202612131640"><meta name="theme-color" content="#17151e"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Seconds to Steal · Les Autels Jumeaux</title><style>
 *{box-sizing:border-box}html,body{margin:0;background:#181923;color:#f0e1c9;font:13px system-ui,sans-serif;overflow:hidden}#stage{position:fixed;inset:0;touch-action:none}canvas{display:block}button,select,input{font:inherit;color:#f0e1c9;background:#302c39;border:1px solid #746044;border-radius:6px;padding:7px 9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{border-color:#e1bf80;background:#514331}button:focus-visible,select:focus-visible{outline:2px solid #46d8ca}header{position:fixed;left:18px;top:14px;pointer-events:none}header small{font-size:10px;letter-spacing:.16em;color:#c6a97a}h1{font:26px Georgia,serif;margin:4px 0}#hud{position:fixed;right:16px;top:15px;width:132px;text-align:center;background:#25232ce8;border:1px solid #65523b;border-radius:9px;padding:7px;pointer-events:none}#glassview{height:82px;width:86px;margin:auto}#time{font-size:22px;font-variant-numeric:tabular-nums}#hud.urgent{border-color:#e36c63;color:#ffa29b}#stats{font-size:10px;line-height:1.5;color:#ccbfa9}#mission{position:fixed;top:82px;left:18px;max-width:220px;color:#e0cbb1;pointer-events:none;font-size:12px}#notice{position:fixed;top:130px;left:50%;transform:translateX(-50%);max-width:70vw;text-align:center;background:#25232ce8;border-radius:6px;padding:6px 10px;pointer-events:none}#notice:empty{display:none}#team{position:fixed;left:18px;bottom:210px;display:flex;gap:5px;flex-wrap:wrap}#team button{min-width:42px;border-bottom:3px solid var(--actor);padding:7px}#team button.selected{background:#514331;border-color:#e3bf80}#hand{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:stretch;max-width:98vw} .card{width:96px;min-height:100px;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(155deg,#53464b,#292936);border:1px solid #b99a59;border-radius:8px;padding:6px 4px;box-shadow:0 5px 16px #0008}.card.special{background:linear-gradient(155deg,#64517c,#292936);border-color:#aa90dc}.card.selected{outline:2px solid #46d8ca}.card small{font:12px Georgia,serif;text-align:center;color:#e9d4ab}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.actions button{padding:4px 6px;min-width:30px;font-size:18px;line-height:1.1;touch-action:manipulation}.card.used{animation:draw .22s ease-out}@keyframes draw{from{transform:translateY(13px);opacity:.4}to{transform:none;opacity:1}}#deckbar{position:fixed;bottom:171px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#25232ceb;padding:4px 7px;border-radius:7px;font-size:11px;white-space:nowrap}#deckbar button{padding:4px 7px;font-size:11px}#exchangeOptions{position:fixed;bottom:201px;left:50%;transform:translateX(-50%);padding:8px;background:#25232c;border:1px solid #b99a59;border-radius:7px;z-index:5;white-space:nowrap}#exchangeOptions[hidden]{display:none}#exchangeOptions button{margin:2px}#tools{position:fixed;bottom:11px;left:50%;transform:translateX(-50%);display:flex;gap:5px;max-width:98vw;flex-wrap:wrap;justify-content:center}#tools button{font-size:11px}#map{position:fixed;right:16px;top:210px;width:112px;height:112px;background:#25232cce;border:1px solid #65523b;border-radius:6px;pointer-events:none}#map svg{width:100%;height:100%}#overlay{position:fixed;inset:0;background:#13121bdc;display:grid;place-items:center;z-index:10;padding:15px}#overlay[hidden]{display:none}#overlay article{max-width:430px;width:100%;background:#292632;border:1px solid #b99a59;border-radius:12px;padding:24px}#overlay h2{font:30px Georgia,serif;margin:4px 0 14px}#overlay label{display:grid;gap:5px;margin:12px 0}#overlay p{line-height:1.5;color:#cdbda9}#overlay button{width:100%;margin-top:8px}#overlay a{color:#c9b184}#error{position:fixed;top:45%;left:10%;right:10%;background:#522f39;padding:15px;z-index:30;display:none}#stage.drag{outline:2px solid #46d8ca;outline-offset:-2px}@media(max-width:640px){header{left:9px;top:9px}h1{font-size:20px}#hud{right:8px;top:9px;width:88px;padding:4px}#glassview{width:66px;height:64px}#time{font-size:18px}#stats{font-size:9px}#mission{left:9px;top:58px;max-width:160px;font-size:10px}#notice{top:117px;max-width:64vw;font-size:11px}#map{right:8px;top:173px;width:76px;height:76px}#team{left:8px;bottom:218px}#hand{bottom:63px;gap:3px}.card{width:min(18.8vw,80px);min-height:94px;padding:5px 2px}.card small{font-size:10px}.actions{gap:2px}.actions button{padding:4px 5px;min-width:23px;font-size:15px}#deckbar{bottom:164px;font-size:9px;gap:4px}#deckbar button{font-size:10px;padding:4px}#exchangeOptions{bottom:195px}#tools{width:96vw;gap:4px}#tools button{padding:6px;font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 #hand .card{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}#hand .card.grabbed{opacity:.32}#hand .card.busy{cursor:default}.actions button{touch-action:none}.actions button:disabled{pointer-events:none}#dragHelp{position:fixed;bottom:201px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#c5b292;font-size:10px;pointer-events:none;background:#25232cbb;padding:3px 8px;border-radius:5px}#team{bottom:232px}#aim{position:fixed;inset:0;pointer-events:none;z-index:4}#aim svg{width:100%;height:100%;overflow:visible}.dragGhost{position:fixed;z-index:8;pointer-events:none;transform:translate(-50%,-55%) rotate(-5deg);background:linear-gradient(155deg,#655245,#2a2935);border:2px solid #e6c789;border-radius:8px;width:82px;height:96px;display:grid;align-content:center;text-align:center;gap:7px;color:#f5dfb4;box-shadow:0 10px 25px #0009;font:12px Georgia,serif}.dragGhost b{font:24px system-ui}.dragGhost.bad{border-color:#e36c63;color:#f2a19a}.dragGhost.good{border-color:#46d8ca}.dragGhost.special{background:linear-gradient(155deg,#64517c,#292936)}#stage canvas{cursor:pointer}#stage.drag canvas{cursor:grabbing}@media(max-width:640px){#team{bottom:229px}#dragHelp{bottom:192px;font-size:9px}.dragGhost{width:65px;height:78px}.dragGhost b{font-size:21px}} 
@@ -110,6 +110,7 @@ import {chestTrim,doorTrim,altarTrim} from './hero-props.mjs?v=202612131535';
 import {FIGURES,makeCostumeRig,makeWardrobe} from './crew-art.mjs?v=202612131555';
 import {sampleIdle} from './crew-idle.mjs?v=202612131555';
 import {actionCues,actionBeat,CUE_DURATION} from './action-cues.mjs?v=202612131600';
+import {roomLightPixels} from './manor-light.mjs?v=202612131640';
 import {wallArchitecture,portalArchitecture} from './architecture-v12.mjs?v=202612131610';
 import {roomWallSignatures,paintSignature} from './room-signatures.mjs?v=202612131610';
 import {CUES,localMechanisms,runeLetter} from './mechanism-ui.mjs?v=202612131620';
@@ -411,6 +412,19 @@ function groundPools(entries,kind,color,parent,height){
  entries.forEach(([x,z,w,h],i)=>{d.position.set(x,height,z);d.scale.set(w,1,h);d.updateMatrix();mesh.setMatrixAt(i,d.matrix);});
  mesh.instanceMatrix.needsUpdate=true;mesh.renderOrder=kind==='light'?2:1;parent.add(mesh);
 }
+function paintRoomLight(theme,tiles,windows,flames,parent){
+ const size=96,texture=new THREE.DataTexture(roomLightPixels(theme,tiles,windows,flames,size),size,size,THREE.RGBAFormat);
+ texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
+ const points=[],uv=[];
+ for(const [x,,z] of tiles)for(const [dx,dz] of [[-.5,-.5],[-.5,.5],[.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]){
+  points.push(x+dx,.076,z+dz);uv.push((x+dx+.5)/5,(z+dz+.5)/5);
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const surface=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
+ surface.renderOrder=2;surface.raycast=()=>{};parent.add(surface);
+}
 const rugMaterials=new Map();
 function fittedRug(theme,cells,parent){
  if(!cells.length)return;
@@ -448,7 +462,7 @@ function glyphMaterial(text,color,bg=null){
 }
 function floorGlyph(kind,color,x,y,z,parent,size=.55){
  const mark=new THREE.Mesh(cachedGeo('cue-floor-glyph',()=>new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2)),glyphMaterial(kind,color));
- mark.position.set(x,y,z);mark.scale.set(size,1,size);mark.raycast=()=>{};parent.add(mark);return mark;
+ mark.position.set(x,y,z);mark.scale.set(size,1,size);mark.raycast=()=>{};mark.renderOrder=3;parent.add(mark);return mark;
 }
 function buildRoom(id,now){if(roomViews.has(id))return;const room=plan.rooms[id],g=new THREE.Group();g.position.set(room.x*5,0,room.z*5);scene.add(g);const decoration=decor(plan,room),architecture=wallArchitecture(plan,room),style=decoration.style,{floor,rug}=style;
 const signature=roomWallSignatures(plan,room,architecture.slots);
@@ -471,12 +485,8 @@ else{
  // The furniture and lighting are purely scenic and never add or occupy movement cells.
  const feet=plan.objects.filter(o=>o.room===id&&['furniture','chest','artifact'].includes(o.type)).map(o=>[o.x-room.x*5,o.z-room.z*5,.96,.96]);
  groundPools(feet,'shade','#33202a',g,.073);
- const poolCells=new Map();
- for(const f of effectSpec.flames){
-  const x=Math.min(4,Math.max(0,Math.round(f.x))),z=Math.min(4,Math.max(0,Math.round(f.z)));
-  if(hasCell(x,z)&&!poolCells.has(x+','+z))poolCells.set(x+','+z,[x,z,.97,.97]);
- }
- groundPools([...poolCells.values()].slice(0,6),'light',effectSpec.mood.glow,g,.074);
+ const windows=architecture.slots.filter(({dx,i,kind})=>!signature.slots.has(dx+':'+i)&&(kind===0||room.theme==='observatory'&&kind===1)&&!plan.rooms.some(r=>r.x===room.x+dx&&r.z===room.z+(dx?0:-1)));
+ paintRoomLight(room.theme,tiles,windows,effectSpec.flames,g);
  for(const [x,,z] of tiles)for(const [dx,dz] of Object.values(E.DIR)){
  const nx=x+dx,nz=z+dz;if(nx<0||nx>4||nz<0||nz>4||hasCell(nx,nz))continue;
  box(dx?.12:1,.38,dx?1:.12,style.wall,x+dx*.49,.19,z+dz*.49,g);
@@ -485,7 +495,7 @@ else{
 for(const [dx,dz] of Object.values(E.DIR)){const neighbor=plan.rooms.find(r=>r.x===room.x+dx&&r.z===room.z+dz),link=neighbor&&plan.links.find(l=>l.id===E.edge(room.id,neighbor.id));for(let i=0;i<5;i++){const x=dx?2+dx*2.51:i,z=dz?2+dz*2.51:i;const w=dx ? .13 : 1,d=dx?1:.13;
 if(!hasCell(dx?2+dx*2:i,dz?2+dz*2:i))continue;
 if(link&&i===2){box(dx ? .23 : .7,.06,dx ? .7 : .23,style.trim,x,.075,z,g);buildArch(link,room,x,z,dx,g);if((link.locked||link.secret)&&!doorViews.has(link.id)){const door=new THREE.Group();door.position.set(x,.05,z);g.add(door);door.rotation.y=dx?Math.PI/2:0;const panel=new THREE.Group();door.add(panel);panel.position.x=-.42;box(.84,1.15,link.secret?.3:.12,link.secret?'#443749':mat(style.wood,'wood'),.42,.58,0,panel,true);if(link.secret){for(const y of [.22,.57,.92]){box(.84,.06,.34,wood,.42,y,0,panel);for(let j=0;j<5;j++)box(.11,.23,.25,['#6e4656','#3d6c70','#ac8d54'][j%3],.12+j*.14,y+.14,0,panel);}const seal=mesh(new THREE.OctahedronGeometry(.085),glow('#b690e8'),.42,.57,.19,panel);seal.rotation.z=.25;}else{renderDecor(doorTrim(style),panel);}if(link.seals&&!link.secret){for(const [j,k] of link.seals.entries()){const n=Number(k.split(':')[1]);for(const face of [-1,1]){const badge=mesh(new THREE.OctahedronGeometry(.115),glow(sealColors[k]),.42,.55+j*.26,face*.11,panel);badge.rotation.z=Math.PI/4;for(let i=0;i<n;i++)box(.045,.045,.03,'#e8e0c7',.42+(i-(n-1)/2)*.075,.36+j*.26,face*.13,panel);}}}doorViews.set(link.id,{panel,door,secret:!!link.secret});}continue;}
-const tall=(!link&&(dx<0||dz<0))?1.35:.23;box(w,tall,d,style.wall,x,tall/2,z,g);box(w+.045,.07,d+.045,style.trim,x,tall,z,g);
+const tall=(!link&&(dx<0||dz<0))?1.35:.23;box(w,tall,d,tall>1?mat(style.wall,'stone'):style.wall,x,tall/2,z,g);box(w+.045,.07,d+.045,style.trim,x,tall,z,g);
 if(tall>1){box(w+.025,.32,d+.025,style.wood,x,.18,z,g);box(w+.035,.055,d+.035,style.trim,x,.36,z,g);box(w+.03,.045,d+.03,style.light,x,1.20,z,g);box(w+.055,.085,d+.055,style.edge||style.light,x,1.33,z,g);}
 
 }}
