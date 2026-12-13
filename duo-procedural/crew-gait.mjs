@@ -22,6 +22,11 @@ export function sampleGait(id,progress,style='walk',still=false,out={}){
  const left=foot(phase,0,first),right=foot(phase,1,second);
  const rhythm=Math.cos(phase*2*Math.PI),pulse=Math.sin(u*Math.PI);
  const moving=style==='sprint'?1.16:1;
+ // These poses change the outline at the normal board zoom; foot cycles alone are too small.
+ const beat=Math.sin(phase*2*Math.PI),pace=style==='sprint'?1.15:1;
+ const crouch=style==='walk'?1:.72;
+ out.headTilt=0;out.headTurn=0;out.armLZ=0;out.armRZ=0;out.depth=0;out.drop=0;
+
  if(style==='vault'){
   // Push off, tuck the trailing boot, stretch towards the landing.
   out.lift=pulse**1.25*1.55*envelope;out.pitch=.37*pulse*envelope;out.roll=-.06*pulse*envelope;
@@ -40,5 +45,28 @@ export function sampleGait(id,progress,style='walk',still=false,out={}){
   out.clothRoll=.11*Math.sin(phase*2*Math.PI-.65)*cloth*envelope;
  }
  out.bob=(style==='vault'?0:.05*Math.abs(rhythm)*weight)*envelope;
+ if(style==='vault')return out;
+ if(id===0){ // Scout: shoulder forward, palm out ahead of the body.
+  out.pitch+=(.26+.047*rhythm)*pace*envelope;out.depth=.10*envelope;
+  out.armL+=(-1.03+.20*beat)*envelope;out.armLZ=-.44*envelope;
+  out.armR+=.23*envelope;out.headTilt=-.17*envelope;out.headTurn=.41*envelope;
+  out.drop=-.055*envelope;
+ }else if(id===1){ // Fox: rocking shoulders and wide, forceful elbows.
+  out.pitch+=.17*envelope;out.roll+=.24*rhythm*envelope;
+  out.bob+=.09*Math.max(0,beat)*envelope;
+  out.armLZ=-.60*envelope;out.armRZ=.60*envelope;
+  out.armL-=.35*beat*envelope;out.armR+=.35*beat*envelope;
+  out.headTurn=.23*rhythm*envelope;
+ }else if(id===2){ // Shadow: low silhouette, arms tucked, trailing cape.
+  out.drop=-.23*crouch*envelope;out.depth=.12*envelope;
+  out.bob*=.32;out.pitch+=(.48+.045*rhythm)*envelope;out.roll*=.48;
+  out.armL=(-.89-.16*beat)*envelope;out.armR=(-.62+.14*beat)*envelope;
+  out.armLZ=.33*envelope;out.armRZ=-.37*envelope;
+  out.cloth-=.35*envelope;out.clothRoll+=.09*beat*envelope;
+ }else{ // Crow: upright, elbow out as he steadies his brim.
+  out.pitch-=.17*envelope;out.bob+=.038*envelope;out.headTilt=.14*envelope;
+  out.armR=(-2.17+.19*beat)*envelope;out.armRZ=-.46*envelope;out.armL-=.27*envelope;
+  out.clothRoll+=.22*beat*envelope;
+ }
  return out;
 }
