@@ -24,11 +24,16 @@ function decor(plan,room){
    emit(kind,color,ox+xx,y+.05,oz+zz,w,h,d,rx,ry+turn,rz,shadow,'furniture',o.id);
   };
   const B=(c,x,y,z,w,h,d,sh=false)=>add('box',c,x,y,z,w,h,d,0,0,0,sh);
+  const surface=(c,x,y,z,w,h,d,texture)=>{B(c,x,y,z,w,h,d);pieces.at(-1).texture=texture;};
   const C=(c,x,y,z,w,h,d,sh=false)=>add('cyl',c,x,y,z,w,h,d,0,0,0,sh);
   const S=(c,x,y,z,w,h=w,d=w)=>add('sphere',c,x,y,z,w,h,d);
   const T=(c,x,y,z,w,h=w,d=w,rx=0,ry=0,rz=0)=>add('torus',c,x,y,z,w,h,d,rx,ry,rz);
-  const table=(top=.64)=>{for(const x of [-.29,.29])for(const z of [-.25,.25])B(wood,x,top*.46,z,.095,top*.86,.095,true);B(wood,0,top-.08,0,.67,.12,.57);B(light,0,top,0,.83,.10,.76,true);};
-  const book=(x,y,z,c=books[0],w=.26)=>{B(c,x,y,z,w,.065,.21);B(paper,x,y+.012,z+.013,w*.87,.039,.20);};
+  const table=(top=.64)=>{for(const x of [-.29,.29])for(const z of [-.25,.25])B(wood,x,top*.46,z,.095,top*.86,.095,true);B(wood,0,top-.08,0,.67,.12,.57);B(light,0,top,0,.83,.10,.76,true);
+   surface(wood,0,top+.052,0,.72,.012,.65,'wood');
+   for(const x of [-.365,.365])B(brass,x,top+.057,0,.018,.012,.63);
+   for(const z of [-.325,.325])B(brass,0,top+.057,z,.75,.012,.018);
+  };
+  const book=(x,y,z,c=books[0],w=.26)=>{B(c,x,y,z,w,.065,.21);B(paper,x,y+.012,z+.013,w*.87,.039,.20);B(brass,x-w*.31,y+.035,z,.014,.006,.173);};
   const candle=(x,y,z)=>{C(brass,x,y+.025,z,.15,.05,.15);C('#eddbad',x,y+.115,z,.08,.15,.08);add('cone','#f7c47b',x,y+.23,z,.075,.13,.075);};
   const bottle=(x,y,z,c)=>{S(c,x,y+.10,z,.18,.21,.18);C(c,x,y+.22,z,.065,.12,.065);C('#b9946b',x,y+.29,z,.085,.045,.085);};
   let name='';
@@ -41,9 +46,9 @@ function decor(plan,room){
    else if(variant===1){name='Chaudron';for(const x of [-.24,.24])for(const z of [-.24,.24])C(ink,x,.13,z,.10,.26,.10,true);S('#3e5151',0,.38,0,.77,.64,.77);C(brass,0,.65,0,.76,.075,.76);C('#689a82',0,.69,0,.65,.035,.65);for(const x of [-.22,.03,.21])S('#a5c88d',x,.74,.03,.075);B(wood,.15,.82,-.08,.055,.37,.055);C(brass,0,.10,0,.42,.09,.42);}
    else{name='Armoire aux composants';B(wood,0,.49,0,.83,.98,.64,true);B(light,0,.98,0,.88,.08,.70);for(const y of [.19,.59]){B(light,0,y,.06,.72,.05,.60);for(let k=0;k<3;k++)bottle(-.24+k*.24,y+.03,.16,['#b78bd0','#81b6a4','#d2b56b'][k]);}}
   }else if(room.theme==='bedroom'){
-   if(variant===0){name='Lit à baldaquin';B(wood,0,.17,0,.83,.24,.87,true);B('#e3c9ab',0,.33,0,.76,.13,.82);B(style.rug,0,.43,.12,.78,.12,.53);for(const x of [-.19,.19])B('#f1e0c5',x,.43,-.25,.31,.14,.23);B(light,0,.49,-.40,.83,.62,.08);for(const x of [-.38,.38])for(const z of [-.40,.40])C(wood,x,.65,z,.065,1.2,.065);B(style.rug,0,1.23,0,.86,.065,.86);B(brass,0,1.26,.40,.86,.035,.04);}
+   if(variant===0){name='Lit à baldaquin';B(wood,0,.17,0,.83,.24,.87,true);B('#e3c9ab',0,.33,0,.76,.13,.82);surface(style.rug,0,.43,.12,.78,.12,.53,'textile');B(brass,0,.492,.28,.74,.012,.035);for(const x of [-.19,.19])B('#f1e0c5',x,.43,-.25,.31,.14,.23);B(light,0,.49,-.40,.83,.62,.08);for(const x of [-.38,.38])for(const z of [-.40,.40])C(wood,x,.65,z,.065,1.2,.065);surface(style.rug,0,1.23,0,.86,.065,.86,'textile');B(brass,0,1.26,.40,.86,.035,.04);}
    else if(variant===1){name='Commode et miroir';B(wood,0,.37,0,.80,.68,.67,true);for(const y of [.16,.38,.60]){B(light,0,y,.35,.70,.17,.05);for(const x of [-.14,.14])S(brass,x,y,.39,.06);}B(light,0,.74,0,.86,.09,.73);B(brass,0,1.02,-.26,.53,.47,.075);B('#b4b7bc',0,1.02,-.213,.44,.38,.025);bottle(.26,.79,.13,'#ae7793');}
-   else{name='Coffre à linge et coussins';B(wood,0,.26,0,.82,.48,.73,true);B(light,0,.51,0,.86,.10,.77);for(const x of [-.29,.29])B(brass,x,.30,.38,.055,.49,.035);B(style.rug,-.15,.62,-.08,.38,.13,.40);B('#c7a77e',.17,.63,.10,.32,.13,.32);}
+   else{name='Coffre à linge et coussins';B(wood,0,.26,0,.82,.48,.73,true);B(light,0,.51,0,.86,.10,.77);for(const x of [-.29,.29])B(brass,x,.30,.38,.055,.49,.035);surface(style.rug,-.15,.62,-.08,.38,.13,.40,'textile');B('#c7a77e',.17,.63,.10,.32,.13,.32);}
   }else if(room.theme==='vault'){
    if(variant===0){name='Coffre-fort';B('#444451',0,.44,0,.81,.82,.77,true);B(brass,0,.44,.40,.65,.67,.065);B('#655d6d',0,.44,.441,.56,.57,.025);T(brass,0,.44,.46,.32);B(brass,0,.44,.466,.22,.045,.025);B(brass,0,.44,.466,.045,.22,.025);for(const x of [-.31,.31])for(const y of [.15,.73])S('#d8c091',x,y,.425,.065);}
    else if(variant===1){name='Rayonnage aux lingots';B(wood,0,.43,0,.82,.80,.65,true);for(const y of [.15,.48,.84])B(light,0,y,.05,.76,.055,.64);for(const y of [.22,.55])for(let k=0;k<3;k++){B('#bfa063',-.23+k*.23,y,.12,.18,.09,.26);B('#d5b879',-.23+k*.23,y+.055,.12,.14,.035,.22);}B(brass,0,.88,0,.87,.06,.72);}
