@@ -28,6 +28,7 @@ function wallArchitecture(plan,room){
    // Repeating pilasters and lower wainscot; no ground-level obstruction.
    for(const u of [-.445,.445]){B(style.edge,u,.84,.075,.83,.075);B(style.metal,u,1.235,.105,.055,.09);}
    B(style.panel,0,.22,.72,.20,.052);
+   const from=pieces.length;
    if(kind===0||room.theme==='observatory'&&kind===1){
     // Opaque stylized stained-glass inset: a lancet window, individual colored panes.
     B(style.panel,0,.87,.57,.70,.062);
@@ -53,6 +54,8 @@ function wallArchitecture(plan,room){
     B(style.panel,0,.87,.26,.36,.06);B(style.metal,0,.85,.32,.045,.13,.065);
     for(const u of [-.105,.105]){B('#e6cf9d',u,.96,.06,.17,.07,.10);put('cone','#e7ae68',u,1.075,.10,.055,.10,.055);}
    }
+   // These pieces can be replaced without affecting columns or wall bases.
+   for(let j=from;j<pieces.length;j++)pieces[j].ornament=dx+':'+i;
   }
  }
  return {pieces,slots};
