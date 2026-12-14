@@ -1,0 +1,35 @@
+/* A dark exhibition backdrop, independent of the WebGL canvas and hit testing. */
+html.playing,html.playing body{background:#0d1420}
+html.playing #stage{
+ background:
+   radial-gradient(ellipse at 42% 42%,#4666784a 0,transparent 58%),
+   radial-gradient(ellipse at 66% 56%,#3a296c2c 0,transparent 56%),
+   radial-gradient(ellipse at 50% 45%,transparent 33%,#080b16a3 86%),
+   linear-gradient(154deg,#142132,#0b1020 61%,#1d1723);
+ isolation:isolate;
+}
+html.playing #stage::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background-image:
+  repeating-linear-gradient(31deg,transparent 0 42px,#88a7bf10 43px,transparent 44px 85px),
+  repeating-linear-gradient(-31deg,transparent 0 42px,#a6bad50b 43px,transparent 44px 85px);
+ mask-image:radial-gradient(ellipse at 50% 48%,#000 4%,transparent 74%);
+}
+html.playing #stage::after{
+ content:"";position:absolute;inset:9px;pointer-events:none;z-index:-1;
+ border:1px solid #ae996c35;box-shadow:inset 0 0 0 3px #8aa8bf0e;
+ border-radius:12px;
+}
+html.playing #hud,html.playing #map,html.playing #deckbar{
+ background:linear-gradient(160deg,#203247ef,#101923f1 76%);
+ border-color:#a78d65a6;
+ box-shadow:inset 0 0 0 2px #8cabbd15,0 3px 12px #06091157;
+}
+html.playing #mission{
+ color:#eee0c7;
+ text-shadow:0 1px 3px #0a1326,0 0 11px #101929;
+}
+html.playing #dragHelp{
+ background:#111c2cdb;
+ border-color:#99896976;
+}
