@@ -26,12 +26,25 @@ export function chestTrim(theme,runic=false){
    for(const y of [.11,.33])base.push(pin(edge,x,y,z+sign*.019,.052));
   }
   for(const z of [-.234,.234])B(deep,x,.036,z,.15,.07,.17);
-  L(iron,x,.122,.33,.108,.13,.745);
-  L(bronze,x,.186,.33,.078,.045,.749);
-  L(edge,x-.025,.210,.33,.013,.012,.71);
-  for(const z of [.078,.33,.582])lid.push(pin(edge,x,.217,z,.038));
+  // Curved hardwood staves and two continuous riveted bands follow the hinge.
+  for(const z of [-.278,0,.278]){
+   lid.push(pin(edge,x,.262-.101*(z/.278)**2,.33+z,.043));
+  }
  }
- for(const x of [-.145,0,.145])L(highlight,x,.179,.33,.118,.020,.651,'wood');
+ for(let i=-4;i<=4;i++){
+  const dz=.078*i,y=.21-1.10*dz*dz,rx=Math.atan(2.2*dz);
+  const stave=(c,x,dy,w,h,texture='')=>lid.push({...square(c,x,y+dy,.33+dz,w,h,.081/Math.cos(rx),texture),rx});
+  stave(i%2?wood:highlight,0,0,.821,.056,'wood');
+  for(const x of [-.266,.266]){
+   stave(iron,x,.023,.104,.04);stave(bronze,x,.039,.075,.025);
+   stave(edge,x-.028,.052,.013,.008);
+  }
+ }
+ for(const x of [-.39,.39])for(let i=-2;i<=2;i++){
+  const h=.208-.042*i*i;
+  L(wood,x,h/2,.33+.133*i,.036,h,.133,'wood');
+ }
+ L(bronze,0,.054,.691,.814,.044,.036);
  L(iron,0,.070,.696,.182,.172,.040);
  L(bronze,0,.070,.724,.139,.129,.034);
  L(edge,0,.082,.744,.077,.074,.009,'',Math.PI/4);
@@ -55,6 +68,10 @@ export function doorTrim(style){
    for(const x of [.239,.602])B(style.light,x,y,z*.125,.023,.163,.012);
   }
   for(const y of [.25,.88])B(bronze,.09,y,z*.13,.11,.105,.039);
+  for(const side of [-1,1]){
+   B(bronze,.42+side*.082,.565,z*.133,.029,.25,.020,'',side*.78);
+   B(bronze,.42+side*.082,.565,z*.134,.029,.25,.020,'',-side*.78);
+  }
   B(iron,.704,.553,z*.130,.151,.22,.036);
   B(bronze,.704,.553,z*.153,.118,.158,.019);
   parts.push(pin(edge,.704,.598,z*.190,.088));
@@ -76,4 +93,39 @@ export function altarTrim(theme){
   parts.push(pin(white,x*.278,.884,z*.278,.033));
  }
  return {pieces:parts};
+}
+
+// An eight-sided table cut. Alternating facets are painted in linear space
+// for a gold/amber flash even when the object is completely in shadow.
+export function jewelCut(T){
+ const points=[],colors=[],tint=new T.Color(),n=8;
+ const rings=[[-.23,.013,0],[-.045,.218,.5],[.007,.218,.5],[.134,.129,0],[.155,.10,0],[.155,0,0]];
+ function vertex(row,column,shade){
+  const [y,r,shift]=rings[row],a=(column+shift)*Math.PI*2/n;
+  points.push(r*Math.sin(a),y,r*Math.cos(a));tint.set(shade);colors.push(tint.r,tint.g,tint.b);
+ }
+ const bands=[['#ad4621','#ffd363'],['#ffb233','#ffeb86'],['#ff8627','#fff2ab'],['#ffe24b','#ffb941'],['#fffaaf','#ffe795']];
+ for(let j=0;j<bands.length;j++)for(let i=0;i<n;i++){
+  const [a,b]=bands[j];
+  vertex(j,i,a);vertex(j,i+1,a);vertex(j+1,i,a);
+  if(j===4)continue;
+  vertex(j,i+1,b);vertex(j+1,i+1,b);vertex(j+1,i,b);
+ }
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(points,3));
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+ return g;
+}
+
+export function dialTrim(squareDial){
+ const pieces=[];
+ for(const x of [-.35,.35])for(const z of [-.35,.35]){
+  pieces.push(square(bronze,x,.063,z,.092,.026,.092,'',0));
+  pieces.push(pin(edge,x,.083,z,.043));
+ }
+ if(!squareDial)for(let i=0;i<24;i++){
+  const a=i*Math.PI/12,m=i%3===0;
+  pieces.push({...square(m?edge:bronze,.371*Math.sin(a),.068,.371*Math.cos(a),.015,.014,m?.058:.033),ry:a});
+ }
+ return {pieces};
 }

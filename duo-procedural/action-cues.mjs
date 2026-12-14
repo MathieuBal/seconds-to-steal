@@ -43,6 +43,7 @@ export function actionBeat(kind,t,out={}){
  const u=sat(t),reach=smooth(u/.30)*(1-smooth((u-.56)/.44));
  out.reach=reach;
  out.open=smooth((u-.30)/.54);
+ if(kind==='chest')out.open+=.044*Math.sin(Math.PI*sat((u-.73)/.27))**2;
  out.travel=smooth((u-(kind==='artifact'?.32:.12))/(kind==='artifact'?.60:.80));
  out.ring=smooth((u-.06)/.94);
  out.air=Math.sin(Math.PI*out.travel);
@@ -60,15 +61,18 @@ export function actionBody(kind,t,out={}){
  const chest=kind==='chest',lever=kind==='secret';
  out.weight=reach;
  out.yaw=smooth(u/.30);
- out.drop=(chest?.105:lever?.052:.035)*reach;
+ const pull=smooth((u-.39)/.22)*release;
+ out.twist=(chest?-.08:-.21)*reach+.17*pull;
+ out.swing=.13*contact-.24*pull;
+ out.drop=(chest?.173:lever?.079:.046)*reach-.029*pull;
  out.shift=(chest?.052:.045)*reach;
- out.lean=(chest?.28:lever?.19:.14)*reach;
+ out.lean=(chest?.45:lever?.28:.21)*reach-.13*pull;
  out.roll=(chest?-.015:.040)*reach;
  out.head=(chest?.145:.065)*reach-.09*collect;
- out.right=-((chest?.64:lever?1.00:kind==='artifact'?1.16:.92)*reach+.18*contact)+.23*collect;
+ out.right=-((chest?1.05:lever?1.00:kind==='artifact'?1.16:.92)*reach+.18*contact+.25*pull)+.23*collect;
  out.left=-((chest?.38:kind==='artifact'?.64:.20)*reach)+.13*collect;
  out.elbowR=.31*reach+.28*contact+.29*collect;
  out.elbowL=.27*reach+.16*contact+.23*collect;
- out.cape=.065*reach;
+ out.cape=.097*reach+.085*pull;
  return out;
 }
