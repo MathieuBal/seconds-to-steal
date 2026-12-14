@@ -20,7 +20,7 @@ html.playing #stage::after{
  border:1px solid #ae996c35;box-shadow:inset 0 0 0 3px #8aa8bf0e;
  border-radius:12px;
 }
-html.playing #hud,html.playing #map,html.playing #deckbar{
+html.playing #map,html.playing #deckbar{
  background:linear-gradient(160deg,#203247ef,#101923f1 76%);
  border-color:#a78d65a6;
  box-shadow:inset 0 0 0 2px #8cabbd15,0 3px 12px #06091157;
