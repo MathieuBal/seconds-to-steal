@@ -5,7 +5,7 @@ const PALETTES={
 };
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 const halo=(x,z,r)=>Math.max(0,1-(x*x+z*z)/(r*r))**2;
-function roomLightPixels(theme,tiles,windows,flames,size=96){
+function roomLightPixels(theme,tiles,windows,flames,size=96,extra=false){
  const out=new Uint8Array(size*size*4),present=new Set(tiles.map(([x,,z])=>x+','+z));
  const cool=PALETTES[theme]||PALETTES.library;
  for(let row=0;row<size;row++)for(let col=0;col<size;col++){
@@ -26,10 +26,10 @@ function roomLightPixels(theme,tiles,windows,flames,size=96){
   for(const [dx,dz,d] of [[-1,0,x-u+.5],[1,0,u+.5-x],[0,-1,z-v+.5],[0,1,v+.5-z]]){
    if(!present.has((u+dx)+','+(v+dz)))edge=Math.max(edge,1-smooth(.015,.34,d));
   }
-  const weights=[warm*.30,moon*(theme==='observatory'?.39:.30),edge*.24],alpha=weights[0]+weights[1]+weights[2];
+  const weights=[warm*.34,moon*(theme==='observatory'?.40:.29),extra?0:edge*.39],alpha=weights[0]+weights[1]+weights[2];
   if(alpha<.005)continue;
-  for(let k=0;k<3;k++)out[i+k]=Math.round(([255,179,102][k]*weights[0]+cool[k]*weights[1]+[39,30,51][k]*weights[2])/alpha);
-  out[i+3]=Math.round(255*Math.min(.50,alpha));
+  for(let k=0;k<3;k++)out[i+k]=Math.round(([255,151,53][k]*weights[0]+cool[k]*weights[1]+[39,30,51][k]*weights[2])/alpha);
+  out[i+3]=Math.round(255*Math.min(.61,alpha));
  }
  return out;
 }

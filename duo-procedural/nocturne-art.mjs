@@ -1,6 +1,6 @@
 // Stage art only: no new objects, obstacles, rooms or visibility rules.
 export const SETS={
- library:{floor:'#9c7355',alt:'#896047',slab:'#3b3340',frieze:'#39616d',wall:'#555462',trim:'#bf9261',weave:'#663448',thread:'#daaf78',flooring:'oak'},
+ library:{floor:'#995939',alt:'#7e422d',slab:'#3b3340',frieze:'#39616d',wall:'#555462',trim:'#bf9261',weave:'#70243d',thread:'#daaf78',flooring:'oak'},
  alchemy:{floor:'#8ca6a2',alt:'#748d8e',slab:'#273e46',frieze:'#476869',wall:'#40565d',trim:'#bd9c6f',weave:'#284c49',thread:'#b7c58d',flooring:'ceramic'},
  bedroom:{floor:'#bfa18c',alt:'#a98779',slab:'#4a3348',frieze:'#714558',wall:'#6e4a60',trim:'#c79872',weave:'#754150',thread:'#f1ba8f',flooring:'limestone'},
  vault:{floor:'#888d9b',alt:'#737986',slab:'#2d3547',frieze:'#4e4e67',wall:'#4a4b60',trim:'#bc9b61',weave:'#2a303f',thread:'#bba477',flooring:'slate'},
@@ -15,9 +15,12 @@ export function floorPixels(kind,size=96){
   const noise=fract(Math.sin(x*12.9898+y*78.233)*43758.5453)-.5;
   let c=237;
   if(kind==='oak'){
-   const lane=Math.floor(u*6),q=(lane%2?1-u:u)+v*.69;
-   const seams=soft(fract(q*4)-.025,.045),join=soft(fract(u*6)-.035,.051);
-   c=235+[2,-9,4,-5,9,-3][lane]+10*Math.sin(q*181+Math.sin(v*18)*.85)-36*Math.max(seams,join)+15*noise;
+   // Bookmatched chevron parquet with a dark bevel and a thin waxed edge.
+   const lane=Math.floor(u*2),cross=fract(u*2),q=(lane?1-cross:cross)*.49+v;
+   const board=Math.floor(q*5),grain=q*190+Math.sin(u*19+board)*1.3;
+   const seam=Math.min(fract(q*5),1-fract(q*5),cross,1-cross);
+   c=215+[15,-20,23,-8,3][(board+lane*2)%5]+12*Math.sin(grain)+7*Math.cos(grain*3.1)
+     -85*soft(seam,.062)+34*soft(fract(q*5)-.085,.06)+18*noise;
   }else if(kind==='ceramic'){
    const oct=Math.abs(u-.5)+Math.abs(v-.5),inset=Math.max(Math.abs(u-.5),Math.abs(v-.5));
    c=234-27*soft(oct-.67,.025)-16*soft(inset-.443,.023)-38*(oct>.72)+8*Math.sin((u-v)*15)+noise*10;
