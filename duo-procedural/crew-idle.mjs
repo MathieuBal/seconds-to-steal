@@ -42,11 +42,11 @@ export function sampleIdle(id,elapsed,{still=false,amount=1}={},out={}){
   out.armR-=.44*take;out.armRZ-=.22*take;
   out.headY+=.74*take;out.headZ-=.19*take;
   out.bodyZ+=.16*take;out.bodyX+=.14*take;
-  out.capeZ-=.27*take;out.capeX-=.22*take;
- }else{ // A slow tip of the hat and a deliberate nod.
+  out.capeZ-=.08*take;out.capeX+=.055*take;
+ }else{ // A small hand motion and a deliberate nod.
   const raise=hold(beat,2.25,2.85,3.45,3.93)*amount,nod=hold(beat,2.85,3.11,3.25,3.58)*amount;
-  out.armR-=2.34*raise;out.armRZ-=.26*raise;
-  out.headX+=.42*nod;out.headZ-=.15*raise;out.bodyX+=.12*nod;out.capeX-=.15*nod;
+  out.armR-=.51*raise;out.armRZ-=.08*raise;
+  out.headX+=.23*nod;out.headZ-=.08*raise;out.bodyX+=.12*nod;out.capeX+=.06*nod;
  }
  return out;
 }

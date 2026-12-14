@@ -39,22 +39,28 @@ function clothPanel(THREE,width,length,curve,asym){
 export function makeCostumeRig(id, kit){
  const {THREE,mesh,cachedGeo,box,cyl,ball}=kit,f=FIGURES[id],c=CUTS[id];
  const root=new THREE.Group(),upper=new THREE.Group();root.add(upper);upper.position.y=c.hip;
- const legs=[],arms=[],cape=new THREE.Group();cape.position.set(0,c.neck-.106,.004);upper.add(cape);
+ const legs=[],legRig=[],arms=[],cape=new THREE.Group();cape.position.set(0,c.neck-.106,id===2||id===3?-.034:.004);upper.add(cape);
+ const ankleY=.069,thighLength=(c.hip-ankleY)*.548,shinLength=(c.hip-ankleY)*.528;
  for(const side of [-1,1]){
   const pivot=new THREE.Group();pivot.position.set(side*c.leg,c.hip,0);root.add(pivot);legs.push(pivot);
-  const pants=mesh(cachedGeo('crew:leg:'+id,()=>angularProfile(THREE,[[-c.hip+.08,c.boot*.80,.065,.015],[-c.hip*.53,c.boot*.76,.078,-.01],[-.045,c.boot*.98,.085,0],[.014,c.boot*.95,.082,0]])),id===2?'#3e364e':'#433640',0,0,0,pivot,true);
-  box(c.boot*1.86,.079,.226,iron,0,-c.hip+.049,.057,pivot,true);
-  const leather=ball(.098,id===3?'#594536':'#593e37',0,-c.hip+.089,.085,pivot);leather.scale.set(c.boot/.098,.42,1.19);
-  box(c.boot*1.72,.035,.18,id===1?'#ac7551':'#705448',0,-c.hip+.145,.023,pivot);
-  if(id===1||id===3)box(.045,.037,.025,brass,side*.018,-c.hip+.146,.114,pivot);
+  const knee=new THREE.Group();knee.position.y=-thighLength;pivot.add(knee);
+  const ankle=new THREE.Group();ankle.position.y=-shinLength;knee.add(ankle);
+  const pants=id===2?'#423751':'#483b46',boots=id===3?'#594536':'#593e37';
+  mesh(cachedGeo('crew:thigh:'+id,()=>angularProfile(THREE,[[-thighLength+.008,c.boot*.71,.064,0],[-thighLength*.43,c.boot*.87,.078,-.005],[.065,c.boot*.93,.084,0]])),pants,0,0,0,pivot);
+  const kneeCap=ball(.072,pants,0,0,0,knee);kneeCap.scale.set(c.boot/.095,.90,.94);
+  mesh(cachedGeo('crew:shin:'+id,()=>angularProfile(THREE,[[-shinLength+.018,c.boot*.61,.067,0],[-shinLength*.53,c.boot*.67,.073,-.005],[.007,c.boot*.76,.062,0]])),boots,0,0,0,knee);
+  box(c.boot*1.78,.045,.211,iron,0,-.045,.055,ankle,true);
+  const leather=ball(.098,boots,0,-.013,.070,ankle);leather.scale.set(c.boot/.098,.42,1.20);
+  box(c.boot*1.50,.027,.063,id===1?'#ac7551':'#705448',0,-.003,.105,ankle);
+  legRig.push({pivot,knee,ankle,thighLength,shinLength,ankleY,pose:{}});
  }
+
  mesh(cachedGeo('crew:torso:'+id,()=>angularProfile(THREE,c.body)),f.color,0,0,0,upper,true);
  // Uneven drape and a faceted hem deform as a unit with the existing cloth animation.
  const fabricWidth=c.shoulder*[.86,.74,1.52,1.21][id],fabricLength=[.51,.22,.93,.91][id],hem=[.09,.03,-.16,.11][id];
  mesh(cachedGeo('crew:cloth:'+id,()=>clothPanel(THREE,fabricWidth,fabricLength,.029,hem)),f.dark,0,0,0,cape);
  if(id===2||id===3){
-  // Lining and embroidery follow the cape sway rather than floating off its surface.
-  const inside=mesh(cachedGeo('crew:cloth-lining:'+id,()=>clothPanel(THREE,fabricWidth*.96,fabricLength*.97,.027,hem*.94)),id===2?'#74628c':'#784934',0,-.013,.018,cape);inside.castShadow=false;
+  // Single cloth surface: an almost coincident lining flickers when the cape turns.
   for(const side of [-1,1])for(let i=0;i<4;i++){const t=.55+i*.105,u=side*.82,fold=Math.cos((u+1)*3*Math.PI)*.029*t;
    ball(.018,id===2?'#b8aadb':'#d9b178',u*fabricWidth*(.69+.38*t),-fabricLength*t+hem*u*t*t,-.101-(1-u*u)*.068-t*.125+fold,cape).castShadow=false;
   }
@@ -126,7 +132,7 @@ export function makeCostumeRig(id, kit){
  }
  let token=null;
  if(id===1){const hand=arms[1],el=cyl(.047,.047,.015,'#ce8664',.041,-c.arm+.025,.095,hand,false,8);el.castShadow=false;el.visible=false;token={mesh:el,rest:el.position.clone(),up:new THREE.Vector3(),inverse:new THREE.Quaternion()};}
- return {root,upper,legs,arms,cape,head,token,badgeY:c.hip+c.neck+[.53,.50,.63,.61][id]};
+ return {root,upper,legs,legRig,arms,cape,head,token,badgeY:c.hip+c.neck+[.53,.50,.63,.61][id]};
 }
 
 // Full-size costume shapes read from front or back and travel with the existing rig.

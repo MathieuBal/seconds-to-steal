@@ -1,72 +1,74 @@
-// Cosmetic poses only. The game still owns positions, timing, and collision.
-const STEPS=[
- [.99, .90, .95, .96], // La Vigie: quick, controlled arm swings.
- [.89,1.18,1.12, .70], // Le Renard: heavier footfalls and shorter coat.
- [1.03,.72, .68,1.34], // L’Ombre: soft steps, longer cloth drag.
- [1.04,1.04, .84,1.18], // Le Corbeau: long stride and upright head.
-];
+// Foot positions are authored in travel space, not tied to waving leg rotations.
+// No gameplay state, collision, speed, or timing depends on this module.
 const sat=t=>Math.max(0,Math.min(1,t));
 const ease=t=>t*t*(3-2*t);
-function foot(phase,index,out){
- const p=(phase+index*.5)%1,stance=.61,swing=sat((p-stance)/(1-stance));
- // Over the planted portion the foot retracts linearly relative to the moving body.
- out.stride=p<stance?1-2*p/stance:-1+2*ease(swing);
- out.lift=Math.sin(Math.PI*swing);
+const arc=t=>16*t*t*(1-t)*(1-t);
+const eye=[-.015,.015,0,.005];
+const baseDrop=[.026,.028,.075,.027];
+const stepRate=[1.49,1.58,1.56,1.44];
+
+function foot(f,phase,cycle,amp,clearance){
+ const p=phase-Math.floor(phase),stance=.59;
+ // During stance the offset cancels travel from the moving rig, keeping the boot on the floor.
+ if(p<=stance){f.z=(stance*.5-p)*cycle*amp;f.y=0;f.pitch=0;return;}
+ const q=(p-stance)/(1-stance),q2=q*q,q3=q2*q,half=stance*.5*cycle;
+ // Hermite return matches the contact velocity at both ends.
+ f.z=((2*q3-3*q2+1)*-half+(-2*q3+3*q2)*half+(2*q3-3*q2+q)*-(1-stance)*cycle)*amp;
+ f.y=arc(q)*clearance*amp;
+ f.pitch=Math.sin(q*Math.PI*2)*f.y*.95;
+}
+export function sampleGait(id,progress,style='walk',still=false,out={},travelProgress=ease(sat(progress)),distance=style==='walk'?1:2){
+ const u=sat(progress),travel=sat(travelProgress),e=still?0:ease(sat(u/.15))*ease(sat((1-u)/.15));
+ const feet=out.feet??(out.feet=[{},{ }]),pulse=Math.sin(u*Math.PI);
+ out.lift=0;out.bob=0;out.hipDrop=0;out.hipZ=0;out.pitch=0;out.roll=0;
+ out.headTilt=0;out.armL=0;out.armR=0;out.cloth=0;out.clothRoll=0;
+ if(style==='vault'){
+  const flight=pulse**1.25*e;
+  out.lift=1.53*flight;out.hipDrop=.06*flight;
+  out.pitch=.27*flight;out.headTilt=-.09*flight;
+  feet[0].y=.20*flight;feet[1].y=.16*flight;
+  feet[0].z=.14*flight;feet[1].z=-.14*flight;
+  feet[0].pitch=-.11*flight;feet[1].pitch=.14*flight;
+  out.armL=-.33*flight;out.armR=-.28*flight;
+  out.cloth=.24*flight;
+ }else{
+  const running=style==='sprint',cycle=1/(running?1.27:stepRate[id]),forward=travel*distance;
+  const phase=forward/cycle+.275+(id%2)*.5;
+  foot(feet[0],phase,cycle,e,running?.097:.074);
+  foot(feet[1],phase+.5,cycle,e,running?.097:.074);
+  const wave=Math.cos(phase*Math.PI*2);
+  out.bob=(.012+.014*Math.abs(wave))*e;
+  out.hipDrop=(baseDrop[id]+(running?.028:0))*e;
+  out.hipZ=(id===2?.016:.002)*e;
+  out.pitch=(running?.19:id===2?.14:.075)*e;
+  out.roll=wave*(running?.038:.026)*e;
+  out.headTilt=-out.pitch*.56+eye[id]*e;
+  out.armL=-feet[1].z*(running?1.3:1.04)-.045*e;
+  out.armR=-feet[0].z*(running?1.3:1.04)-.045*e;
+  // Positive cape pitch pulls the hem back, away from the back boot.
+  out.cloth=((running?.13:.075)+.017*wave)*e;
+  out.clothRoll=.023*wave*e;
+ }
  return out;
 }
-export function sampleGait(id,progress,style='walk',still=false,out={}){
- const u=sat(progress),[length,weight,arms,cloth]=STEPS[id]??STEPS[0];
- const envelope=still?0:ease(sat(u/.12))*ease(sat((1-u)/.15));
- const first=out.first??(out.first={}),second=out.second??(out.second={});
- const phase=u*(style==='sprint'?3:1.55)+.18+id*.058;
- const left=foot(phase,0,first),right=foot(phase,1,second);
- const rhythm=Math.cos(phase*2*Math.PI),pulse=Math.sin(u*Math.PI);
- const moving=style==='sprint'?1.16:1;
- // These poses change the outline at the normal board zoom; foot cycles alone are too small.
- const beat=Math.sin(phase*2*Math.PI),pace=style==='sprint'?1.15:1;
- const crouch=style==='walk'?1:.72;
- out.headTilt=0;out.headTurn=0;out.armLZ=0;out.armRZ=0;out.depth=0;out.drop=0;
 
- if(style==='vault'){
-  // Push off, tuck the trailing boot, stretch towards the landing.
-  out.lift=pulse**1.25*1.55*envelope;out.pitch=.37*pulse*envelope;out.roll=-.06*pulse*envelope;
-  out.left=-.63*pulse*envelope;out.right=.80*pulse*envelope;
-  out.leftY=.057*pulse*envelope;out.rightY=.12*pulse*envelope;
-  out.leftZ=out.rightZ=0;out.armL=-1.05*pulse*envelope;out.armR=-.79*pulse*envelope;
-  out.cloth=-.34*pulse*cloth*envelope;out.clothRoll=-.12*pulse*envelope;
- }else{
-  out.lift=0;out.pitch=(style==='sprint'?.30:.12)*envelope;
-  out.roll=.09*rhythm*weight*envelope;
-  out.left=-left.stride*.40*length*moving*envelope;out.right=-right.stride*.40*length*moving*envelope;
-  out.leftY=left.lift*.095*moving*envelope;out.rightY=right.lift*.095*moving*envelope;
-  out.leftZ=left.stride*.092*moving*envelope;out.rightZ=right.stride*.092*moving*envelope;
-  out.armL=-out.left*.87*arms;out.armR=-out.right*.87*arms;
-  out.cloth=-(style==='sprint'?.28:.12)*pulse*cloth*envelope;
-  out.clothRoll=.11*Math.sin(phase*2*Math.PI-.65)*cloth*envelope;
- }
- out.bob=(style==='vault'?0:.05*Math.abs(rhythm)*weight)*envelope;
- if(style==='vault')return out;
- if(id===0){ // Scout: shoulder forward, palm out ahead of the body.
-  out.pitch+=(.26+.047*rhythm)*pace*envelope;out.depth=.10*envelope;
-  out.armL+=(-1.03+.20*beat)*envelope;out.armLZ=-.44*envelope;
-  out.armR+=.23*envelope;out.headTilt=-.17*envelope;out.headTurn=.41*envelope;
-  out.drop=-.055*envelope;
- }else if(id===1){ // Fox: rocking shoulders and wide, forceful elbows.
-  out.pitch+=.17*envelope;out.roll+=.24*rhythm*envelope;
-  out.bob+=.09*Math.max(0,beat)*envelope;
-  out.armLZ=-.60*envelope;out.armRZ=.60*envelope;
-  out.armL-=.35*beat*envelope;out.armR+=.35*beat*envelope;
-  out.headTurn=.23*rhythm*envelope;
- }else if(id===2){ // Shadow: low silhouette, arms tucked, trailing cape.
-  out.drop=-.23*crouch*envelope;out.depth=.12*envelope;
-  out.bob*=.32;out.pitch+=(.48+.045*rhythm)*envelope;out.roll*=.48;
-  out.armL=(-.89-.16*beat)*envelope;out.armR=(-.62+.14*beat)*envelope;
-  out.armLZ=.33*envelope;out.armRZ=-.37*envelope;
-  out.cloth-=.35*envelope;out.clothRoll+=.09*beat*envelope;
- }else{ // Crow: upright, elbow out as he steadies his brim.
-  out.pitch-=.17*envelope;out.bob+=.038*envelope;out.headTilt=.14*envelope;
-  out.armR=(-2.17+.19*beat)*envelope;out.armRZ=-.46*envelope;out.armL-=.27*envelope;
-  out.clothRoll+=.22*beat*envelope;
- }
+// Planar hip/knee solution; the ankle's compensation maintains the requested pitch.
+export function solveLeg(upper,lower,down,forward,bootPitch=0,out={}){
+ const raw=Math.hypot(down,forward);
+ const reach=Math.min(upper+lower-.0004,Math.max(Math.abs(upper-lower)+.0004,raw));
+ const acos=x=>Math.acos(Math.max(-1,Math.min(1,x)));
+ const hip=-(Math.atan2(forward,down)+acos((upper*upper+reach*reach-lower*lower)/(2*upper*reach)));
+ const knee=Math.PI-acos((upper*upper+lower*lower-reach*reach)/(2*upper*lower));
+ out.hip=hip;out.knee=knee;out.ankle=bootPitch-hip-knee;out.clamped=Math.abs(raw-reach)>.001;
  return out;
+}
+
+// Let the pelvis follow the shorter reach at the edge of a stride rather than floating a planted boot.
+export function groundedHip(desired,hipZ,feet,ankleY,length){
+ let y=desired;
+ for(const f of feet){
+  const z=f.z-hipZ,reach=length-.001;
+  y=Math.min(y,ankleY+f.y+Math.sqrt(Math.max(0,reach*reach-z*z)));
+ }
+ return y;
 }
