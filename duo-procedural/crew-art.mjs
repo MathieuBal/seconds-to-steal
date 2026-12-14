@@ -39,7 +39,7 @@ function clothPanel(THREE,width,length,curve,asym){
 export function makeCostumeRig(id, kit){
  const {THREE,mesh,cachedGeo,box,cyl,ball}=kit,f=FIGURES[id],c=CUTS[id];
  const root=new THREE.Group(),upper=new THREE.Group();root.add(upper);upper.position.y=c.hip;
- const legs=[],legRig=[],arms=[],cape=new THREE.Group();cape.position.set(0,c.neck-.106,id===2||id===3?-.034:.004);upper.add(cape);
+ const legs=[],legRig=[],arms=[],elbows=[],cape=new THREE.Group();cape.position.set(0,c.neck-.106,id===2||id===3?-.034:.004);upper.add(cape);
  const ankleY=.069,thighLength=(c.hip-ankleY)*.548,shinLength=(c.hip-ankleY)*.528;
  for(const side of [-1,1]){
   const pivot=new THREE.Group();pivot.position.set(side*c.leg,c.hip,0);root.add(pivot);legs.push(pivot);
@@ -86,10 +86,15 @@ export function makeCostumeRig(id, kit){
  }
  for(const side of [-1,1]){
   const arm=new THREE.Group();arm.position.set(side*c.shoulder,c.neck-.132,0);arms.push(arm);upper.add(arm);
-  const sleeve=mesh(cachedGeo('crew:sleeve:'+id,()=>angularProfile(THREE,[[-c.arm+.056,.060,.062,.025],[-c.arm*.56,.064,.071,.009],[-.06,id===1?.108:.079,.081,0],[.039,.082,.070,0]],6)),f.color,0,0,0,arm,true);sleeve.rotation.z=side*.16;
-  const cuff=cyl(.075,.066,.059,id===2?f.dark:f.light,side*.034,-c.arm+.074,.019,arm);cuff.scale.z=.92;
-  const glove=ball(.067,id===0?strapBrown:iron,side*.039,-c.arm+.023,.04,arm);glove.scale.set(.79,1.10,.85);
-  ball(.022,brass,side*.040,-c.arm+.074,.079,arm);
+  const cut=c.arm*.54,joint=new THREE.Group();joint.position.y=-cut;arm.add(joint);elbows.push(joint);
+  const sleeve=mesh(cachedGeo('crew:upper-sleeve:'+id,()=>angularProfile(THREE,[[-cut+.007,.052,.059,.011],[-.077,id===1?.101:.081,.081,0],[.039,.078,.073,0]],7)),f.color,0,0,0,arm);
+  sleeve.rotation.z=side*.09;
+  const radius=c.arm-cut;
+  mesh(cachedGeo('crew:forearm:'+id,()=>angularProfile(THREE,[[-radius+.033,.041,.046,0],[-radius*.5,.056,.059,.013],[.03,.053,.054,0]],7)),f.color,0,0,0,joint);
+  const join=ball(.053,f.color,0,0,0,joint);join.scale.set(1,.93,1);
+  const cuff=cyl(.061,.053,.053,id===2?f.dark:f.light,0,-radius+.043,.016,joint);cuff.scale.z=.92;
+  const glove=ball(.060,id===0?strapBrown:iron,.012*side,-radius-.006,.028,joint);glove.scale.set(.79,1.10,.85);
+
  }
  const belt=cyl(c.body[1][1]*1.09,c.body[1][1]*1.08,.055,iron,0,.105,0,upper,true,8);belt.scale.z=.76;
  const beltFront=c.body[1][1]*.76;
@@ -130,9 +135,7 @@ export function makeCostumeRig(id, kit){
   const mouth=box(w*(id===1?.52:.39),.015,.026,id===3?'#4c312a':'#835243',.007,-.077,d+.025,head);mouth.rotation.z=id===1?.13:0;
   if(id===3){for(const side of [-1,1]){const whisker=box(.084,.028,.026,'#503b34',side*.042,-.067,d+.031,head);whisker.rotation.z=side*.27;}}
  }
- let token=null;
- if(id===1){const hand=arms[1],el=cyl(.047,.047,.015,'#ce8664',.041,-c.arm+.025,.095,hand,false,8);el.castShadow=false;el.visible=false;token={mesh:el,rest:el.position.clone(),up:new THREE.Vector3(),inverse:new THREE.Quaternion()};}
- return {root,upper,legs,legRig,arms,cape,head,token,badgeY:c.hip+c.neck+[.53,.50,.63,.61][id]};
+ return {root,upper,legs,legRig,arms,elbows,cape,head,badgeY:c.hip+c.neck+[.53,.50,.63,.61][id]};
 }
 
 // Full-size costume shapes read from front or back and travel with the existing rig.

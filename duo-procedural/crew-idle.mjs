@@ -1,52 +1,32 @@
-// Animated silhouettes, not game state. Feet, tile and badge never leave their logical position.
+// Low-amplitude anticipation and weight shifts. The strict reduced-motion pose does not drift.
 export const IDLE_PERIODS=Object.freeze([8.1,9.7,10.8,11.9]);
-const base=[
- // Lean, counter-lean, turn, chin, tilt; then the arms.
- [-.040,.033,-.18,.032,.024,-.18,.12],
- [.016,-.062,.05,.074,-.026,-.09,-.26],
- [.072,.018,.24,.086,-.041,-.23,-.12],
- [-.023,-.045,-.12,.025,.018,-.22,.05],
-];
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
 const hold=(t,a,b,c,d)=>smooth((t-a)/(b-a))*(1-smooth((t-c)/(d-c)));
+const profiles=[
+ // posture, head angle, tucked arm and glance direction
+ [.026,.055,-.095,-.17,.08,.28],
+ [.035,-.028,.024,-.20,-.26,-.21],
+ [.056,.021,.185,-.11,-.20,.32],
+ [-.023,-.019,-.085,-.15,-.13,-.31],
+];
 export function sampleIdle(id,elapsed,{still=false,amount=1}={},out={}){
- const row=base[id],s=still?0:elapsed,enabled=still?0:amount;
- const beat=s%IDLE_PERIODS[id],breathe=enabled*Math.sin(s*(1.9+id*.17)+id*.8);
- out.bodyX=row[0]*amount+.022*breathe;
- out.bodyZ=row[1]*amount+.019*breathe;
- out.headY=row[2]*amount;
- out.headX=row[3]*amount+.012*breathe;
- out.headZ=row[4]*amount;
- out.armL=row[5]*amount;out.armR=row[6]*amount;
- out.armLZ=-.10*amount;out.armRZ=.10*amount;
- out.capeX=.036*breathe;out.capeZ=row[1]*amount*.5+.031*breathe;
- out.scaleY=1+.016*breathe;
- out.propY=0;out.propSpin=0;out.showProp=false;
- if(still||!amount)return out;
- if(id===0){ // Scout: look around the corner, then snap back across the room.
-  const forward=hold(beat,.45,.83,1.30,1.78)*amount,other=hold(beat,1.52,1.86,2.25,2.73)*amount;
-  out.headY+=.81*forward-.65*other;out.headX-=.10*forward;
-  out.bodyZ-=.14*forward-.08*other;out.bodyX+=.18*forward;
-  out.armL-=.63*forward;out.armLZ-=.16*forward;
-  out.capeX-=.07*forward;
- }else if(id===1){ // Gambler: cup the hand, flick the copper token, then catch it.
-  const palmed=hold(beat,1.00,1.55,2.52,3.04)*amount;
-  out.armR-=1.40*palmed;out.armRZ-=.31*palmed;
-  out.headY+=.29*palmed;out.headX+=.18*palmed;out.bodyZ-=.11*palmed;
-  const toss=(beat-1.82)/.62;
-  out.showProp=palmed>.58;out.propY=toss>0&&toss<1?Math.sin(Math.PI*toss)*.24:0;out.propSpin=clamp(toss)*Math.PI*4;
- }else if(id===2){ // Draw the cloak close while peering over a shoulder.
-  const take=hold(beat,1.70,2.16,2.80,3.49)*amount;
-  out.armL-=1.16*take;out.armLZ+=.58*take;
-  out.armR-=.44*take;out.armRZ-=.22*take;
-  out.headY+=.74*take;out.headZ-=.19*take;
-  out.bodyZ+=.16*take;out.bodyX+=.14*take;
-  out.capeZ-=.08*take;out.capeX+=.055*take;
- }else{ // A small hand motion and a deliberate nod.
-  const raise=hold(beat,2.25,2.85,3.45,3.93)*amount,nod=hold(beat,2.85,3.11,3.25,3.58)*amount;
-  out.armR-=.51*raise;out.armRZ-=.08*raise;
-  out.headX+=.23*nod;out.headZ-=.08*raise;out.bodyX+=.12*nod;out.capeX+=.06*nod;
- }
+ const row=profiles[id],s=still?0:elapsed,beat=s%IDLE_PERIODS[id],m=still?0:amount;
+ const breathe=Math.sin(s*(1.60+id*.135)+id*.8)*m;
+ const signal=hold(beat,1.3+id*.62,2.25+id*.62,2.96+id*.62,3.8+id*.62)*m;
+ const settle=hold(beat,3.4+id*.62,3.84+id*.62,4.0+id*.62,4.57+id*.62)*m;
+ out.bodyX=row[0]*amount+.010*breathe+.026*signal;
+ out.bodyZ=row[1]*amount+.018*signal*Math.sign(row[5]);
+ out.headY=row[2]*amount+row[5]*signal-.11*settle*Math.sign(row[5]);
+ out.headX=.018*breathe+.065*signal-.027*settle;
+ out.headZ=-.037*signal;
+ out.armL=row[3]*amount+.035*breathe+(id===0?-.11:0)*signal;
+ out.armR=row[4]*amount-.024*breathe+(id===1||id===3?-.15:0)*signal;
+ out.armLZ=-.074*amount;out.armRZ=.074*amount;
+ out.elbowL=.19*amount+(id===0?.12:0)*signal;
+ out.elbowR=.22*amount+(id===1||id===3?.17:0)*signal;
+ out.capeX=.018*breathe+.032*signal;
+ out.capeZ=row[1]*amount*.34+.020*breathe;
+ out.scaleY=1+.006*breathe;
  return out;
 }

@@ -42,11 +42,33 @@ const smooth=n=>{n=sat(n);return n*n*(3-2*n);};
 export function actionBeat(kind,t,out={}){
  const u=sat(t),reach=smooth(u/.30)*(1-smooth((u-.56)/.44));
  out.reach=reach;
- out.open=smooth((u-.16)/.68);
- out.travel=smooth((u-.12)/.80);
+ out.open=smooth((u-.30)/.54);
+ out.travel=smooth((u-(kind==='artifact'?.32:.12))/(kind==='artifact'?.60:.80));
  out.ring=smooth((u-.06)/.94);
  out.air=Math.sin(Math.PI*out.travel);
  out.spark=Math.max(0,Math.sin(Math.PI*sat((u-.06)/.94)));
  if(kind==='escape')out.travel=smooth(u);
+ return out;
+}
+
+// All poses use the same planted feet. Values are relative to the pose at rest,
+// and come back to zero before the next action. No action authorization here.
+export function actionBody(kind,t,out={}){
+ const u=sat(t),approach=smooth(u/.29),release=1-smooth((u-.59)/.41);
+ const reach=approach*release,contact=smooth((u-.27)/.19)*release;
+ const collect=kind==='artifact'?smooth((u-.48)/.25)*release:0;
+ const chest=kind==='chest',lever=kind==='secret';
+ out.weight=reach;
+ out.yaw=smooth(u/.30);
+ out.drop=(chest?.105:lever?.052:.035)*reach;
+ out.shift=(chest?.052:.045)*reach;
+ out.lean=(chest?.28:lever?.19:.14)*reach;
+ out.roll=(chest?-.015:.040)*reach;
+ out.head=(chest?.145:.065)*reach-.09*collect;
+ out.right=-((chest?.64:lever?1.00:kind==='artifact'?1.16:.92)*reach+.18*contact)+.23*collect;
+ out.left=-((chest?.38:kind==='artifact'?.64:.20)*reach)+.13*collect;
+ out.elbowR=.31*reach+.28*contact+.29*collect;
+ out.elbowL=.27*reach+.16*contact+.23*collect;
+ out.cape=.065*reach;
  return out;
 }
