@@ -1,17 +1,18 @@
 // Silhouettes only: number and shape identify the pawn, never its job or deck.
 export const FIGURES=Object.freeze([
- {name:'La Vigie',shape:'chevron',color:'#387e7d',light:'#78b1a3',dark:'#285d5b',fabric:'#f0c797',skin:'#d3a580',height:1.04,width:.96,cape:.9},
- {name:'Le Renard',shape:'peak',color:'#ad5c54',light:'#d78769',dark:'#783a3c',fabric:'#ead1a2',skin:'#b88265',height:.94,width:1.15,cape:.65},
- {name:'L’Ombre',shape:'crest',color:'#8b76b8',light:'#ac9ad1',dark:'#53456e',fabric:'#dac8f4',skin:'#8e604e',height:1.10,width:.91,cape:1.1},
- {name:'Le Corbeau',shape:'brim',color:'#b69a55',light:'#d4b77a',dark:'#755f3c',fabric:'#ead69b',skin:'#c39779',height:1.05,width:1.02,cape:1.08},
+ {name:'La Vigie',shape:'chevron',color:'#286e73',light:'#7ec7bb',dark:'#20434d',fabric:'#eacb9c',skin:'#bd8567'},
+ {name:'Le Renard',shape:'peak',color:'#934b42',light:'#d68b69',dark:'#5b3537',fabric:'#bda788',skin:'#b98262'},
+ {name:'L’Ombre',shape:'crest',color:'#665786',light:'#a89bc3',dark:'#342c4a',fabric:'#b1a3c4',skin:'#966853'},
+ {name:'Le Corbeau',shape:'brim',color:'#8a6743',light:'#d3ae71',dark:'#342e39',fabric:'#dec797',skin:'#b48064'},
 ].map(Object.freeze));
 
 // Measurements are local to the miniature. Each rig uses the same game animations.
 const CUTS=[
- {hip:.385,leg:.110,boot:.083,shoulder:.247,neck:.521,arm:.347,body:[[0,.172,.12,0],[.12,.173,.129,0],[.28,.222,.145,.012],[.444,.242,.126,0],[.501,.12,.099,0]],head:[.154,.187,.134],jaw:.71,coat:'scarf'},
- {hip:.345,leg:.134,boot:.098,shoulder:.301,neck:.477,arm:.326,body:[[0,.215,.133,0],[.13,.208,.151,0],[.274,.265,.162,.003],[.398,.286,.149,0],[.458,.132,.107,-.004]],head:[.173,.151,.138],jaw:.88,coat:'vest'},
- {hip:.411,leg:.098,boot:.079,shoulder:.221,neck:.552,arm:.361,body:[[-.10,.196,.137,-.012],[.12,.149,.112,-.003],[.33,.183,.131,.010],[.455,.216,.127,-.007],[.530,.11,.088,-.010]],head:[.126,.180,.116],jaw:.68,coat:'cloak'},
- {hip:.375,leg:.119,boot:.090,shoulder:.266,neck:.508,arm:.350,body:[[-.115,.20,.139,-.010],[.11,.176,.129,0],[.303,.223,.142,.006],[.422,.251,.129,0],[.487,.124,.088,0]],head:[.143,.161,.136],jaw:.79,coat:'duster'},
+ {hip:.505,leg:.104,boot:.073,shoulder:.247,neck:.521,arm:.384,body:[[-.13,.210,.143,0],[.12,.166,.123,0],[.28,.208,.151,.012],[.444,.237,.136,0],[.501,.12,.099,0]],head:[.132,.169,.127],jaw:.70,coat:'scarf'},
+ {hip:.427,leg:.139,boot:.101,shoulder:.322,neck:.485,arm:.366,body:[[-.06,.233,.158,0],[.13,.234,.171,0],[.274,.286,.179,.003],[.398,.305,.154,0],[.458,.145,.107,-.004]],head:[.158,.148,.136],jaw:.88,coat:'vest'},
+ {hip:.542,leg:.088,boot:.066,shoulder:.219,neck:.535,arm:.380,body:[[-.22,.216,.142,-.012],[.12,.141,.113,-.003],[.33,.184,.131,.010],[.455,.216,.127,-.007],[.521,.105,.088,-.010]],head:[.112,.158,.110],jaw:.69,coat:'cloak'},
+ {hip:.552,leg:.114,boot:.076,shoulder:.267,neck:.508,arm:.402,body:[[-.23,.245,.164,-.010],[.11,.164,.125,0],[.303,.215,.142,.006],[.422,.252,.134,.004],[.487,.115,.088,0]],head:[.128,.162,.126],jaw:.78,coat:'duster'},
+
 ];
 const iron='#302832',strapBrown='#614237',brass='#c5a06a',stitch='#dfbd82';
 function angularProfile(THREE,rings,steps=8,offset=Math.PI/8){
@@ -49,11 +50,11 @@ export function makeCostumeRig(id, kit){
  }
  mesh(cachedGeo('crew:torso:'+id,()=>angularProfile(THREE,c.body)),f.color,0,0,0,upper,true);
  // Uneven drape and a faceted hem deform as a unit with the existing cloth animation.
- const fabricWidth=c.shoulder*(id===2?1.18:1.04),fabricLength=[.48,.29,.71,.65][id],hem=[.073,.03,-.078,.04][id];
+ const fabricWidth=c.shoulder*[.86,.74,1.52,1.21][id],fabricLength=[.51,.22,.93,.91][id],hem=[.09,.03,-.16,.11][id];
  mesh(cachedGeo('crew:cloth:'+id,()=>clothPanel(THREE,fabricWidth,fabricLength,.029,hem)),f.dark,0,0,0,cape);
  if(id===2||id===3){
   // Lining and embroidery follow the cape sway rather than floating off its surface.
-  const inside=mesh(cachedGeo('crew:cloth-lining:'+id,()=>clothPanel(THREE,fabricWidth*.96,fabricLength*.97,.027,hem*.94)),id===2?'#696389':'#85483e',0,-.013,.018,cape);inside.castShadow=false;
+  const inside=mesh(cachedGeo('crew:cloth-lining:'+id,()=>clothPanel(THREE,fabricWidth*.96,fabricLength*.97,.027,hem*.94)),id===2?'#74628c':'#784934',0,-.013,.018,cape);inside.castShadow=false;
   for(const side of [-1,1])for(let i=0;i<4;i++){const t=.55+i*.105,u=side*.82,fold=Math.cos((u+1)*3*Math.PI)*.029*t;
    ball(.018,id===2?'#b8aadb':'#d9b178',u*fabricWidth*(.69+.38*t),-fabricLength*t+hem*u*t*t,-.101-(1-u*u)*.068-t*.125+fold,cape).castShadow=false;
   }
@@ -94,21 +95,29 @@ export function makeCostumeRig(id, kit){
  if(id===2){const panel=box(.116,.127,.030,'#a69bcb',0,.385,-.156,upper);panel.rotation.z=Math.PI/4;const gem=box(.055,.058,.022,'#443451',0,.385,-.178,upper);gem.rotation.z=Math.PI/4;}
  if(id===3){for(const x of [-.058,.058])box(.053,.108,.031,'#ad774e',x,.413,-.118,upper);}
 
- const head=new THREE.Group();head.position.y=c.neck+.142;upper.add(head);
+ const head=new THREE.Group();head.position.y=c.neck+.129;upper.add(head);
  const [w,h,d]=c.head;
  const face=mesh(cachedGeo('crew:face:'+id,()=>angularProfile(THREE,[[-h*.90,w*c.jaw*.76,d*.63,.023],[-h*.61,w*c.jaw,d*.88,.034],[-h*.20,w*.94,d,.032],[h*.29,w,d,.009],[h*.72,w*.79,d*.87,-.009],[h*.88,w*.42,d*.66,-.018]])),f.skin,0,0,0,head,true);
- if(id===0||id===2){
+ if(id===2){
   // A rear hood with an open front keeps the jaw visible from the board camera.
   const hood=mesh(cachedGeo('crew:hood:'+id,()=>new THREE.SphereGeometry(w*1.37,10,7,Math.PI*.38,Math.PI*1.27)),f.dark,0,.02,-.029,head,true);hood.scale.set(1,h/w*1.01,1.02);
  }else{
-  const hair=ball(w*.91,id===1?'#59372f':'#483934',0,.061,-.045,head);hair.scale.set(1.13,h/w*.85,1.15);
+  const hair=ball(w*.92,['#302b31','#59372f','#352638','#483934'][id],0,.061,-.045,head);hair.scale.set(1.13,h/w*.85,1.15);
  }
  const eyeY=id===2?.030:.023;
+ // A dark eye-line and raised cheekbones read at the board camera, instead of pale spheres.
+ if(id!==1){
+  for(const sign of [-1,1]){
+   const mask=ball(w*.61,id===0?'#222b36':id===2?'#292337':'#44313a',sign*w*.43,eyeY-.003,d*.75+.043,head);
+   mask.scale.set(1,.52,.33);mask.rotation.z=sign*(id===2?.25:.14);
+  }
+  box(w*.50,.016,.026,'#352932',0,eyeY+.003,d+.042,head);
+ }
  for(const side of [-1,1]){
   const x=side*w*.43,z=d*.9+.035;
   const brow=box(w*.45,.022,.033,id===1?'#653c32':'#382932',x,eyeY+.037,z,head);brow.rotation.z=-side*(id===1?.27:.14);
-  const eye=ball(.032,id===2?'#f4debd':'#e9c9a3',x,eyeY,z+.013,head);eye.scale.set(1,.51,.47);
-  ball(.016,iron,x+side*.004,eyeY,z+.026,head);
+  const eye=ball(.032,id===2?'#f4debd':'#e9c9a3',x,eyeY,z+.013,head);eye.scale.set(.74,.32,.38);
+  ball(.011,'#22202b',x+side*.004,eyeY,z+.028,head);
  }
  if(id!==2){
   const nose=ball(.045,id===1?'#bb8061':f.skin,0,-.021,d+.045,head);nose.scale.set(id===1?1.06:.71,.87,.82);
@@ -117,37 +126,75 @@ export function makeCostumeRig(id, kit){
  }
  let token=null;
  if(id===1){const hand=arms[1],el=cyl(.047,.047,.015,'#ce8664',.041,-c.arm+.025,.095,hand,false,8);el.castShadow=false;el.visible=false;token={mesh:el,rest:el.position.clone(),up:new THREE.Vector3(),inverse:new THREE.Quaternion()};}
- return {root,upper,legs,arms,cape,head,token,badgeY:c.hip+c.neck+.69};
+ return {root,upper,legs,arms,cape,head,token,badgeY:c.hip+c.neck+[.53,.50,.63,.61][id]};
 }
 
+// Full-size costume shapes read from front or back and travel with the existing rig.
 export function makeWardrobe(id,{THREE,upper,head,cape,ball,box,cyl,mesh,cachedGeo}){
  const f=FIGURES[id],{dark,light,color,fabric}=f,metal='#cba972',shadow='#302735';
- const clip=(x,y,z,rz=0)=>{const a=box(.082,.096,.028,metal,x,y,z,upper);a.rotation.z=rz;return a;};
- if(f.shape==='chevron'){
-  const wrap=cyl(.195,.17,.10,fabric,0,-.157,.036,head,false,8);wrap.scale.z=.88;
-  const tip=box(.09,.215,.035,fabric,-.155,.248,.112,upper);tip.rotation.z=-.22;
-  const tail=box(.073,.22,.034,fabric,-.16,.11,-.23,cape);tail.rotation.z=.29;
-  for(const x of [-.11,.11]){const e=box(.030,.145,.018,light,x,.080,.183,head);e.rotation.z=x>0?-.44:.44;}
- }else if(f.shape==='peak'){
-  // Flat cap with a low peak, plus a cross-body dispatch case.
-  const crown=cyl(.202,.231,.108,light,0,.164,-.009,head,true,9);crown.scale.z=.9;
-  const visor=ball(.16,dark,0,.064,.148,head);visor.scale.set(1.38,.22,.82);
-  const brim=box(.37,.041,.267,dark,0,.116,.008,head);brim.rotation.x=-.08;
-  const strap=box(.049,.37,.025,'#573b32',.015,.227,.166,upper);strap.rotation.z=.61;
-  box(.18,.146,.114,dark,-.196,.051,.121,upper,true);box(.163,.035,.115,light,-.196,.125,.129,upper);clip(-.195,.089,.192);
- }else if(f.shape==='crest'){
-  const collar=cyl(.217,.168,.172,dark,0,-.139,-.043,head,false,8);collar.scale.z=.9;
-  const point=mesh(cachedGeo('crew:hood-tip',()=>new THREE.ConeGeometry(.149,.262,5)),dark,0,.174,-.067,head,true);point.rotation.x=-.39;
-  const mask=ball(.159,dark,0,-.068,.173,head);mask.scale.set(.84,.49,.43);
-  const clasp=clip(.01,.335,.167,Math.PI/4);clasp.scale.set(.7,.7,.7);
-  for(const x of [-.14,.14]){const trim=box(.023,.233,.025,light,x,.175,.157,upper);trim.rotation.z=x>0?-.24:.24;}
+ const jewel=(radius,c,x,y,z,p=upper)=>mesh(cachedGeo('crew:noir:jewel:'+radius,()=>new THREE.OctahedronGeometry(radius)),c,x,y,z,p);
+ const panel=(name,rings,c,x,y,z,parent=upper,steps=8,outline=true)=>mesh(cachedGeo('crew:noir:'+name+':'+id,()=>angularProfile(THREE,rings,steps)),c,x,y,z,parent,outline);
+ const band=(a,b,h,c,y,sz=1)=>{const m=cyl(a,b,h,c,0,y,0,head,false,12);m.scale.z=sz;return m;};
+ const stitch=(s,x,y,z,rz,mat=metal)=>{const b=box(s,.026,.016,mat,x,y,z,upper);b.rotation.z=rz;return b;};
+ if(id===0){
+  // Sharp high collar, diagonal scarf and brass inspection lantern on the hip.
+  for(const sign of [-1,1]){
+   const collar=box(.119,.238,.052,dark,sign*.138,.501,.068,upper,true);collar.rotation.z=-sign*.31;
+   const lapel=box(.076,.257,.038,light,sign*.116,.379,.142,upper);lapel.rotation.z=sign*.29;
+  }
+  const knit=band(.163,.154,.095,fabric,-.139,.90);knit.position.z=.04;
+  const drape=box(.105,.286,.048,fabric,-.137,.263,.173,upper);drape.rotation.z=-.49;
+  const tail=panel('scarf-tail',[[-.29,.040,.022,-.038],[-.16,.051,.030,-.019],[0,.057,.032,0]],fabric,-.177,.075,-.233,cape,6);tail.rotation.z=.51;
+  const lamp=new THREE.Group();lamp.position.set(.234,.063,.078);lamp.rotation.z=.15;upper.add(lamp);
+  box(.178,.237,.167,shadow,0,0,0,lamp,true);
+  box(.204,.036,.189,metal,0,.126,0,lamp);box(.207,.036,.194,metal,0,-.119,0,lamp);
+  for(const x of [-.069,.069])box(.020,.18,.019,metal,x,.001,.094,lamp);
+  box(.109,.13,.024,'#d4ad6d',0,.001,.095,lamp);
+  jewel(.040,'#f8d592',0,.013,.112,lamp);
+  const lens=band(.091,.091,.034,light,.114,.86);lens.rotation.z=.10;
+ }else if(id===1){
+  // Weathered flatcap with a full-width peak; boxy leather dispatch satchel.
+  const crown=panel('flatcap',[[-.038,.226,.199,.004],[.015,.240,.222,-.011],[.073,.187,.178,-.035],[.107,.11,.12,-.038]],light,0,.145,0,head,10);
+  crown.rotation.z=-.135;
+  const peak=ball(.189,'#583737',.02,.089,.129,head);peak.scale.set(1.38,.22,.96);peak.rotation.z=-.14;
+  for(const sign of [-1,1]){
+   const shirt=box(.088,.281,.039,fabric,sign*.102,.309,.173,upper);shirt.rotation.z=sign*.13;
+  }
+  const strap=box(.076,.52,.028,'#443037',-.01,.259,.203,upper);strap.rotation.z=.78;
+  const bag=new THREE.Group();bag.position.set(-.252,.054,.072);bag.rotation.z=-.14;upper.add(bag);
+  panel('satchel',[[-.14,.150,.072,0],[-.095,.171,.096,0],[.096,.174,.098,0],[.131,.155,.087,0]],'#744837',0,0,0,bag,8);
+  box(.32,.107,.041,'#ba7755',0,.081,.099,bag,true);
+  for(const x of [-.102,.102]){box(.038,.172,.030,'#573a30',x,.006,.117,bag);box(.065,.047,.021,metal,x,.021,.141,bag);}
+  box(.102,.018,.026,metal,0,.133,-.03,bag);
+ }else if(id===2){
+  // A sculpted point, slit visor, broad layered shoulders and a long asymmetric cloak.
+  const hood=panel('hood',[[-.14,.161,.128,-.020],[-.04,.190,.158,-.037],[.09,.192,.172,-.058],[.23,.140,.124,-.082],[.340,.031,.064,-.120]],dark,0,.020,-.087,head,9);
+  // On the front, the facial mask and brow sit proud of the hood volume.
+  const veil=panel('veil',[[-.130,.081,.037,.023],[-.068,.119,.047,.013],[.003,.131,.046,0]],'#393046',0,0,.129,head,8,false);
+  veil.rotation.z=.07;
+  for(const sign of [-1,1]){
+   const rim=box(.027,.184,.040,light,sign*.141,.027,.121,head);rim.rotation.z=sign*.29;
+   const shoulder=panel('mantle',[[-.045,.109,.131,0],[.018,.133,.141,0],[.089,.087,.108,-.013]],'#62537e',sign*.194,.342,-.034);
+   shoulder.rotation.z=sign*-.27;
+  }
+  const seam=box(.038,.331,.040,light,-.059,.234,.159,upper);seam.rotation.z=-.22;
+  jewel(.055,'#bca9ce',.018,.369,.169);jewel(.055,'#a08aba',.03,.026,-.197,cape);
  }else{
-  const hat=cyl(.174,.225,.173,dark,0,.185,-.009,head,true,9);hat.scale.z=.92;
-  const brim=cyl(.33,.31,.053,dark,0,.107,.005,head,true,12);brim.scale.z=.86;
-  const band=cyl(.229,.239,.047,fabric,0,.125,-.009,head,false,9);band.scale.z=.94;
-  const lapel=box(.074,.224,.035,light,.114,.288,.137,upper);lapel.rotation.z=-.31;
-  const second=box(.074,.224,.035,light,-.114,.288,.137,upper);second.rotation.z=.31;
-  box(.108,.105,.052,shadow,.18,.126,.127,upper);clip(.173,.15,.153);
+  // Tall fedora, ivory neckcloth and separated coat fronts.
+  const hat=panel('fedora',[[.08,.246,.199,.003],[.108,.239,.205,.003],[.253,.183,.165,-.013],[.325,.155,.151,-.015],[.343,.132,.137,-.017]],dark,0,0,0,head,12);
+  hat.rotation.z=.085;
+  const brim=band(.365,.349,.052,'#453542',.103,.86);brim.rotation.z=.085;brim.rotation.x=-.05;
+  const ribbon=band(.248,.249,.055,'#ad7e4c',.128,.87);ribbon.rotation.z=.085;
+  const pin=box(.071,.064,.022,'#e6ba71',.178,.152,.162,head);pin.rotation.z=.13;
+  const scarf=band(.150,.144,.139,fabric,-.146,.85);scarf.position.z=.05;
+  for(const sign of [-1,1]){
+   const lapel=panel('coat-front',[[-.18,.075,.031,.02],[-.02,.086,.038,0],[.17,.071,.047,-.021]],sign===1?light:'#bc8a54',sign*.112,.268,.147);
+   lapel.rotation.z=sign*-.24;
+   const skirt=panel('skirt',[[-.25,.100,.037,.024],[-.13,.108,.055,.006],[.037,.084,.052,-.015]],color,sign*.124,-.036,.091);
+   skirt.rotation.z=sign*.21;
+   stitch(.041,sign*.096,.063,.192,sign*.27);
+  }
+  const chain=box(.187,.019,.02,metal,.023,.228,.199,upper);chain.rotation.z=-.29;
  }
  return f;
 }
