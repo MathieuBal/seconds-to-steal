@@ -1,0 +1,34 @@
+body #overlay #showGuide{min-height:40px;padding:7px 14px;background:#224344;color:#c5f9e1;border:1px solid #78c8aa77;border-radius:20px;font-size:.88rem}
+#fieldGuide{box-sizing:border-box;width:min(38rem,calc(100vw - 14px));border-radius:18px;border:1px solid #827053;background:linear-gradient(140deg,#1d2c44,#101925 74%);box-shadow:0 20px 70px #000b}
+#fieldGuide .guide-head,#fieldGuide .guide-foot{padding:9px 14px;background:#101926}
+#fieldGuide #guideBody{padding:0 15px 12px}
+#fieldGuide #guideTitle{font:normal clamp(1.3rem,5.7vw,1.95rem)/1.08 Georgia,serif;margin:5px 0 12px;text-wrap:balance}
+#fieldGuide #guideArt{aspect-ratio:16/9;background:#101e32;border-color:#debc813b}
+#guideFilm{display:block;width:100%;height:100%;object-fit:cover}
+#guideLabel{position:absolute;bottom:6px;left:8px;background:#0e1728ed;padding:5px 10px;border:1px solid #f4c67775;font-size:.76rem;letter-spacing:.04em;border-radius:7px;color:#ffdea6}
+#fieldGuide #guideCopy{font:normal clamp(.94rem,3.8vw,1.09rem)/1.42 system-ui;color:#ecedf6;margin:13px 0 9px}
+#fieldGuide #guideCopy b{color:#a7e6cc}
+#fieldGuide #guideNote{font-size:.87rem;line-height:1.45;color:#d0c3aa;border-left:2px solid #d6aa59;padding-left:9px}
+#fieldGuide #guideDots{display:flex;margin:0;gap:4px}
+#guideDots button{position:relative;flex:1;background:none;border:0;padding:0;min-width:0;height:32px;min-height:32px}
+#guideDots button:after{content:'';position:absolute;inset:14px 0;background:linear-gradient(90deg,#ffcd77 var(--played),#465468 var(--played));border-radius:4px}
+#guideDots button[aria-current=step]:after{inset-block:13px;outline:1px solid #ffdc988c}
+#fieldGuide .guide-foot button{min-width:0;min-height:44px;font-size:.85rem;padding:6px 10px}
+#guidePlay{border:0;background:transparent;color:#a7e6cc;font-weight:650}
+#guideLive{margin:0;color:#ffcca4;font-size:.85rem}
+@media(max-width:359px){#fieldGuide .guide-foot{padding:5px}#fieldGuide .guide-foot button{padding-inline:6px}}
+@media(max-height:500px) and (min-width:600px){
+ #fieldGuide{width:min(94vw,900px)}
+ #fieldGuide #guideBody{display:grid;grid-template-columns:48% 1fr;gap:0 14px}
+ #fieldGuide #guideDots{grid-column:span 2}
+ #fieldGuide #guideArt{grid-area:2/1/5/2;align-self:center}
+ #fieldGuide #guideTitle{font-size:1.25rem}
+ #fieldGuide #guideCopy,#fieldGuide #guideNote{font-size:.82rem;margin-top:3px}
+ #fieldGuide #guideLive{grid-column:span 2}
+}
+#fieldGuide #guideDots button:focus:not(:focus-visible){background:none;outline:none}
+#fieldGuide #guideDots button:focus-visible{outline:2px solid #ffdc98;outline-offset:-3px}
+#fieldGuide #guideDots button{background:none}
+#fieldGuide #guideLabel{font-size:.72rem}
+body #overlay #showGuide{text-decoration:none;font-size:.88rem}
+@media(min-height:650px){#fieldGuide #guideCopy{min-height:4.3em}#fieldGuide #guideNote{min-height:4.4em}}

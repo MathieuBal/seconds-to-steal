@@ -65,3 +65,15 @@ test('Release metadata matches and local Relais shares its card registry with th
  const engine=s=>s.match(/from ['"](.+?engine-v15\.mjs[^'"]*)['"]/)[1];
  assert.equal(engine(html),engine(read('duo-contract.mjs')));
 });
+
+test('briefing uses current local footage and stills for every chapter',async()=>{
+ const {guidePages}=await import('./onboarding.mjs');
+ assert.equal(guidePages.length,8);
+ for(const {id,title,alt,text} of guidePages){
+  assert.ok(title&&alt&&text);
+  for(const ext of ['webp','mp4']){
+   const file=readFileSync(new URL('./briefing/'+id+'.'+ext,import.meta.url));
+   assert.ok(file.length>1000);
+  }
+ }
+});
